@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/js/portal-guard.js"></script>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>My Certifications — Denton-Lewisville Alumni Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Archivo:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/certifications.css">
+</head>
+<body>
+<script src="/assets/js/portal-header.js" data-page="My Certifications"></script>
+<main><div class="wrap">
+  <h1 class="page-title">My Certifications</h1>
+  <p class="page-sub">Upload your training certificates and their dates. The Membership Chair reviews each upload. Once all required certifications are verified and current, you are qualified.</p>
+
+  <section class="panel" aria-labelledby="stHead">
+    <div class="panel-head"><h2 id="stHead">My status</h2></div>
+    <div id="summary" class="summary"><div class="big">Loading...</div></div>
+    <ul class="req-list" id="reqList"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="upHead">
+    <div class="panel-head"><h2 id="upHead">Add a certificate</h2></div>
+    <form class="panel-body" id="upForm" novalidate>
+      <div class="grid2">
+        <div class="field">
+          <label for="cType">Certification</label>
+          <select id="cType" required></select>
+          <p class="hint" id="cTypeHint"></p>
+        </div>
+        <div class="field" id="otherWrap" hidden>
+          <label for="cOther">Certification name</label>
+          <input type="text" id="cOther" maxlength="120" placeholder="Name on the certificate">
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px">
+        <div class="field">
+          <label for="cDone">Date completed</label>
+          <input type="date" id="cDone" required>
+          <p class="hint">The date on the certificate.</p>
+        </div>
+        <div class="field">
+          <label for="cExp">Expiration date</label>
+          <input type="date" id="cExp">
+          <label class="check"><input type="checkbox" id="cNoExp"> This certificate does not expire</label>
+        </div>
+        <div class="field">
+          <label for="cFile">Certificate file</label>
+          <input type="file" id="cFile" accept="application/pdf,image/jpeg,image/png,image/webp,image/heic,.heic" required>
+          <p class="hint">PDF or photo, under 10 MB. A clear phone photo is fine.</p>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="cNotes">Notes <span style="font-weight:400">(optional)</span></label>
+        <textarea id="cNotes" maxlength="1000" placeholder="Certificate number, issuing office, anything the Membership Chair should know"></textarea>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="submit" class="btn" id="cSave">Upload certificate</button>
+      </div>
+      <p class="msg" id="cMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="myHead">
+    <div class="panel-head"><h2 id="myHead">My certificates</h2></div>
+    <div class="panel-body" style="padding:0">
+      <div class="tw" id="myList"><p class="empty" style="padding:14px 18px">Loading...</p></div>
+    </div>
+  </section>
+  <p class="page-sub" style="font-size:13px">Questions? Email the Membership Chair at <a href="mailto:membership@dlakappa.org">membership@dlakappa.org</a>. You can change or remove a certificate until it is verified.</p>
+</div></main>
+<footer class="cert-foot">Denton-Lewisville (TX) Alumni Chapter &middot; Kappa Alpha Psi Fraternity, Inc.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/cert-common.js"></script>
+<script>
+(async function () {
+  var sb = dlaSupabase, C = DLACert, $ = function (id) { return document.getElementById(id); };
+  var me = null, types = [], certs = [];
+  var s = await sb.auth.getSession();
+  if (!s.data || !s.data.session) { location.replace('/portal/login.html?next=' + encodeURIComponent(location.pathname)); return; }
+  me = s.data.session.user;
+
+  async function load() {
+    var r1 = await sb.from('certification_types').select('*').eq('active', true).order('sort_order').order('name');
+    var r2 = await sb.from('member_certificates').select('*').eq('member_id', me.id).order('completed_date', { ascending: false });
+    if (r1.error || r2.error) { $('summary').innerHTML = '<div class="big">Could not load your certifications.</div><div>' + C.esc((r1.error || r2.error).message) + '</div>'; return; }
+    types = r1.data || []; certs = r2.data || [];
+    fillTypes(); render();
+  }
+  function fillTypes() {
+    var cur = $('cType').value;
+    $('cType').innerHTML = '<option value="">Choose one...</option>' + types.map(function (t) {
+      return '<option value="' + t.id + '">' + C.esc(t.name) + (t.required ? ' (required)' : '') + '</option>';
+    }).join('') + '<option value="other">Other certificate...</option>';
+    if (cur) $('cType').value = cur;
+  }
+  function render() {
+    var ev = C.evaluate(certs, types);
+    var sm = $('summary');
+    if (ev.overall === 'qualified') { sm.className = 'summary ok'; sm.innerHTML = '<div class="big">You are qualified.</div><div>All required certifications are verified and current.</div>'; }
+    else if (ev.overall === 'soon') { sm.className = 'summary warn'; sm.innerHTML = '<div class="big">You are qualified, but a renewal is due soon.</div><div>Upload the renewed certificate before it expires.</div>'; }
+    else if (ev.overall === 'none') { sm.className = 'summary'; sm.innerHTML = '<div class="big">No required certifications are set yet.</div>'; }
+    else { sm.className = 'summary bad'; sm.innerHTML = '<div class="big">Not yet qualified.</div><div>' + ev.missing.length + ' required certification' + (ev.missing.length === 1 ? '' : 's') + ' still needed or awaiting review.</div>'; }
+    $('reqList').innerHTML = ev.per.map(function (p) {
+      var detail = '';
+      if (p.cert) detail = p.state === 'pending' ? 'Uploaded ' + C.fmtTs(p.cert.created_at) + ', waiting for review'
+        : p.cert.expiration_date ? (p.state === 'expired' ? 'Expired ' : 'Good through ') + C.fmt(p.cert.expiration_date) : 'Does not expire';
+      return '<li><span><strong>' + C.esc(p.type.name) + '</strong>' + (detail ? '<br><span class="sub" style="font-size:12.5px;color:var(--ink-2)">' + C.esc(detail) + '</span>' : '') + '</span>' + C.badge(p.state) + '</li>';
+    }).join('');
+    if (!certs.length) { $('myList').innerHTML = '<p class="empty" style="padding:14px 18px">You haven\'t added any certificates yet.</p>'; return; }
+    $('myList').innerHTML = '<table class="t"><thead><tr><th>Certification</th><th>Completed</th><th>Expires</th><th>Added</th><th>Status</th><th>File</th><th></th></tr></thead><tbody>' +
+      certs.map(function (c) {
+        var st = C.state(c), dl = C.daysLeft(c.expiration_date);
+        return '<tr><td><strong>' + C.esc(C.title(c, types)) + '</strong>' + (c.uploaded_by_admin ? '<div class="sub">Added by the Membership Chair</div>' : '') +
+          (c.status === 'rejected' && c.review_note ? '<div class="sub" style="color:var(--bad)">Note: ' + C.esc(c.review_note) + '</div>' : '') + '</td>' +
+          '<td>' + C.fmt(c.completed_date) + '</td><td>' + (c.expiration_date ? C.fmt(c.expiration_date) + (dl !== null && dl >= 0 && dl <= 90 ? '<div class="sub">' + dl + ' days left</div>' : '') : '<span class="sub">No expiration</span>') + '</td>' +
+          '<td>' + C.fmtTs(c.created_at) + '</td><td>' + C.badge(st) + '</td>' +
+          '<td>' + (c.file_path ? '<button type="button" class="linkish" data-open="' + C.esc(c.file_path) + '">View</button>' : '<span class="sub">None</span>') + '</td>' +
+          '<td>' + (c.status !== 'verified' ? '<button type="button" class="btn sm bad" data-del="' + c.id + '">Remove</button>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  $('cType').addEventListener('change', function () {
+    $('otherWrap').hidden = this.value !== 'other';
+    var t = types.find(function (x) { return x.id === $('cType').value; });
+    $('cTypeHint').textContent = t ? (t.description || '') + (t.validity_months ? ' The expiration date fills in automatically (' + t.validity_months + ' months).' : '') : '';
+    if (t && t.validity_months && $('cDone').value && !$('cExp').value) $('cExp').value = C.addMonths($('cDone').value, t.validity_months);
+  });
+  $('cDone').addEventListener('change', function () {
+    var t = types.find(function (x) { return x.id === $('cType').value; });
+    if (t && t.validity_months && !$('cExp').value && !$('cNoExp').checked) $('cExp').value = C.addMonths(this.value, t.validity_months);
+  });
+  $('cNoExp').addEventListener('change', function () { $('cExp').disabled = this.checked; if (this.checked) $('cExp').value = ''; });
+  $('myList').addEventListener('click', async function (e) {
+    var p = e.target.getAttribute('data-open'); if (p) { C.openFile(sb, p); return; }
+    var id = e.target.getAttribute('data-del');
+    if (id) {
+      var c = certs.find(function (x) { return x.id === id; });
+      if (!confirm('Remove "' + C.title(c, types) + '"? You can upload it again later.')) return;
+      var d = await sb.from('member_certificates').delete().eq('id', id);
+      if (d.error) { alert('Could not remove it: ' + d.error.message); return; }
+      if (c.file_path) await sb.storage.from('member-certificates').remove([c.file_path]);
+      load();
+    }
+  });
+  $('upForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var m = $('cMsg'), btn = $('cSave');
+    function bad(t) { m.textContent = t; m.className = 'msg bad'; }
+    var type = $('cType').value, other = $('cOther').value.trim(), done = $('cDone').value, exp = $('cExp').value, f = $('cFile').files[0];
+    if (!type) return bad('Choose which certification this is.');
+    if (type === 'other' && !other) return bad('Type the name of the certification.');
+    if (!done) return bad('Enter the date you completed it.');
+    if (!exp && !$('cNoExp').checked) return bad('Enter the expiration date, or check "This certificate does not expire."');
+    if (exp && exp < done) return bad('The expiration date can\'t be before the completion date.');
+    if (!f) return bad('Choose the certificate file to upload.');
+    btn.disabled = true; m.textContent = 'Uploading...'; m.className = 'msg';
+    try {
+      var up = await C.uploadFile(sb, me.id, f);
+      var r = await sb.from('member_certificates').insert({
+        member_id: me.id, cert_type_id: type === 'other' ? null : type, other_title: type === 'other' ? other : null,
+        completed_date: done, expiration_date: exp || null, file_path: up.path, file_name: up.name, notes: $('cNotes').value.trim() || null
+      });
+      if (r.error) { await sb.storage.from('member-certificates').remove([up.path]); throw r.error; }
+      $('upForm').reset(); $('cExp').disabled = false; $('otherWrap').hidden = true;
+      m.textContent = 'Uploaded. The Membership Chair will review it.'; m.className = 'msg ok';
+      load();
+    } catch (err) { bad(err.message || String(err)); }
+    btn.disabled = false;
+  });
+  load();
+})();
+</script>
+</body>
+</html>

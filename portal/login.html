@@ -437,14 +437,17 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
 // After sign-in, return to the portal page the member was trying to open (portal pages only)
-function nextPage() {
+function nextPage(email) {
   const n = new URLSearchParams(window.location.search).get('next') || '';
-  return /^\/portal\/[^\/][^\s]*$/.test(n) && !/login\.html/.test(n) && !/^\/\//.test(n) ? n : '/portal/dashboard.html';
+  if (/^\/portal\/[^\/][^\s]*$/.test(n) && !/login\.html/.test(n) && !/^\/\//.test(n)) return n;
+  /* The Membership Chair's shared account opens straight to the Certification Center */
+  if (String(email || '').toLowerCase() === 'membership@dlakappa.org') return '/portal/certifications-admin.html';
+  return '/portal/dashboard.html';
 }
 
 (async () => {
   const { data: { session } } = await sb.auth.getSession();
-  if (session) window.location.href = nextPage();
+  if (session) window.location.href = nextPage(session.user && session.user.email);
 })();
 
 async function handleLogin(e) {
@@ -466,7 +469,7 @@ async function handleLogin(e) {
     btn.disabled = false;
     btn.innerHTML = 'Sign In <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
   } else {
-    window.location.href = nextPage();
+    window.location.href = nextPage(email);
   }
 }
 </script>

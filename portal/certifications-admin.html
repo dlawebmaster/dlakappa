@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/assets/js/portal-guard.js"></script>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Certification Center — Denton-Lewisville Alumni Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Archivo:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/certifications.css">
+</head>
+<body>
+<script src="/assets/js/portal-header.js" data-page="Certification Center" data-crumbs="Admin|/portal/admin.html"></script>
+<main><div class="wrap">
+  <h1 class="page-title">Certification Center</h1>
+  <p class="page-sub no-print">See who is trained, review uploads, add certificates for brothers, and print or download the qualification report at any time. Managed by the Membership Chair (membership@dlakappa.org) and chapter admins.</p>
+
+  <div id="denied" class="panel" hidden><div class="summary bad"><div class="big">This page is for the Membership Chair and chapter admins.</div><div>Sign in with membership@dlakappa.org or an admin account.</div></div></div>
+  <p id="loading" class="empty">Loading...</p>
+
+  <div id="app" hidden>
+    <div class="tabs no-print" role="tablist" aria-label="Certification tools">
+      <button class="tab" role="tab" aria-selected="true" data-tab="report">Qualification Report</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="review">Review Uploads <span class="count" id="pendCount">0</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="all">All Certificates</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="add">Add for a Brother</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="types">Certification Types</button>
+    </div>
+
+    <!-- REPORT -->
+    <section class="pane" id="pane-report">
+      <div class="print-only"><h2 style="font-family:Cinzel,Georgia,serif;margin:0">Denton-Lewisville Alumni Chapter: Qualification Report</h2><p id="printDate" style="margin:2px 0 10px"></p></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel">
+        <div class="panel-head"><h2>Who is qualified</h2>
+          <div class="tools"><button type="button" class="btn sm ghost" id="csvBtn">Download CSV</button><button type="button" class="btn sm gold" id="printBtn">Print report</button></div>
+        </div>
+        <div class="panel-body">
+          <div class="filters">
+            <div class="field"><label for="fStatus">Show</label><select id="fStatus"><option value="all">Everyone</option><option value="qualified">Qualified</option><option value="soon">Renewal due within 60 days</option><option value="not">Not qualified</option></select></div>
+            <div class="field"><label for="fDues">Dues</label><select id="fDues"><option value="all">All members</option><option value="paid">Dues paid</option><option value="unpaid">Dues not paid</option></select></div>
+            <div class="field" style="flex:1"><label for="fSearch">Search</label><input type="search" id="fSearch" placeholder="Brother's name or email"></div>
+          </div>
+          <p class="sub" style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">Only verified, unexpired certificates count. &#10003; current &middot; &#9888; expires within 60 days &middot; &#8987; waiting for review &middot; &#10007; missing or expired.</p>
+          <div class="tw" id="reportTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section class="pane" id="pane-review" hidden>
+      <div class="panel"><div class="panel-head"><h2>Uploads waiting for review</h2></div>
+        <div class="panel-body" style="padding:0"><div class="tw" id="reviewTable"></div></div></div>
+    </section>
+
+    <!-- ALL -->
+    <section class="pane" id="pane-all" hidden>
+      <div class="panel"><div class="panel-head"><h2>All certificates</h2><div class="tools"><button type="button" class="btn sm ghost" id="csvAllBtn">Download CSV</button></div></div>
+        <div class="panel-body">
+          <div class="filters">
+            <div class="field"><label for="aType">Certification</label><select id="aType"></select></div>
+            <div class="field"><label for="aState">Status</label><select id="aState"><option value="all">Any</option><option value="current">Current</option><option value="soon">Expiring within 60 days</option><option value="expired">Expired</option><option value="pending">Pending review</option><option value="rejected">Not accepted</option></select></div>
+            <div class="field" style="flex:1"><label for="aSearch">Search</label><input type="search" id="aSearch" placeholder="Brother's name"></div>
+          </div>
+          <div class="tw" id="allTable"></div>
+        </div></div>
+    </section>
+
+    <!-- ADD -->
+    <section class="pane" id="pane-add" hidden>
+      <div class="panel"><div class="panel-head"><h2>Add a certificate for a brother</h2></div>
+        <form class="panel-body" id="addForm" novalidate>
+          <div class="grid2">
+            <div class="field"><label for="dMember">Brother</label><select id="dMember" required></select></div>
+            <div class="field"><label for="dType">Certification</label><select id="dType" required></select></div>
+          </div>
+          <div class="field" id="dOtherWrap" hidden style="margin-top:14px"><label for="dOther">Certification name</label><input type="text" id="dOther" maxlength="120"></div>
+          <div class="grid3" style="margin-top:14px">
+            <div class="field"><label for="dDone">Date completed</label><input type="date" id="dDone" required></div>
+            <div class="field"><label for="dExp">Expiration date</label><input type="date" id="dExp"><label class="check"><input type="checkbox" id="dNoExp"> Does not expire</label></div>
+            <div class="field"><label for="dFile">Certificate file <span style="font-weight:400">(optional)</span></label><input type="file" id="dFile" accept="application/pdf,image/jpeg,image/png,image/webp,image/heic,.heic"></div>
+          </div>
+          <div class="grid2" style="margin-top:14px">
+            <div class="field"><label for="dStatus">Status</label><select id="dStatus"><option value="verified">Verified</option><option value="pending">Pending review</option></select></div>
+            <div class="field"><label for="dNotes">Notes</label><input type="text" id="dNotes" maxlength="1000" placeholder="e.g. Verified from IHQ roster"></div>
+          </div>
+          <div style="margin-top:14px"><button type="submit" class="btn" id="dSave">Add certificate</button></div>
+          <p class="msg" id="dMsg" role="status" aria-live="polite"></p>
+        </form></div>
+    </section>
+
+    <!-- TYPES -->
+    <section class="pane" id="pane-types" hidden>
+      <div class="panel"><div class="panel-head"><h2>Certification types</h2></div>
+        <div class="panel-body">
+          <p class="sub" style="font-size:13px;color:var(--ink-2);margin:0 0 10px"><strong>Required</strong> types decide who is qualified. <strong>Valid for</strong> fills in the expiration date automatically (leave blank if members enter it). Turn off <strong>Active</strong> to retire a type without losing past records.</p>
+          <div class="tw" id="typesTable"></div>
+          <h3 style="font-family:Cinzel,Georgia,serif;color:var(--crimson);font-size:.95rem;margin:1.25rem 0 .5rem">Add a type</h3>
+          <form id="typeForm" class="grid3" novalidate>
+            <div class="field"><label for="tName">Name</label><input type="text" id="tName" maxlength="120" required></div>
+            <div class="field"><label for="tMonths">Valid for (months)</label><input type="number" id="tMonths" min="1" max="120" placeholder="Optional"></div>
+            <div class="field"><label>&nbsp;</label><label class="check"><input type="checkbox" id="tReq" checked> Required to be qualified</label></div>
+            <div class="field" style="grid-column:1/-1"><label for="tDesc">Description</label><input type="text" id="tDesc" maxlength="500"></div>
+            <div><button type="submit" class="btn">Add type</button></div>
+          </form>
+          <p class="msg" id="tMsg" role="status" aria-live="polite"></p>
+        </div></div>
+    </section>
+  </div>
+</div></main>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head"><h3 id="drawerTitle"></h3><button type="button" id="drawerClose" aria-label="Close">&times;</button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+<footer class="cert-foot">Denton-Lewisville (TX) Alumni Chapter &middot; Kappa Alpha Psi Fraternity, Inc.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/cert-common.js"></script>
+<script src="/assets/js/certifications-admin.js"></script>
+</body>
+</html>

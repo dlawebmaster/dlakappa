@@ -1217,6 +1217,10 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
 .home-stat-val { font-weight: 700; font-size: .8rem; color: #1a1a1a; text-align: right; }
 .home-badge-paid { background: #dcfce7; color: #166534; font-size: .67rem; font-weight: 700; padding: .12rem .5rem; border-radius: 99px; }
 .home-badge-unpaid { background: #fee2e2; color: #991b1b; font-size: .67rem; font-weight: 700; padding: .12rem .5rem; border-radius: 99px; }
+.home-badge-pending { background: #fef3c7; color: #92400e; font-size: .67rem; font-weight: 700; padding: .12rem .5rem; border-radius: 99px; }
+.home-stat-sub { font-size: .7rem; color: #6b5e57; font-weight: 400; }
+#homeMtaRow .home-stat-label { white-space: nowrap; margin-right: .5rem; }
+#homeMtaRow .home-stat-val { text-align: right; }
 .home-stat-paynow { font-size: .72rem; color: #70110c; font-weight: 700; text-decoration: none; margin-left: .4rem; white-space: nowrap; }
 .home-pay-btn {
   display: flex; align-items: center; justify-content: center; gap: .5rem;
@@ -1905,6 +1909,16 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
           <div class="form-text">
             <h4>My Submissions</h4>
             <p>See every request and form you&rsquo;ve sent and where it stands</p>
+          </div>
+          <div class="form-arrow">→</div>
+        </a>
+        <a class="form-card my-subs-card" href="/portal/my-certifications.html">
+          <div class="form-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f2ebd7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/><path d="m9.5 9 1.7 1.7L14.5 7.5"/></svg>
+          </div>
+          <div class="form-text">
+            <h4>My Certifications</h4>
+            <p>Upload your training certificates with their dates and see if you&rsquo;re qualified</p>
           </div>
           <div class="form-arrow">→</div>
         </a>
@@ -2834,9 +2848,40 @@ document.addEventListener('DOMContentLoaded', async function() {
         '<div class="home-stat-row"><span class="home-stat-label">Chapter</span><span class="home-stat-val">DLA — SW Province</span></div>' +
         '<div class="home-stat-row"><span class="home-stat-label">Dues Status</span><span class="home-stat-val">' + duesBadge + (!duesPaid ? ' <a class="home-stat-paynow" href="#" onclick="showSection(\'dues\',null);return false;">Pay Now →</a>' : '') + '</span></div>' +
         '<div class="home-stat-row"><span class="home-stat-label">Member Since</span><span class="home-stat-val">' + joinedDate + '</span></div>' +
+        '<div class="home-stat-row" id="homeMtaRow"><span class="home-stat-label">MTA Status</span><span class="home-stat-val" id="homeMtaVal"><span class="home-badge-pending">Checking…</span></span></div>' +
         '<a href="#" class="home-pay-btn" onclick="showSection(\'dues\',null);return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> PAY DUES NOW →</a>' +
         '<div class="home-status-quote">"Brotherhood is a commitment to something greater than self."<cite>Kappa Alpha Psi</cite></div>';
     }
+
+    // MTA (Membership Training Academy) status: good for one year; renewed at the January MTA
+    (async function loadMtaStatus() {
+      var el = document.getElementById('homeMtaVal'); if (!el) return;
+      var link = ' <a class="home-stat-paynow" href="/portal/my-certifications.html">';
+      try {
+        var t = await dlaSupabase.from('certification_types').select('id').eq('code', 'mta').maybeSingle();
+        if (t.error || !t.data) { el.innerHTML = '<span class="home-badge-pending">Not set up</span>'; return; }
+        var r = await dlaSupabase.from('member_certificates').select('status,completed_date,expiration_date')
+          .eq('member_id', member.id).eq('cert_type_id', t.data.id).order('completed_date', { ascending: false });
+        var list = (r.data || []);
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        function d(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+        function f(s) { return d(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+        var good = list.filter(function (c) { return c.status === 'verified' && (!c.expiration_date || d(c.expiration_date) >= today); })
+          .sort(function (a, b) { return (b.expiration_date || '9999') > (a.expiration_date || '9999') ? 1 : -1; })[0];
+        if (good) {
+          var left = good.expiration_date ? Math.round((d(good.expiration_date) - today) / 864e5) : null;
+          if (left !== null && left <= 60) {
+            el.innerHTML = '<span class="home-badge-pending">⚠ Renew by ' + f(good.expiration_date) + '</span>' + link + 'Renew →</a>';
+          } else {
+            el.innerHTML = '<span class="home-badge-paid">✓ Current</span>' + (good.expiration_date ? ' <span class="home-stat-sub">through ' + f(good.expiration_date) + '</span>' : '');
+          }
+          return;
+        }
+        if (list.some(function (c) { return c.status === 'pending'; })) { el.innerHTML = '<span class="home-badge-pending">⌛ Under review</span>'; return; }
+        var expired = list.find(function (c) { return c.status === 'verified'; });
+        el.innerHTML = '<span class="home-badge-unpaid">✗ ' + (expired ? 'Expired ' + f(expired.expiration_date) : 'Not on file') + '</span>' + link + 'Upload →</a>';
+      } catch (e) { el.innerHTML = '<span class="home-badge-pending">Unavailable</span>'; }
+    })();
   }
 
   loadNews();
