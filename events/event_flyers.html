@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.png" type="image/png">
+<title>Event Flyers — Denton-Lewisville Alumni Chapter, Kappa Alpha Psi</title>
+<meta name="description" content="Flyers for upcoming chapter events and area celebrations that brothers and friends of the Denton-Lewisville (TX) Alumni Chapter of Kappa Alpha Psi may want to attend.">
+<link rel="canonical" href="https://dlakappa.org/events/event_flyers.html">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Denton-Lewisville (TX) Alumni Chapter — Kappa Alpha Psi">
+<meta property="og:title" content="Event Flyers — Denton-Lewisville Alumni Chapter, Kappa Alpha Psi">
+<meta property="og:description" content="Flyers for upcoming chapter events and area celebrations that brothers and friends of the Denton-Lewisville (TX) Alumni Chapter of Kappa Alpha Psi may want to attend.">
+<meta property="og:url" content="https://dlakappa.org/events/event_flyers.html">
+<meta property="og:image" content="https://dlakappa.org/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Event Flyers — Denton-Lewisville Alumni Chapter, Kappa Alpha Psi">
+<meta name="twitter:description" content="Flyers for upcoming chapter events and area celebrations that brothers and friends of the Denton-Lewisville (TX) Alumni Chapter of Kappa Alpha Psi may want to attend.">
+<meta name="twitter:image" content="https://dlakappa.org/img/og-share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+.sub-nav{display:block!important;position:sticky;top:58px;z-index:9998;}
+.flyer-sec{border-bottom:0}
+.flyer-empty{text-align:center;color:#6b5e57;background:#fff;border:1px dashed #d8cbb4;padding:2rem;max-width:640px;margin:0 auto}
+.flyer-empty a{color:#70110c;font-weight:700}
+</style>
+</head>
+<body data-page="events">
+<div id="site-nav-placeholder"></div><noscript><nav aria-label="Site menu" style="background:#70110C;padding:.7rem 1rem;text-align:center;font:600 .9rem Arial,sans-serif;line-height:1.9;"><a href="/" style="color:#F2D27A;font-weight:700;margin-right:.5rem;">Denton-Lewisville (TX) Alumni Chapter</a> <a href="/" style="color:#fff;">Home</a> &middot; <a href="/about/overview.html" style="color:#fff;">About</a> &middot; <a href="/about/chapter_history.html" style="color:#fff;">History</a> &middot; <a href="/about/chapter_leadership.html" style="color:#fff;">Leadership</a> &middot; <a href="/membership.html" style="color:#fff;">Membership</a> &middot; <a href="/programs.html" style="color:#fff;">Programs</a> &middot; <a href="/events.html" style="color:#fff;">Events</a> &middot; <a href="/blog/" style="color:#fff;">News</a> &middot; <a href="/resources.html" style="color:#fff;">Resources</a> &middot; <a href="/contact.html" style="color:#fff;">Contact</a> &middot; <a href="/portal/login.html" style="color:#fff;">Member Login</a></nav></noscript>
+<div class="sub-nav">
+  <div class="wrap">
+    <a href="/events.html">Events &amp; Calendar</a>
+    <a href="/events/event_flyers.html" class="active">Event Flyers</a>
+    <a href="/events/our_community.html">Our Community</a>
+    <a href="/blog/">DLA News</a>
+  </div>
+</div>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">DLA Kappa</div>
+      <h1>Event Flyers</h1>
+      <div class="gold-bar"></div>
+      <p>Flyers for chapter events and area celebrations that brothers and friends may want to attend.</p>
+    </div>
+  </div>
+
+  <section id="flyers" class="flyer-sec" aria-labelledby="flyers-title">
+    <div class="wrap">
+      <div class="flyer-head">
+        <div class="eyebrow">Flyers</div>
+        <h2 id="flyers-title">Upcoming Events &amp; Flyers</h2>
+        <p>Chapter events and area celebrations brothers and friends may want to attend. Click a flyer to see it full size.</p>
+      </div>
+      <div class="flyer-grid"></div>
+      <p class="flyer-empty" id="flyerEmpty" hidden>No flyers are posted right now. See the <a href="/events.html">Events &amp; Calendar</a> for upcoming chapter events.</p>
+      <p class="flyer-note">Events hosted by other chapters or organizations are shared for information. Ticket sales and details are handled by each host.</p>
+    </div>
+  </section>
+
+<script src="/js/nav.js"></script>
+<script src="/js/announcements.js" defer></script>
+<script>
+/* show a friendly note if no flyers are posted */
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var g = document.querySelector('#flyers .flyer-grid');
+    if (g && !g.children.length) document.getElementById('flyerEmpty').hidden = false;
+  }, 2500);
+});
+</script>
+</body>
+</html>

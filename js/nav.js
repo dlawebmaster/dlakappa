@@ -38,6 +38,7 @@
         <a href="/events.html" data-page="events">Events</a>
         <div class="drop">
           <a href="/events.html">Events &amp; Calendar</a>
+          <a href="/events/event_flyers.html">Event Flyers</a>
           <a href="/events/our_community.html">Our Community</a>
           <a href="/blog/">DLA News</a>
           <a href="/videos.html">Video Library</a>
