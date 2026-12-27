@@ -213,8 +213,8 @@ let isLoggedIn = false;
   const ADMINS = ['webmaster@dlakappa.org', 'marcus.d.taylor.kapsi@gmail.com'];
   if (ADMINS.includes(session.user.email.toLowerCase())) {
     const adminLink = document.createElement('a');
-    adminLink.href = '/portal/blog-admin.html';
-    adminLink.textContent = 'Blog Admin';
+    adminLink.href = '/portal/admin.html#blog';
+    adminLink.textContent = 'Manage News';
     adminLink.style.cssText = 'color:#c69a3f;font-weight:700;';
     document.querySelector('.nav-links .signout').before(adminLink);
   }

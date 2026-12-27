@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <script src="/assets/js/portal-guard.js"></script>
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -303,35 +303,26 @@ dl.gloss dd{margin:0;font-size:.94rem;color:var(--ink-2)}
   body.print-cert .cert-box{border-color:#80251f !important}
 }
 </style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Lesson content inside the shared course player */
+body{background:#fff}
+.cp-lesson{padding:0 !important;font-size:15.5px}
+.cp-lesson .lhero{background:none !important;color:var(--ink-2) !important;padding:0 0 1.4rem !important;border:0 !important}
+.cp-lesson .lhero::after{display:none}
+.cp-lesson .lhero h1,.cp-lesson .lhero .eyebrow{display:none}
+.cp-lesson .lhero .lead{color:#5f6368 !important;font-size:.95rem;max-width:none;margin:0}
+.cp-lesson .hero-meta span{color:#70110c;border-color:#e3c9c6}
+.cp-lesson .body,.cp-lesson .exam-section,.cp-lesson .cert-screen{max-width:none;padding:0 !important}
+.cp-lesson .lfoot,.themebtn{display:none !important}
+</style>
 </head>
 <body>
 
 <div class="app">
-  <!-- SIDEBAR -->
-  <aside class="rail" id="rail">
-    <div class="rail-head">
-      <img class="crest" id="crestSm" alt="Kappa Alpha Psi coat of arms">
-      <h1 class="rail-title">Event Insurance Checklist</h1>
-      <p class="rail-sub">Course</p>
-      <div class="progwrap">
-        <div class="progbar"><i id="pbar"></i></div>
-        <span class="progpct" id="ppct">0%</span>
-      </div>
-    </div>
-    <nav class="rail-nav" id="railnav"></nav>
-  </aside>
-  <div class="scrim" id="scrim"></div>
-
-  <!-- MAIN -->
   <div class="main">
-    <div class="topbar" id="topbar">
-      <button class="burger" id="burger" aria-label="Open course menu" aria-controls="rail" aria-expanded="false">&#9776;</button>
-      <b id="topTitle">Course Introduction</b>
-    </div>
 
-
-    <!-- ══════════════ COVER ══════════════ -->
-    <section class="lesson cover on" data-part="Course Overview" data-nav="Course Introduction">
+  <section class="lesson cover on" data-part="Course Overview" data-nav="Course Introduction">
       <div class="cover-top">
         <img class="crest-lg" id="crestLg" alt="Kappa Alpha Psi coat of arms">
         <p class="kicker">Kappa Alpha Psi Fraternity, Inc.</p>
@@ -4541,109 +4532,9 @@ var examSel = {};
 var examScore = null;
 var examAttempted = false;
 
-// ── NAV ──
-var lessons = [].slice.call(document.querySelectorAll(".lesson"));
-var nav = document.getElementById("railnav");
-var rail = document.getElementById("rail");
-var scrim = document.getElementById("scrim");
-var burger = document.getElementById("burger");
-var visited = {};
 var current = 0;
-var total = lessons.length;
-
-var lastPart = null, counter = 0;
-lessons.forEach(function(sec, i){
-  var part = sec.getAttribute("data-part") || "";
-  if(part !== lastPart){
-    var h = document.createElement("p");
-    h.className = "nav-part";
-    h.textContent = part;
-    nav.appendChild(h);
-    lastPart = part;
-  }
-  var isCover = sec.classList.contains("cover");
-  if(!isCover) counter++;
-  var n = isCover ? "—" : String(counter);
-  var btn = document.createElement("button");
-  btn.className = "nav-item";
-  btn.type = "button";
-  btn.dataset.idx = String(i);
-  btn.innerHTML = '<span class="nav-n">'+n+'</span><span>'+sec.getAttribute("data-nav")+'</span>';
-  btn.addEventListener("click", function(){ go(i); closeRail(); });
-  nav.appendChild(btn);
-  var eb = sec.querySelector(".eyebrow");
-  if(eb && !eb.textContent.trim()){
-    eb.innerHTML = part + (isCover ? "" : " &nbsp;&middot;&nbsp; Lesson " + n);
-  }
-});
-var navItems = [].slice.call(nav.querySelectorAll(".nav-item"));
-
-function go(i){
-  if(i < 0 || i >= total) return;
-  lessons[current].classList.remove("on");
-  current = i;
-  lessons[current].classList.add("on");
-  visited[i] = true;
-  navItems.forEach(function(b, k){
-    b.setAttribute("aria-current", k === i ? "true" : "false");
-    if(visited[k]) b.classList.add("done");
-  });
-  var a = navItems[i];
-  if(a && a.scrollIntoView) a.scrollIntoView({block:"nearest"});
-  document.getElementById("topTitle").textContent = lessons[i].getAttribute("data-nav") || "";
-  // footer nav state for the active lesson
-  [].forEach.call(lessons[i].querySelectorAll(".lfoot .navbtn[data-rel]"), function(b){
-    var rel = parseInt(b.getAttribute("data-rel"), 10);
-    var t = i + rel;
-    b.disabled = (t < 0 || t >= total);
-    if(rel > 0){
-      b.innerHTML = (i === total - 1) ? "End of course" : "Continue &#8594;";
-    }
-  });
-  [].forEach.call(lessons[i].querySelectorAll("[data-count]"), function(s){
-    s.textContent = (i+1) + " of " + total;
-  });
-  updateProgress();
-  window.scrollTo({top:0, behavior:"auto"});
-  if(lessons[i].querySelector("#certName")){
-    document.getElementById("certDate").textContent = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
-    if(examScore !== null){
-      var pct = Math.round(examScore / QN * 100);
-      document.getElementById("certScore").textContent = "Final Score: "+pct+"% ("+examScore+"/"+QN+" correct)";
-    }
-  }
-}
+function go(i){ CoursePlayer.go(i <= 0 ? -1 : i - 1); }
 window.go = go;
-
-function updateProgress(){
-  var done = Object.keys(visited).length;
-  var pct = Math.round(done / total * 100);
-  document.getElementById("pbar").style.width = pct + "%";
-  document.getElementById("ppct").textContent = pct + "%";
-}
-
-// footer prev/continue buttons across all lessons
-[].forEach.call(document.querySelectorAll(".lfoot .navbtn[data-rel]"), function(b){
-  b.addEventListener("click", function(){
-    go(current + parseInt(b.getAttribute("data-rel"), 10));
-  });
-});
-
-// Mobile rail
-function closeRail(){
-  rail.classList.remove("open");
-  scrim.classList.remove("on");
-  burger.setAttribute("aria-expanded","false");
-}
-burger.addEventListener("click", function(){
-  var open = rail.classList.toggle("open");
-  scrim.classList.toggle("on", open);
-  burger.setAttribute("aria-expanded", open ? "true" : "false");
-});
-scrim.addEventListener("click", closeRail);
-document.addEventListener("keydown", function(e){
-  if(e.key === "Escape" && rail.classList.contains("open")) closeRail();
-});
 
 // Scenario reveal buttons
 [].forEach.call(document.querySelectorAll(".scenario-card .revbtn"), function(btn){
@@ -4716,6 +4607,9 @@ window.gradeExam = function(){
   if(pass){
     res.innerHTML = '<div class="note go"><span class="note-k">&#10003; Passed &mdash; '+pct+'%</span><p>You answered '+correct+' of '+QN+' questions correctly. Review any missed questions above, then enter your name below and click <strong>View Certificate</strong>.</p><label style="display:block;margin-top:.9rem;font-size:.85rem;font-weight:600;color:var(--ink)">Name for certificate:<input id="certInput" type="text" placeholder="e.g. Marcus Taylor" autocomplete="name" style="display:block;width:100%;margin-top:.4rem;padding:.55rem .8rem;border:1px solid var(--rule,#ccc);border-radius:3px;font-size:.9rem;background:var(--surface,#fff);color:var(--ink,#111);font-family:inherit"/></label></div>';
     document.getElementById("examNext").disabled = false;
+    window.__examResult = {pct: pct, correct: correct, total: (typeof QN !== "undefined" ? QN : ANSWERS.length)};
+    CoursePlayer.setExamScore(pct);
+    CoursePlayer.complete(CoursePlayer.current(), true);
     setTimeout(function(){ var inp=document.getElementById("certInput"); if(inp) inp.focus(); }, 60);
   } else {
     res.innerHTML = '<div class="note stop"><span class="note-k">&#10007; Score: '+pct+'% &mdash; Retry Required</span><p>You answered '+correct+' of '+QN+' correctly. A score of 80% ('+Math.ceil(QN*0.8)+' of '+QN+') is required. The correct answers and explanations are now shown under each question &mdash; review them, revisit the modules they came from, and try again. There is no limit on attempts.</p></div>';
@@ -4742,8 +4636,8 @@ window.printCert = function(){
 window.viewCert = function(){
   var inp = document.getElementById("certInput");
   var name = inp ? inp.value.trim() : "";
-  document.getElementById("certName").textContent = name || "Brother";
-  go(current + 1);
+  if(name) window.__certName = name;
+  CoursePlayer.go("cert");
 };
 
 // Readiness tool
@@ -4785,23 +4679,52 @@ window.viewCert = function(){
   });
 })();
 
-// Theme
-var themeKey = "kap_eic_theme";
-var root = document.documentElement;
-try{ var saved = localStorage.getItem(themeKey); if(saved) root.setAttribute("data-theme", saved); }catch(e){}
-document.getElementById("themeBtn").addEventListener("click", function(){
-  var cur = root.getAttribute("data-theme");
-  if(!cur){
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    cur = prefersDark ? "dark" : "light";
-  }
-  var next = cur === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  try{ localStorage.setItem(themeKey, next); }catch(e){}
-});
-
-go(0);
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script>
+CoursePlayer.init({
+  key: "eic",
+  title: "Event Insurance Checklist",
+  image: "/img/event_insurance_checklist_card.webp",
+  mount: '.app',
+  intro: '.lesson.cover',
+  certificate: '#certName',
+  gateMessage: 'Pass the final exam (80% or higher) to complete this step.',
+  canComplete: function (sec) { var b = sec.querySelector('#examNext'); return !b || !b.disabled; },
+  onEnter: function (sec) {
+    if (!sec.querySelector('#certName')) return;
+    document.getElementById('certName').textContent = window.__certName || CoursePlayer.memberName || 'Brother';
+    var d = document.getElementById('certDate'); if (d) d.textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    var r = window.__examResult, s = document.getElementById('certScore');
+    if (r && s) s.textContent = 'Final Score: ' + r.pct + '% (' + r.correct + '/' + r.total + ' correct)';
+  },
+  resources: [
+    {
+        "label": "Committee Program Management Course",
+        "href": "/portal/committee_pm_course.html"
+    },
+    {
+        "label": "Code of Conduct Certification",
+        "href": "/portal/code_of_conduct_training.html"
+    },
+    {
+        "label": "Flyer Requests",
+        "href": "/portal/flyer-request.html"
+    },
+    {
+        "label": "Chapter Resources",
+        "href": "/resources.html"
+    },
+    {
+        "label": "All Training Courses",
+        "href": "/portal/training.html"
+    }
+]
+});
 </script>
 </body>
 </html>

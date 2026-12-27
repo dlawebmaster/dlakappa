@@ -150,9 +150,19 @@
   CP.go = function (i) { if (i === 'cert') location.hash = '#certificate'; else if (i < 0) location.hash = ''; else location.hash = '#lesson-' + (i + 1); };
   CP.current = function () { return current; };
 
+  /* Chapter banner: makes clear this is the Denton-Lewisville internal portal */
+  function bannerHtml() {
+    return '<div class="cp-brand"><a class="cp-brand-id" href="/portal/training.html" title="DLA Training Portal">' +
+      '<img src="/img/kappa-crest.webp" alt="Denton-Lewisville Alumni Chapter crest">' +
+      '<span><b>Denton-Lewisville</b><small>Kappa Alpha Psi Fraternity, Inc.</small></span></a>' +
+      '<div class="cp-brand-note"><strong>Internal Chapter Training Portal</strong><span>For Denton-Lewisville (TX) Alumni Chapter members only. ' +
+      'This is not a training site of IHQ, the Southwestern Province, or Curriculead.</span></div></div>';
+  }
+
   /* ---------- layout ---------- */
   function build(intro) {
     root = el('div', 'cp-root');
+    root.insertAdjacentHTML('beforeend', bannerHtml());
     var crumbTitle = esc(cfg.title || document.title);
 
     /* course page */

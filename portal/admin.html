@@ -3123,4 +3123,15 @@
 
 })();
 </script>
+<script>
+/* Open a tab from the address, e.g. /portal/admin.html#blog or #announcements */
+(function () {
+  function openFromHash() {
+    var h = (location.hash || '').replace('#', '').toLowerCase(); if (!h) return;
+    var btn = document.querySelector('.admin-tab-btn[data-panel="panel-' + h + '"]'); if (btn) btn.click();
+  }
+  window.addEventListener('load', function () { setTimeout(openFromHash, 50); });
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>
 </body>

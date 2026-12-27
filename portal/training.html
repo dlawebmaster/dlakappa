@@ -743,7 +743,6 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
       return a;
     };
     signout.before(mkLink('/portal/admin.html', 'Admin'));
-    signout.before(mkLink('/portal/blog-admin.html', 'Blog Admin'));
   }
 })();
 document.getElementById('signOutBtn').addEventListener('click', async (e) => {
