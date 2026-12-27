@@ -886,6 +886,10 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
 }
 .forms-group-label { font-size:.62rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#70110c; margin:1.4rem 0 .6rem; padding-bottom:.35rem; border-bottom:1px solid #efe7dc; }
 .my-subs-card { margin-bottom:.4rem; border-color:#d4aa35; background:#fffaf0; }
+.surveys-grid { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; }
+.surveys-grid .assessment-card { flex-wrap:wrap; height:100%; }
+.surveys-grid .assess-text { flex:1 1 180px; min-width:0; }
+@media(max-width:700px) { .surveys-grid { grid-template-columns:1fr; } }
 .my-subs-grid { margin-bottom:1.25rem; }
 .my-subs-grid .my-subs-card { margin-bottom:0; }
 .form-goes { display:block; margin-top:.35rem; font-size:.68rem; font-weight:600; color:#8a6d2f; letter-spacing:.02em; }
@@ -1313,7 +1317,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
   <button class="msn-btn" onclick="showSection('guidelines',null);mobNavActivate(this)">Guidelines</button>
   <button class="msn-btn" onclick="showSection('news',null);mobNavActivate(this)">News</button>
   <button class="msn-btn" onclick="showSection('documents',null);mobNavActivate(this)">Docs</button>
-  <button class="msn-btn" onclick="showSection('assessments',null);mobNavActivate(this)">Forms</button>
+  <button class="msn-btn" onclick="showSection('assessments',null);mobNavActivate(this)">Forms &amp; Tools</button>
   <button class="msn-btn" onclick="showSection('surveys',null);mobNavActivate(this)">Assessments</button>
   <button class="msn-btn" onclick="showSection('calls',null);mobNavActivate(this)">Calls</button>
   <button class="msn-btn" onclick="showSection('shop',null);mobNavActivate(this)">Vendors</button>
@@ -1401,7 +1405,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
         </a>
         <a href="#" onclick="showSection('assessments',this);return false;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><polyline points="9 12 11 14 15 10"/></svg>
-          Forms
+          Forms &amp; Tools
         </a>
         <a href="#" onclick="showSection('surveys',this);return false;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -1491,7 +1495,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
         </a>
         <a class="home-qa-card" href="#" onclick="showSection('assessments',null);return false;">
           <div class="home-qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#70110c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><polyline points="9 12 11 14 15 10"/></svg></div>
-          <span class="home-qa-label">Forms</span>
+          <span class="home-qa-label">Forms &amp; Tools</span>
           <span class="home-qa-desc">Requests, tools and submissions</span>
           <span class="home-qa-arrow">→</span>
         </a>
@@ -1894,7 +1898,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
       </div>
       <div class="section-block-body compact">
         <p style="font-size:.85rem;color:#6b5e57;margin:0 0 1rem;">Chapter surveys and assessments. Your feedback shapes the direction of our chapter.</p>
-        <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:0;">
+        <div class="surveys-grid">
           <a class="assessment-card" href="https://form.jotform.com/261490578388068" target="_blank" rel="noopener">
             <div class="assess-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
@@ -1924,7 +1928,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
         <div class="section-block-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="#f2ebd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><polyline points="9 12 11 14 15 10"/></svg>
         </div>
-        <div class="section-block-title">Forms</div>
+        <div class="section-block-title">Forms &amp; Tools</div>
       </div>
       <div class="section-block-body compact">
 
