@@ -38,7 +38,7 @@
 <style>.sub-nav{display:block!important;position:sticky;top:58px;z-index:9998;}/* ══════════ EVENTS BROWSER (sidebar + card grid) ══════════ */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ev2{display:grid;grid-template-columns:300px minmax(0,1fr);background:#fff;min-height:70vh}
-.ev2-side{background:#2a0604;color:#f2ebd7;padding:2.2rem 1.4rem 2.6rem;font-family:'Archivo',system-ui,sans-serif}
+.ev2-side{background:#70110c;color:#f2ebd7;padding:2.2rem 1.4rem 2.6rem;font-family:'Archivo',system-ui,sans-serif}
 .ev2-search{display:flex;border-bottom:2px solid #c69a3f;margin-bottom:2rem}
 .ev2-search input{flex:1;min-width:0;background:none;border:0;color:#f2ebd7;font-size:1rem;padding:.65rem .2rem;outline:none}
 .ev2-search input::placeholder{color:#f2ebd7;opacity:.85}
@@ -56,14 +56,14 @@
 .ev2-cal-head button{background:none;border:0;color:#f2ebd7;font-size:1.3rem;cursor:pointer;padding:0 .4rem}
 .ev2-cal-dow,.ev2-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
 .ev2-cal-dow span{font-size:.8rem;padding-bottom:.4rem}
-.ev2-cal-grid button{background:none;border:0;color:rgba(242,235,215,.75);font-size:.85rem;font-weight:600;padding:.48rem 0;cursor:pointer;border-radius:2px}
-.ev2-cal-grid button:hover{background:rgba(242,235,215,.12);color:#f2ebd7}
-.ev2-cal-grid button.has{background:#70110c;color:#f2ebd7}
+.ev2-cal-grid button{background:none;border:0;color:rgba(242,235,215,.85);font-size:.85rem;font-weight:600;padding:.48rem 0;cursor:pointer;border-radius:2px}
+.ev2-cal-grid button:hover{background:rgba(242,235,215,.16);color:#f2ebd7}
+.ev2-cal-grid button.has{background:#2a0604;color:#f2ebd7}
 .ev2-cal-grid button.has::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:#c69a3f;margin:2px auto 0}
 .ev2-cal-grid button.today{outline:1px solid #c69a3f}
 .ev2-cal-grid button.sel{background:#c69a3f;color:#2a0604}
 .ev2-cal-grid button.out{visibility:hidden}
-.ev2-cal-hint{font-size:.72rem;color:rgba(242,235,215,.6);margin:.6rem 0 0}
+.ev2-cal-hint{font-size:.72rem;color:rgba(242,235,215,.75);margin:.6rem 0 0}
 .ev2-cats label{display:flex;align-items:center;gap:.6rem;font-size:.95rem;padding:.32rem 0;cursor:pointer}
 .ev2-cats input{width:16px;height:16px;accent-color:#c69a3f}
 .ev2-more{background:none;border:0;color:#c69a3f;font-weight:700;font-size:.95rem;padding:.4rem 0;cursor:pointer}
@@ -220,7 +220,7 @@
             <div class="ev2-cal-head"><button type="button" id="ev2Prev" aria-label="Previous month">&larr;</button><span id="ev2Month" aria-live="polite"></span><button type="button" id="ev2Next" aria-label="Next month">&rarr;</button></div>
             <div class="ev2-cal-dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
             <div class="ev2-cal-grid" id="ev2Grid"></div>
-            <p class="ev2-cal-hint">Gold days have events. Tap a day to see it.</p>
+            <p class="ev2-cal-hint">Dark days with a gold dot have events. Tap a day to see it.</p>
           </div>
         </div>
         <div class="ev2-block">
