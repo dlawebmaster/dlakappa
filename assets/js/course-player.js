@@ -168,6 +168,7 @@
   CP.go = function (i) { if (i === 'cert') location.hash = '#certificate'; else if (i < 0) location.hash = ''; else location.hash = '#lesson-' + (i + 1); };
   CP.current = function () { return current; };
   CP.isDone = function (i) { return !!steps[i] && isDone(i); };
+  CP.examScore = function () { return state ? state.exam : null; };
   CP.count = function () { return steps.length; };
 
   /* Chapter banner: makes clear this is the Denton-Lewisville internal portal */

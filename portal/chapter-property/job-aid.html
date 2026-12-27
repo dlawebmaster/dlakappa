@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Accountability Job Aid — Denton-Lewisville KAPSI</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand-primary: #70110c;
+      --brand-secondary: #f2ebd7;
+      --brand-accent: #4a0b09;
+      --brand-border: #c8b89a;
+      --brand-muted: #6b5744;
+      --text: #1a1a1a;
+      --text-light: #4a4a4a;
+      --white: #ffffff;
+      --success: #1a6b3a;
+      --error: #8b1c1c;
+      --info: #1a4a8b;
+      --info-bg: #e8f0ff;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* ===== Print header/footer ===== */
+    @media print {
+      @page { size: letter; margin: 0.6in 0.5in; }
+      .no-print { display: none !important; }
+      .page-break { break-before: page; }
+      body { font-size: 9pt; }
+      h1 { font-size: 14pt; }
+      h2 { font-size: 11pt; }
+      h3 { font-size: 10pt; }
+      table { font-size: 8.5pt; }
+    }
+
+    /* ===== Screen layout ===== */
+    @media screen {
+      body { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+    }
+
+    /* ===== Document Header ===== */
+    .doc-header {
+      background: var(--brand-primary);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .doc-header-org { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+    .doc-header-title { font-size: 1.3rem; font-weight: 800; margin: 0.25rem 0 0.15rem; }
+    .doc-header-meta { font-size: 0.78rem; opacity: 0.85; }
+    .doc-header-policy { font-size: 0.78rem; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.3); }
+
+    /* ===== Print button ===== */
+    .no-print {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+    .no-print button {
+      background: var(--brand-primary);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .no-print button:hover { background: var(--brand-accent); }
+
+    /* ===== Sections ===== */
+    .section { margin-bottom: 1.5rem; }
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-primary);
+      border-bottom: 2.5px solid var(--brand-primary);
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ===== Tables ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.75rem;
+    }
+    th {
+      background: var(--brand-primary);
+      color: var(--white);
+      text-align: left;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td {
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid #e0d8cc;
+      vertical-align: top;
+      font-size: 0.85rem;
+    }
+    tr:nth-child(even) td { background: var(--brand-secondary); }
+    tr:hover td { background: #e8dfd0; }
+    .highlight-row td { background: #f9e8e8 !important; font-weight: 600; }
+
+    /* ===== PCN Anatomy ===== */
+    .pcn-anatomy {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      border: 2px solid var(--brand-border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .pcn-seg {
+      flex: 1;
+      text-align: center;
+      border-right: 2px solid var(--brand-border);
+    }
+    .pcn-seg:last-child { border-right: none; }
+    .pcn-seg-code {
+      background: var(--brand-primary);
+      color: var(--white);
+      padding: 0.4rem;
+      font-weight: 800;
+      font-size: 1rem;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.06em;
+    }
+    .pcn-seg-label {
+      background: var(--brand-secondary);
+      padding: 0.3rem 0.4rem;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-muted);
+    }
+    .pcn-seg-meaning {
+      padding: 0.35rem 0.4rem;
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+
+    /* ===== Security Levels ===== */
+    .level-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .level-card {
+      border: 2px solid var(--brand-border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .level-card-header {
+      padding: 0.4rem 0.6rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+    .level-1 .level-card-header { background: #1a5c2a; }
+    .level-2 .level-card-header { background: #1a4a8b; }
+    .level-3 .level-card-header { background: #8b6c1a; }
+    .level-4 .level-card-header { background: var(--brand-primary); }
+    .level-card-body { padding: 0.4rem 0.6rem; font-size: 0.82rem; line-height: 1.4; }
+
+    /* ===== Checklist ===== */
+    .checklist { list-style: none; padding: 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.25rem 0;
+      font-size: 0.85rem;
+      border-bottom: 1px dotted #d0c8b8;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-box {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--brand-muted);
+      border-radius: 2px;
+      margin-top: 0.15rem;
+      display: inline-block;
+    }
+    .checklist .section-head {
+      font-weight: 700;
+      color: var(--brand-primary);
+      background: var(--brand-secondary);
+      padding: 0.2rem 0.4rem;
+      border-radius: 2px;
+      margin-top: 0.4rem;
+      border-bottom: none;
+      display: block;
+    }
+
+    /* ===== Two-column ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* ===== Callout ===== */
+    .callout {
+      border-left: 4px solid var(--brand-primary);
+      background: var(--brand-secondary);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .callout strong { color: var(--brand-primary); }
+
+    /* ===== Key-value pairs ===== */
+    .kv-list { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.75rem; font-size: 0.85rem; }
+    .kv-key { font-weight: 700; color: var(--brand-primary); white-space: nowrap; }
+    .kv-val { color: var(--text); }
+
+    /* ===== Footer ===== */
+    .doc-footer {
+      margin-top: 2rem;
+      padding-top: 0.75rem;
+      border-top: 2px solid var(--brand-border);
+      font-size: 0.72rem;
+      color: var(--brand-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .page-break-hint {
+      display: block;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #999;
+      margin: 0.5rem 0;
+      border-top: 1px dashed #ddd;
+      padding-top: 0.5rem;
+    }
+    @media print { .page-break-hint { display: none; } }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- Document Header -->
+  <div class="doc-header">
+    <div class="doc-header-org">Kappa Alpha Psi Fraternity, Inc. · Denton-Lewisville (TX) Alumni Chapter</div>
+    <div class="doc-header-title">Property Accountability Quick-Reference Job Aid</div>
+    <div class="doc-header-meta">Chapter Property Accountability Training · v1.0</div>
+    <div class="doc-header-policy">Policy Reference: POL-PROP-2026-01 | For internal chapter use only</div>
+  </div>
+
+  <!-- ============================
+       SECTION 1: PCN SYSTEM
+  ============================ -->
+  <div class="section">
+    <div class="section-title">1. Property Control Number (PCN) System</div>
+
+    <div class="pcn-anatomy" aria-label="PCN format anatomy">
+      <div class="pcn-seg">
+        <div class="pcn-seg-code">DLA</div>
+        <div class="pcn-seg-label">Prefix</div>
+        <div class="pcn-seg-meaning">Denton-Lewisville Alumni — fixed identifier for all chapter property</div>
+      </div>
+      <div class="pcn-seg">
+        <div class="pcn-seg-code">[OWN]</div>
+        <div class="pcn-seg-label">Ownership</div>
+        <div class="pcn-seg-meaning"><strong>CH</strong> = Chapter-owned<br><strong>IN</strong> = Individual-custodied</div>
+      </div>
+      <div class="pcn-seg">
+        <div class="pcn-seg-code">[CAT]</div>
+        <div class="pcn-seg-label">Category</div>
+        <div class="pcn-seg-meaning"><strong>RI</strong> = Ritual<br><strong>AV</strong> = Audio/Video<br><strong>FI</strong> = Financial<br><strong>AD</strong> = Admin<br><strong>ME</strong> = Membership</div>
+      </div>
+      <div class="pcn-seg">
+        <div class="pcn-seg-code">[ITEM]</div>
+        <div class="pcn-seg-label">Item ID</div>
+        <div class="pcn-seg-meaning">Sequential number (e.g., 001, 002, 003) assigned when asset is registered</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Example:</strong> DLA–CH–RI–001 = Denton-Lewisville Alumni, Chapter-owned, Ritual category, Item #001 (e.g., Charter)
+    </div>
+
+    <table aria-label="Ownership codes">
+      <thead>
+        <tr><th>Code</th><th>Ownership Type</th><th>Who Holds It</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>CH</strong></td><td>Chapter-owned</td><td>Chapter collectively; officer-to-officer transfer at transition</td></tr>
+        <tr><td><strong>IN</strong></td><td>Individual-custodied</td><td>Member holds in personal custody; still chapter property on record</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================
+       SECTION 2: ASSET CATEGORIES
+  ============================ -->
+  <div class="section">
+    <div class="section-title">2. Asset Categories &amp; Examples</div>
+
+    <table aria-label="Asset categories and examples">
+      <thead>
+        <tr><th>Category Code</th><th>Category Name</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>RI</strong></td><td>Ritual / Ceremonial</td><td>Charter, ritual paraphernalia, regalia, ceremonial items</td></tr>
+        <tr><td><strong>AV</strong></td><td>Audio / Visual</td><td>PA system, projector, screen, camera, cables, cases</td></tr>
+        <tr><td><strong>FI</strong></td><td>Financial Instruments</td><td>Checkbook, stamps, financial records, treasurer materials</td></tr>
+        <tr><td><strong>AD</strong></td><td>Administrative</td><td>Membership files, meeting minutes, chapter seal, forms</td></tr>
+        <tr><td><strong>ME</strong></td><td>Membership / Intake</td><td>Intake materials, line documents, pledge records</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================
+       SECTION 3: STORAGE LOCATION CODES
+  ============================ -->
+  <div class="section">
+    <div class="section-title">3. Storage Location &amp; Bin System</div>
+
+    <table aria-label="Storage location codes">
+      <thead>
+        <tr><th>Code</th><th>Location Type</th><th>Use / Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>VLT</strong></td><td>Vault / Safe</td><td>Highest-security storage; ritual, financial, critical items</td></tr>
+        <tr><td><strong>LCK</strong></td><td>Locked Cabinet</td><td>Secured cabinet accessible only to authorized officers</td></tr>
+        <tr><td><strong>SEC</strong></td><td>Secure Room</td><td>Dedicated locked room with access control</td></tr>
+        <tr><td><strong>OFF</strong></td><td>Officer's Custody</td><td>Currently in custody of a designated officer</td></tr>
+        <tr><td><strong>STG</strong></td><td>General Storage</td><td>Shared storage for lower-risk items</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Bin Format:</strong> Location Code + Shelf/Row + Position. Example: <strong>VLT-A-01</strong> = Vault, Row A, Position 1.
+    </div>
+  </div>
+
+  <span class="page-break-hint">— continued on next page —</span>
+
+  <!-- ============================
+       SECTION 4: SECURITY ARCHITECTURE
+  ============================ -->
+  <div class="section page-break">
+    <div class="section-title">4. Four-Level Physical Security Architecture</div>
+
+    <div class="level-grid">
+      <div class="level-card level-1">
+        <div class="level-card-header">Level 1 — Perimeter Security (Green)</div>
+        <div class="level-card-body">
+          <strong>What it protects:</strong> Outer boundary of meeting/storage space<br>
+          <strong>Controls:</strong> Locked outer doors, key control, visitor check-in<br>
+          <strong>Who has access:</strong> All chapter members<br>
+          <strong>Assets here:</strong> General equipment, non-sensitive supplies
+        </div>
+      </div>
+      <div class="level-card level-2">
+        <div class="level-card-header">Level 2 — Interior Security (Blue)</div>
+        <div class="level-card-body">
+          <strong>What it protects:</strong> Chapter meeting room / inner space<br>
+          <strong>Controls:</strong> Secondary lock, sign-in log for access<br>
+          <strong>Who has access:</strong> Financial record holders, designated officers<br>
+          <strong>Assets here:</strong> Administrative files, AV equipment, meeting materials
+        </div>
+      </div>
+      <div class="level-card level-3">
+        <div class="level-card-header">Level 3 — Secured Storage (Amber)</div>
+        <div class="level-card-body">
+          <strong>What it protects:</strong> Locked cabinet or dedicated secure room<br>
+          <strong>Controls:</strong> Combination or keyed lock, dual-officer access<br>
+          <strong>Who has access:</strong> Keeper of Records, Treasurer, Polemarch<br>
+          <strong>Assets here:</strong> Membership files, financial instruments, chapter seal
+        </div>
+      </div>
+      <div class="level-card level-4">
+        <div class="level-card-header">Level 4 — Critical Asset Vault (Red)</div>
+        <div class="level-card-body">
+          <strong>What it protects:</strong> Safe or vault<br>
+          <strong>Controls:</strong> Combination known only to 2 officers; dual-control required<br>
+          <strong>Who has access:</strong> Keeper of Records + Polemarch (both required)<br>
+          <strong>Assets here:</strong> Charter, ritual paraphernalia, master property register
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       SECTION 5: SECURITY CLASSIFICATION MATRIX
+  ============================ -->
+  <div class="section">
+    <div class="section-title">5. Security Classification Matrix (A–D)</div>
+
+    <table aria-label="Security classification levels A through D">
+      <thead>
+        <tr><th>Class</th><th>Level</th><th>Asset Types</th><th>Required Storage</th><th>Access</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>A</strong></td>
+          <td>Critical</td>
+          <td>Charter, ritual items, master register</td>
+          <td>Level 4 Vault · Dual-officer control</td>
+          <td>Keeper of Records + Polemarch (both)</td>
+        </tr>
+        <tr>
+          <td><strong>B</strong></td>
+          <td>Sensitive</td>
+          <td>Financial instruments, membership records, chapter seal</td>
+          <td>Level 3 Locked Cabinet/Room</td>
+          <td>Keeper of Records, Treasurer, or Polemarch</td>
+        </tr>
+        <tr>
+          <td><strong>C</strong></td>
+          <td>Controlled</td>
+          <td>AV equipment, administrative files</td>
+          <td>Level 2 Interior (locked office)</td>
+          <td>Designated officers; check-out required</td>
+        </tr>
+        <tr>
+          <td><strong>D</strong></td>
+          <td>General</td>
+          <td>Consumable supplies, general equipment</td>
+          <td>Level 1 General storage</td>
+          <td>All chapter members</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================
+       SECTION 6: CHECK-OUT PROCEDURE
+  ============================ -->
+  <div class="section">
+    <div class="section-title">6. Equipment Check-Out Checklist</div>
+
+    <div class="two-col">
+      <div>
+        <ul class="checklist" aria-label="Check-out steps">
+          <li><span class="section-head">Before Check-Out</span></li>
+          <li><span class="check-box"></span>Locate item's PCN in Master Property Book Register</li>
+          <li><span class="check-box"></span>Verify item status is "Available" (not checked out)</li>
+          <li><span class="check-box"></span>Confirm requestor is an authorized chapter member</li>
+          <li><span class="check-box"></span>Obtain required officer approval if Class A or B item</li>
+
+          <li><span class="section-head">At Check-Out</span></li>
+          <li><span class="check-box"></span>Complete Check-Out Form (Form PROP-CO-01)</li>
+          <li><span class="check-box"></span>Record: member name, PCN, date/time, purpose, expected return</li>
+          <li><span class="check-box"></span>Inspect item for existing damage; note on form</li>
+          <li><span class="check-box"></span>Obtain member signature on form</li>
+          <li><span class="check-box"></span>Update Master Property Book Register — change status to "Checked Out"</li>
+          <li><span class="check-box"></span>File signed form in binder or digital record</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="checklist" aria-label="Return steps">
+          <li><span class="section-head">At Return</span></li>
+          <li><span class="check-box"></span>Inspect item on receipt — compare to departure condition</li>
+          <li><span class="check-box"></span>Document any damage or discrepancy immediately</li>
+          <li><span class="check-box"></span>Return item to its assigned storage location and bin</li>
+          <li><span class="check-box"></span>Complete Return Acknowledgment on original form</li>
+          <li><span class="check-box"></span>Obtain member signature confirming return</li>
+          <li><span class="check-box"></span>Update Master Property Book Register — status back to "Available"</li>
+          <li><span class="check-box"></span>File completed form</li>
+
+          <li><span class="section-head">Overdue Items (48+ hours late)</span></li>
+          <li><span class="check-box"></span>Contact borrower immediately</li>
+          <li><span class="check-box"></span>Escalate to Polemarch if no response within 24 hours</li>
+          <li><span class="check-box"></span>Document escalation in the property file</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <span class="page-break-hint">— continued on next page —</span>
+
+  <!-- ============================
+       SECTION 7: FINANCIAL THRESHOLDS
+  ============================ -->
+  <div class="section page-break">
+    <div class="section-title">7. Financial Accountability Thresholds</div>
+
+    <table aria-label="Financial approval thresholds">
+      <thead>
+        <tr><th>Transaction Type</th><th>Amount Threshold</th><th>Required Approval</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Routine purchase</td><td>Under $100</td><td>Officer discretion; receipt required</td></tr>
+        <tr><td>Standard expenditure</td><td>$100 – $499</td><td>Treasurer approval + receipt</td></tr>
+        <tr class="highlight-row"><td>Major expenditure</td><td>$500 – $999</td><td>Polemarch + Treasurer written approval</td></tr>
+        <tr class="highlight-row"><td>Capital expenditure</td><td>$1,000 and above</td><td>Majority chapter vote + Polemarch + Treasurer</td></tr>
+        <tr><td>Asset disposal / write-off</td><td>Any amount</td><td>Written approval: Keeper of Records + Polemarch</td></tr>
+        <tr><td>Asset sale</td><td>Any amount</td><td>Chapter vote required; proceeds deposited to chapter account</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>All disposals require:</strong> Written documentation of reason (loss, damage, obsolescence) and officer signatures before removal from the Master Property Book.
+    </div>
+  </div>
+
+  <!-- ============================
+       SECTION 8: AUDIT & REPORTING
+  ============================ -->
+  <div class="section">
+    <div class="section-title">8. Audit Schedule &amp; Reporting Requirements</div>
+
+    <table aria-label="Audit schedule">
+      <thead>
+        <tr><th>Audit Type</th><th>Frequency</th><th>Responsible Officer</th><th>Documentation Required</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Spot check / random audit</td><td>Monthly (any time)</td><td>Polemarch or designee</td><td>Spot Check Log entry</td></tr>
+        <tr><td>Semi-annual physical inventory</td><td>Every 6 months</td><td>Keeper of Records</td><td>Full inventory count sheet; discrepancy report</td></tr>
+        <tr><td>Annual comprehensive audit</td><td>Annually</td><td>Keeper of Records + Treasurer</td><td>Complete reconciliation; chapter board approval</td></tr>
+        <tr><td>Officer transition audit</td><td>At every officer change</td><td>Outgoing + Incoming officer</td><td>Signed Custody Transfer Form</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Damage Reporting:</strong> Any damage or loss must be reported within <strong>48 hours</strong> to the Keeper of Records. Complete the Damage/Loss Report form (Form PROP-DR-01) and attach supporting documentation (photos, police report if applicable).
+    </div>
+  </div>
+
+  <!-- ============================
+       SECTION 9: KEY ROLES
+  ============================ -->
+  <div class="section">
+    <div class="section-title">9. Key Roles &amp; Responsibilities</div>
+
+    <table aria-label="Key roles and responsibilities">
+      <thead>
+        <tr><th>Role</th><th>Primary Responsibility</th><th>Key Authority</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Polemarch</strong></td><td>Final accountability for all chapter property</td><td>Co-authorizes Class A access; approves major expenditures</td></tr>
+        <tr><td><strong>Keeper of Records</strong></td><td>Maintains Master Property Book; manages day-to-day custody</td><td>Primary key holder; co-authorizes Class A with Polemarch</td></tr>
+        <tr><td><strong>Treasurer</strong></td><td>Oversees financial instruments; approves expenditures</td><td>Access to Class B items; approves $100–$999 purchases</td></tr>
+        <tr><td><strong>Vice Polemarch</strong></td><td>Assumes property authority when Polemarch is unavailable</td><td>Deputized access with written authorization</td></tr>
+        <tr><td><strong>Chapter Members</strong></td><td>Responsible for items in personal custody; report concerns</td><td>Access to Class D items; check-out privileges for C with approval</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================
+       SECTION 10: FORMS REFERENCE
+  ============================ -->
+  <div class="section">
+    <div class="section-title">10. Required Forms Quick Reference</div>
+
+    <table aria-label="Required forms">
+      <thead>
+        <tr><th>Form Number</th><th>Form Name</th><th>When Used</th><th>Signatures Required</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PROP-CO-01</td><td>Equipment Check-Out Form</td><td>Every item check-out</td><td>Member + Authorizing Officer</td></tr>
+        <tr><td>PROP-RT-01</td><td>Return Acknowledgment</td><td>Attached to PROP-CO-01 at return</td><td>Member + Receiving Officer</td></tr>
+        <tr><td>PROP-CT-01</td><td>Custody Transfer Form</td><td>Officer transitions; long-term custody changes</td><td>Outgoing officer + Incoming officer + Keeper of Records</td></tr>
+        <tr><td>PROP-DR-01</td><td>Damage / Loss Report</td><td>Any damage or loss incident</td><td>Reporting member + Keeper of Records</td></tr>
+        <tr><td>PROP-INV-01</td><td>Physical Inventory Sheet</td><td>Semi-annual and annual audits</td><td>Keeper of Records + Polemarch</td></tr>
+        <tr><td>PROP-DIS-01</td><td>Disposal Authorization Form</td><td>Disposing of / writing off any asset</td><td>Keeper of Records + Polemarch (+ chapter vote if &gt;$1,000)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============================
+       SECTION 11: EMERGENCY PROCEDURES
+  ============================ -->
+  <div class="section">
+    <div class="section-title">11. Emergency Disposition Procedures</div>
+
+    <table aria-label="Emergency procedures">
+      <thead>
+        <tr><th>Situation</th><th>Immediate Action</th><th>Who to Notify</th><th>Documentation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Theft or break-in</td>
+          <td>Secure the area; do not disturb evidence; call police</td>
+          <td>Police · Polemarch · Keeper of Records (within 2 hours)</td>
+          <td>Police report + PROP-DR-01 within 48 hours</td>
+        </tr>
+        <tr>
+          <td>Item discovered missing</td>
+          <td>Search authorized locations; check check-out log</td>
+          <td>Keeper of Records immediately; Polemarch within 24 hours if unresolved</td>
+          <td>PROP-DR-01; note search steps taken</td>
+        </tr>
+        <tr>
+          <td>Fire or flood damage</td>
+          <td>Prioritize life safety first; document damage after</td>
+          <td>Polemarch · Treasurer (insurance); Keeper of Records</td>
+          <td>Photos + PROP-DR-01 + insurance claim docs</td>
+        </tr>
+        <tr>
+          <td>Sudden officer transition</td>
+          <td>Interim officer takes custody immediately; document via PROP-CT-01</td>
+          <td>Polemarch arranges formal transition audit within 30 days</td>
+          <td>Signed PROP-CT-01 for every item transferred</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Document Footer -->
+  <div class="doc-footer">
+    <div>Denton-Lewisville (TX) Alumni Chapter · Kappa Alpha Psi Fraternity, Inc.</div>
+    <div>POL-PROP-2026-01 · Property Accountability Training v1.0</div>
+  </div>
+
+</body>
+</html>

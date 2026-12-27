@@ -1,0 +1,43 @@
+/* ===================================================================
+   PRINT STYLESHEET — Certificate of Completion
+   =================================================================== */
+@media print {
+  /* Hide everything except the certificate */
+  body * { visibility: hidden; }
+  #cert-display, #cert-display * { visibility: visible; }
+  #cert-display {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Ensure colors print */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Certificate layout adjustments for print */
+  .cert-header {
+    background: #70110c !important;
+    color: #ffffff !important;
+  }
+  .cert-body {
+    border-color: #f2ebd7 !important;
+  }
+  .cert-footer {
+    background: #f2ebd7 !important;
+  }
+  .cert-name {
+    color: #70110c !important;
+    border-bottom-color: #70110c !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: landscape;
+    margin: 0.5in;
+  }
+}
