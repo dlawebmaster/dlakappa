@@ -43,7 +43,10 @@
             <div class="field"><label for="fStatus">Show</label><select id="fStatus"><option value="all">Everyone</option><option value="qualified">Qualified</option><option value="soon">Renewal due within 60 days</option><option value="not">Not qualified</option></select></div>
             <div class="field"><label for="fDues">Dues</label><select id="fDues"><option value="all">All members</option><option value="paid">Dues paid</option><option value="unpaid">Dues not paid</option></select></div>
             <div class="field" style="flex:1"><label for="fSearch">Search</label><input type="search" id="fSearch" placeholder="Brother's name or email"></div>
+            <div class="field" style="min-width:150px"><label for="fAsOf">Status as of</label><input type="date" id="fAsOf"></div>
+            <div style="display:flex;gap:6px;padding-bottom:1px"><button type="button" class="btn sm gold" id="asOfReview">Jan 10 review</button><button type="button" class="btn sm ghost" id="asOfToday">Today</button></div>
           </div>
+          <p class="sub" id="asOfNote" style="font-size:12.5px;color:var(--ink-2);margin:0 0 6px"></p>
           <p class="sub" style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">Only verified, unexpired certificates count. &#10003; current &middot; &#9888; expires within 60 days &middot; &#8987; waiting for review &middot; &#10007; missing or expired.</p>
           <div class="tw" id="reportTable"></div>
         </div>

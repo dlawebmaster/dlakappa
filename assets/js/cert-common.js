@@ -1,7 +1,12 @@
 /* Shared certificate logic for the member and admin pages. */
 var DLACert = (function () {
   var SOON_DAYS = 60;
-  function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  var asOf = null; /* null = today; the report can set another date (e.g. the January 10 review) */
+  function today() { if (asOf) return new Date(asOf.getTime()); var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function setAsOf(s) { asOf = s ? parse(s) : null; }
+  /* The chapter reviews MTA every January 10: the next review date on or after today */
+  function nextReview() { var n = new Date(); n.setHours(0, 0, 0, 0); var r = new Date(n.getFullYear(), 0, 10); if (r < n) r = new Date(n.getFullYear() + 1, 0, 10); return r; }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function parse(s) { if (!s) return null; var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function fmt(s) { var d = parse(s); return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
   function fmtTs(s) { return s ? new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
@@ -63,5 +68,5 @@ var DLACert = (function () {
     if (r.error || !r.data) { if (w) w.close(); alert('Could not open the file: ' + (r.error ? r.error.message : 'unknown error')); return; }
     if (w) w.location = r.data.signedUrl; else location.href = r.data.signedUrl;
   }
-  return { state: state, badge: badge, title: title, evaluate: evaluate, overallBadge: overallBadge, fmt: fmt, fmtTs: fmtTs, daysLeft: daysLeft, esc: esc, addMonths: addMonths, uploadFile: uploadFile, openFile: openFile, SOON_DAYS: SOON_DAYS };
+  return { setAsOf: setAsOf, nextReview: nextReview, iso: iso, state: state, badge: badge, title: title, evaluate: evaluate, overallBadge: overallBadge, fmt: fmt, fmtTs: fmtTs, daysLeft: daysLeft, esc: esc, addMonths: addMonths, uploadFile: uploadFile, openFile: openFile, SOON_DAYS: SOON_DAYS };
 })();

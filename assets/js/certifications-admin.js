@@ -26,6 +26,7 @@
     members = r[0].data || []; types = r[1].data || []; certs = r[2].data || [];
     byMember = {}; certs.forEach(function (c) { (byMember[c.member_id] = byMember[c.member_id] || []).push(c); });
     fillSelects(); renderReport(); renderReview(); renderAll(); renderTypes();
+    if (!$('asOfNote').innerHTML) setAsOf($('fAsOf').value);
   }
   function typeOptions(withOther, withAll) {
     return (withAll ? '<option value="all">All</option>' : '<option value="">Choose one...</option>') +
@@ -87,9 +88,20 @@
       }).join('') : '<tr><td colspan="' + (req.length + 3) + '" class="empty">No brothers match these filters.</td></tr>') + '</tbody></table>';
   }
   ['fStatus', 'fDues'].forEach(function (id) { $(id).addEventListener('change', renderReport); });
+  /* Status as of a date. The chapter reviews MTA every January 10; certificates are good for
+     one year from the completion date on the certificate. */
+  function setAsOf(v) {
+    $('fAsOf').value = v || '';
+    C.setAsOf(v || null);
+    $('asOfNote').innerHTML = v ? 'Showing status as of <strong>' + C.fmt(v) + '</strong>. A certificate counts if it is verified and has not expired by that date.' : 'Showing status as of today. The chapter reviews MTA every January 10 (next review: ' + C.fmt(C.iso(C.nextReview())) + ').';
+    renderReport(); renderAll();
+  }
+  $('fAsOf').addEventListener('change', function () { setAsOf(this.value); });
+  $('asOfReview').addEventListener('click', function () { setAsOf(C.iso(C.nextReview())); });
+  $('asOfToday').addEventListener('click', function () { setAsOf(''); });
   $('fSearch').addEventListener('input', renderReport);
   $('printBtn').addEventListener('click', function () {
-    $('printDate').textContent = 'As of ' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' \u00b7 Filter: ' + $('fStatus').options[$('fStatus').selectedIndex].text;
+    $('printDate').textContent = 'Status as of ' + ($('fAsOf').value ? C.fmt($('fAsOf').value) : new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })) + ' \u00b7 Printed ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' \u00b7 Filter: ' + $('fStatus').options[$('fStatus').selectedIndex].text;
     showTab('report'); setTimeout(function () { window.print(); }, 50);
   });
   function csv(name, head, data) {
@@ -104,7 +116,7 @@
     var head = ['Brother', 'Email', 'Membership tier', 'Dues paid'];
     req.forEach(function (t) { head.push(t.name + ' status', t.name + ' expires'); });
     head.push('Overall');
-    csv('dla-qualification-report-' + new Date().toISOString().slice(0, 10) + '.csv', head, list.map(function (r) {
+    csv('dla-qualification-report-as-of-' + ($('fAsOf').value || new Date().toISOString().slice(0, 10)) + '.csv', head, list.map(function (r) {
       var row = [name(r.m), r.m.email || '', r.m.membership_tier || '', r.m.dues_paid ? 'Yes' : 'No'];
       r.ev.per.forEach(function (p) { row.push(STATE_TXT[p.state], p.cert ? (p.cert.expiration_date || 'No expiration') : ''); });
       row.push(OVER_TXT[r.ev.overall]); return row;

@@ -1221,6 +1221,8 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
 .home-stat-sub { font-size: .7rem; color: #6b5e57; font-weight: 400; }
 #homeMtaRow .home-stat-label { white-space: nowrap; margin-right: .5rem; }
 #homeMtaRow .home-stat-val { text-align: right; }
+.home-mta-note { font-size: .7rem; color: #6b5e57; line-height: 1.4; padding: 0 0 .6rem; border-bottom: 1px solid #f0ebe3; }
+#homeMtaRow { border-bottom: none; padding-bottom: .25rem; }
 .home-stat-paynow { font-size: .72rem; color: #70110c; font-weight: 700; text-decoration: none; margin-left: .4rem; white-space: nowrap; }
 .home-pay-btn {
   display: flex; align-items: center; justify-content: center; gap: .5rem;
@@ -2849,6 +2851,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         '<div class="home-stat-row"><span class="home-stat-label">Dues Status</span><span class="home-stat-val">' + duesBadge + (!duesPaid ? ' <a class="home-stat-paynow" href="#" onclick="showSection(\'dues\',null);return false;">Pay Now →</a>' : '') + '</span></div>' +
         '<div class="home-stat-row"><span class="home-stat-label">Member Since</span><span class="home-stat-val">' + joinedDate + '</span></div>' +
         '<div class="home-stat-row" id="homeMtaRow"><span class="home-stat-label">MTA Status</span><span class="home-stat-val" id="homeMtaVal"><span class="home-badge-pending">Checking…</span></span></div>' +
+        '<div class="home-mta-note" id="homeMtaNote"></div>' +
         '<a href="#" class="home-pay-btn" onclick="showSection(\'dues\',null);return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> PAY DUES NOW →</a>' +
         '<div class="home-status-quote">"Brotherhood is a commitment to something greater than self."<cite>Kappa Alpha Psi</cite></div>';
     }
@@ -2856,6 +2859,10 @@ document.addEventListener('DOMContentLoaded', async function() {
     // MTA (Membership Training Academy) status: good for one year; renewed at the January MTA
     (async function loadMtaStatus() {
       var el = document.getElementById('homeMtaVal'); if (!el) return;
+      var note = document.getElementById('homeMtaNote');
+      var now0 = new Date(); now0.setHours(0, 0, 0, 0);
+      var rev = new Date(now0.getFullYear(), 0, 10); if (rev < now0) rev = new Date(now0.getFullYear() + 1, 0, 10);
+      if (note) note.textContent = 'Good for one year from the date on your certificate. Reviewed every January 10 (next: ' + rev.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ').';
       var link = ' <a class="home-stat-paynow" href="/portal/my-certifications.html">';
       try {
         var t = await dlaSupabase.from('certification_types').select('id').eq('code', 'mta').maybeSingle();
@@ -2870,7 +2877,9 @@ document.addEventListener('DOMContentLoaded', async function() {
           .sort(function (a, b) { return (b.expiration_date || '9999') > (a.expiration_date || '9999') ? 1 : -1; })[0];
         if (good) {
           var left = good.expiration_date ? Math.round((d(good.expiration_date) - today) / 864e5) : null;
-          if (left !== null && left <= 60) {
+          if (good.expiration_date && d(good.expiration_date) < rev) {
+            el.innerHTML = '<span class="home-badge-pending">⚠ Expires ' + f(good.expiration_date) + ', before the Jan 10 review</span>' + link + 'Renew →</a>';
+          } else if (left !== null && left <= 60) {
             el.innerHTML = '<span class="home-badge-pending">⚠ Renew by ' + f(good.expiration_date) + '</span>' + link + 'Renew →</a>';
           } else {
             el.innerHTML = '<span class="home-badge-paid">✓ Current</span>' + (good.expiration_date ? ' <span class="home-stat-sub">through ' + f(good.expiration_date) + '</span>' : '');
