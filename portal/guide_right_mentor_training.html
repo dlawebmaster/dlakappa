@@ -8,7 +8,7 @@
 <title>Guide Right & Kappa League Mentor Training</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--primary:#70110C;--secondary:#D4AF37;--secondary-light:#FFFBEB;--white:#fff;--text:#1a1a1a;--muted:#666;--border:#ddd;--success:#2a7d3a;--error:#c0392b;--sidebar-w:280px}
+:root{--primary:#70110C;--secondary:#D4AF37;--secondary-light:#FFFBEB;--white:#fff;--text:#1a1a1a;--muted:#666;--border:#ddd;--success:#2a7d3a;--error:#70110c;--sidebar-w:280px}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:var(--text);display:flex;min-height:100vh}
 
 /* SIDEBAR */
@@ -104,7 +104,7 @@ tr:hover td{background:#FFF3B0}
 .kc-feedback{margin-top:14px;padding:14px 18px;border-radius:8px;font-size:14px;display:none}
 .kc-feedback.show{display:block}
 .kc-feedback.correct-fb{background:#f0fdf4;border:1px solid var(--success);color:#166534}
-.kc-feedback.incorrect-fb{background:#fef0f0;border:1px solid var(--error);color:#991b1b}
+.kc-feedback.incorrect-fb{background:#fef0f0;border:1px solid var(--error);color:#70110c}
 .kc-btn{margin-top:16px;background:var(--primary);color:var(--white);border:none;padding:11px 28px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity 0.2s}
 .kc-btn:hover{opacity:0.88}
 
@@ -150,6 +150,14 @@ tr:hover td{background:#FFF3B0}
 .diamond-divider{display:flex;align-items:center;gap:1.1rem;max-width:520px;margin:0 auto;padding:8px 2rem;pointer-events:none;}
 .diamond-divider::before,.diamond-divider::after{content:"";flex:1;height:1px;background:rgba(198,154,63,.38);}
 .diamond-divider span{display:block;width:7px;height:7px;background:#c69a3f;transform:rotate(45deg);flex-shrink:0;}
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Lessons inside the shared course player */
+body{background:#fff !important}
+body > #main{display:none !important}
+body{display:block !important}
+.cp-lesson .hero{border-radius:4px}
 </style>
 </head>
 <body>
@@ -1230,6 +1238,55 @@ function filterPhase(btn,phase){
   });
 }
 buildNav();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script>
+(function () {
+  [].forEach.call(document.querySelectorAll('#main > .page'), function (p, i) {
+    var m = (window.modules || [])[i];
+    p.setAttribute('data-nav', m ? m.title : (i === 9 ? 'Course Complete' : 'Page ' + (i + 1)));
+    p.setAttribute('data-part', i === 0 ? 'Course Overview' : (i <= 8 ? 'Module ' + i : 'Completion'));
+  });
+  var cfg = {
+  "key": "guidright",
+  "title": "Guide Right & Kappa League Mentor Training",
+  "image": "/img/guide_right_thumbnail.webp",
+  "description": "<p>A comprehensive training experience for Kappa men committed to developing the next generation of leaders through mentorship, structure and service.</p><p>Eight modules cover the history and foundation of Guide Right, the Kappa League program and its seven phases, mentor roles and eligibility, building relationships, policies and do's and don'ts, program delivery, and assessment, awards and certification.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>8 Modules</span></div><div class='cp-fact'><b>Activities</b><span>Interactive + Knowledge Checks</span></div><div class='cp-fact'><b>Format</b><span>Self-paced</span></div></div>",
+  "resources": [
+    {
+      "label": "DLA Guide Right",
+      "href": "/dla_guide_right.html"
+    },
+    {
+      "label": "Kappa League",
+      "href": "/kappa-league.html"
+    },
+    {
+      "label": "Code of Conduct Certification",
+      "href": "/portal/code_of_conduct_training.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ],
+  "lessonSelector": "#main > .page",
+  "mount": "#sidebar",
+  "certificate": "#page-9"
+};
+  cfg.onEnter = function (sec, i) { if (window.__cpEnter) window.__cpEnter(sec, i); };
+  CoursePlayer.init(cfg);
+  /* the course's own buttons move between lessons */
+  window.goTo = function (idx) { if (idx === 9) CoursePlayer.go('cert'); else if (idx === 0 && CoursePlayer.current() === -2) CoursePlayer.go(-1); else CoursePlayer.go(idx); };
+  window.completeAndGo = function (from, to) { CoursePlayer.complete(from, true); window.goTo(to); };
+})();
 </script>
 </body>
 </html>

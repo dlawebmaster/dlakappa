@@ -87,11 +87,11 @@ body{font-family:'Inter',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:
 .quiz-opt{padding:10px 14px;border:2px solid #ddd;border-radius:6px;cursor:pointer;font-size:.85rem;text-align:left;background:#fff;transition:border-color .2s;}
 .quiz-opt:hover:not(:disabled){border-color:var(--cr);}
 .quiz-opt.correct{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20;}
-.quiz-opt.wrong{border-color:#c62828;background:#ffebee;color:#b71c1c;}
+.quiz-opt.wrong{border-color:#70110c;background:#ffebee;color:#70110c;}
 .quiz-feedback{margin-top:10px;font-size:.82rem;padding:8px 12px;border-radius:6px;display:none;}
 .quiz-feedback.show{display:block;}
 .quiz-feedback.ok{background:#e8f5e9;color:#2e7d32;}
-.quiz-feedback.bad{background:#ffebee;color:#c62828;}
+.quiz-feedback.bad{background:#ffebee;color:#70110c;}
 /* NAV BAR */
 .nav-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e0ddd6;padding:14px 36px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
 .nav-btn{padding:10px 22px;border-radius:6px;border:none;font-size:.88rem;font-weight:600;cursor:pointer;transition:opacity .2s;}
@@ -111,7 +111,7 @@ body{font-family:'Inter',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:
 .assess-opt:hover{border-color:var(--cr);}
 .assess-opt.selected{border-color:var(--cr);background:#fdf5f5;}
 .assess-opt.correct{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20;}
-.assess-opt.wrong{border-color:#c62828;background:#ffebee;color:#c62828;}
+.assess-opt.wrong{border-color:#70110c;background:#ffebee;color:#70110c;}
 .assess-submit{width:100%;padding:14px;background:var(--cr);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:12px;}
 .assess-submit:disabled{opacity:.4;cursor:not-allowed;}
 /* RESULTS */
@@ -120,7 +120,7 @@ body{font-family:'Inter',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:
 .result-label{font-size:1rem;color:#666;margin:4px 0 16px;}
 .result-badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:.85rem;font-weight:700;margin-bottom:16px;}
 .pass-badge{background:#e8f5e9;color:#2e7d32;}
-.fail-badge{background:#ffebee;color:#c62828;}
+.fail-badge{background:#ffebee;color:#70110c;}
 .result-msg{font-size:.9rem;color:#555;max-width:420px;margin:0 auto;}
 .retry-btn{padding:12px 28px;background:#f0ede7;color:#333;border:none;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;margin-right:12px;}
 .cert-btn{padding:12px 28px;background:var(--cr);color:#fff;border:none;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;}
@@ -156,6 +156,15 @@ body{font-family:'Inter',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:
   #main{margin-left:0!important;}
   .cert-card{box-shadow:none;border:2px solid var(--go);}
 }
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Course screens inside the shared course player */
+body{background:#fff !important;padding:0 !important}
+.cp-hosted#main{margin:0 !important;min-height:0 !important;padding:0 !important}
+.cp-hosted .mod-page,.cp-hosted .results-pg,.cp-hosted .cert-wrapper{max-width:none}
+.cp-hosted .mod-header{border-radius:4px}
+#sidebar,#hamburger,.hamburger,.sb-overlay,.skip-link{display:none !important}
 </style>
 </head>
 <body>
@@ -1489,6 +1498,52 @@ document.getElementById('overlay').onclick=function(){
 };
 
 load();render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script src="/assets/js/course-host-screens.js"></script>
+<script>
+var __cfg = {
+  "key": "governing",
+  "title": "Understanding the Constitution & Statutes",
+  "image": "/img/thumbnail_constitution_statutes.webp",
+  "passScore": 0.8,
+  "pages": {
+    "module": "module",
+    "assess": "assess",
+    "results": "assess",
+    "cert": "cert"
+  },
+  "visited": "comma",
+  "description": "<p>Member governance training on the Constitution and Statutes of Kappa Alpha Psi Fraternity, Inc.: how the Fraternity is governed, what the documents require of members and chapters, and how they shape our chapter's bylaws and decisions.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>9 Modules</span></div><div class='cp-fact'><b>Assessment</b><span>15-question Final Assessment (80% to pass)</span></div><div class='cp-fact'><b>Audience</b><span>All members</span></div></div>",
+  "resources": [
+    {
+      "label": "Bylaw Amendment SOP Training",
+      "href": "/portal/dla-bylaw-amendment-sop-training.html"
+    },
+    {
+      "label": "Robert's Rules of Order",
+      "href": "/portal/roberts_rules_training.html"
+    },
+    {
+      "label": "Code of Conduct Certification",
+      "href": "/portal/code_of_conduct_training.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ]
+};
+if (__cfg.visited === 'comma') __cfg.visitedKey = function (mi, si) { return mi + ',' + si; };
+if (__cfg.visited === 'ms') __cfg.visitedKey = function (mi, si) { return 'm' + mi + 's' + si; };
+hostScreensCourse(__cfg);
 </script>
 </body>
 </html>

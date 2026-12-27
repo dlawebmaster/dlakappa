@@ -10,7 +10,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#8c1812;
+  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#70110c;
   --cm:#f2ebd7;--cm-d:#e5d9bf;--cm-dd:#d4c9a8;
   --go:#c9a84c;--go-d:#a88838;--go-l:#d4b563;
   --tx:#1a1a1a;--tx-m:#555;--tx-l:#888;
@@ -141,16 +141,16 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .quiz-opt:hover:not(:disabled){border-color:var(--cr);background:var(--cm)}
 .quiz-opt.sel{border-color:var(--cr);background:rgba(112,17,12,.05)}
 .quiz-opt.cor{border-color:#15803d;background:rgba(21,128,61,.08)}
-.quiz-opt.inc{border-color:#b91c1c;background:rgba(185,28,28,.07)}
+.quiz-opt.inc{border-color:#70110c;background:rgba(185,28,28,.07)}
 .quiz-opt:disabled{cursor:not-allowed}
 .opt-ltr{width:24px;height:24px;border-radius:50%;background:var(--cm-d);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--tx-m);flex-shrink:0}
 .quiz-opt.cor .opt-ltr{background:#15803d;color:#fff}
-.quiz-opt.inc .opt-ltr{background:#b91c1c;color:#fff}
+.quiz-opt.inc .opt-ltr{background:#70110c;color:#fff}
 .opt-text{font-size:13px;line-height:1.5;color:var(--tx)}
 .quiz-fb{margin-top:14px;padding:13px 15px;border-radius:var(--r);font-size:13px;line-height:1.5;display:none}
 .quiz-fb.show{display:block}
 .quiz-fb.cor-fb{background:rgba(21,128,61,.1);border:1px solid #15803d;color:#14532d}
-.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #b91c1c;color:#7f1d1d}
+.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #70110c;color:#560d09}
 /* RACI */
 .raci-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
 .raci-tbl th{background:var(--cr);color:var(--wh);padding:9px 11px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
@@ -166,16 +166,16 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .scope-item{padding:9px 13px;background:var(--wh);border:2px solid var(--cm-d);border-radius:var(--r);font-size:12px;cursor:pointer;transition:all var(--tr);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
 .scope-item:hover{border-color:var(--cr);background:var(--cm)}
 .scope-item.in{border-color:#15803d;background:rgba(21,128,61,.07)}
-.scope-item.out{border-color:#b91c1c;background:rgba(185,28,28,.07)}
+.scope-item.out{border-color:#70110c;background:rgba(185,28,28,.07)}
 .scope-col{border-radius:var(--rl);padding:14px;min-height:160px}
 .scope-col-in{background:rgba(21,128,61,.06);border:2px solid #16a34a}
-.scope-col-out{background:rgba(185,28,28,.06);border:2px solid #dc2626}
+.scope-col-out{background:rgba(185,28,28,.06);border:2px solid #70110c}
 .scope-col-hdr{font-size:13px;font-weight:700;margin-bottom:10px}
 .scope-col-in .scope-col-hdr{color:#166534}
-.scope-col-out .scope-col-hdr{color:#991b1b}
+.scope-col-out .scope-col-hdr{color:#70110c}
 .scope-placed{padding:8px 12px;border-radius:var(--r);font-size:12px;margin-bottom:6px}
 .scope-placed-in{background:rgba(21,128,61,.12);color:#166534;border:1px solid #16a34a}
-.scope-placed-out{background:rgba(185,28,28,.1);color:#991b1b;border:1px solid #dc2626}
+.scope-placed-out{background:rgba(185,28,28,.1);color:#70110c;border:1px solid #70110c}
 /* AGENDA BUILDER */
 .agenda-builder{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .agenda-pool{background:var(--cm);border-radius:var(--rl);padding:14px}
@@ -202,10 +202,10 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .status-card{border-radius:var(--rl);padding:18px;text-align:center}
 .sc-on{background:rgba(21,128,61,.1);border:2px solid #16a34a}
 .sc-at{background:rgba(161,98,7,.1);border:2px solid #d97706}
-.sc-off{background:rgba(185,28,28,.1);border:2px solid #dc2626}
+.sc-off{background:rgba(185,28,28,.1);border:2px solid #70110c}
 .status-dot{font-size:28px;margin-bottom:7px}
 .status-lbl{font-size:13px;font-weight:700;margin-bottom:3px}
-.c-on{color:#15803d}.c-at{color:#b45309}.c-off{color:#b91c1c}
+.c-on{color:#15803d}.c-at{color:#b45309}.c-off{color:#70110c}
 .status-desc{font-size:11px;color:var(--tx-m);line-height:1.4}
 /* MILESTONES */
 .milestone{background:var(--wh);border:2px solid var(--cm-d);border-radius:var(--r);padding:14px;margin-bottom:10px}
@@ -215,7 +215,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .ms-btn:hover:not(.sel-ms){background:var(--cm)}
 .ms-on{background:#16a34a;border-color:#16a34a;color:#fff}
 .ms-at{background:#d97706;border-color:#d97706;color:#fff}
-.ms-off{background:#dc2626;border-color:#dc2626;color:#fff}
+.ms-off{background:#70110c;border-color:#70110c;color:#fff}
 /* LADDER */
 .ladder{display:flex;flex-direction:column}
 .ladder-rung{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;background:var(--wh);border:1px solid var(--cm-d);border-bottom:none}
@@ -233,18 +233,18 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .dtree-btn{padding:11px 14px;border-radius:var(--r);border:2px solid var(--cm-d);background:var(--wh);font-size:13px;cursor:pointer;text-align:left;transition:all var(--tr);font-family:inherit;line-height:1.4}
 .dtree-btn:hover:not(:disabled){border-color:var(--cr);background:var(--cm)}
 .dtree-btn.dtcor{border-color:#16a34a;background:rgba(21,128,61,.1);color:#14532d}
-.dtree-btn.dtwrong{border-color:#dc2626;background:rgba(220,38,38,.09);color:#7f1d1d}
+.dtree-btn.dtwrong{border-color:#70110c;background:rgba(220,38,38,.09);color:#560d09}
 .dtree-result{padding:11px 14px;border-radius:var(--r);font-size:13px;line-height:1.5;margin-top:10px;display:none}
 .dtree-result.show{display:block}
 .dtr-good{background:rgba(21,128,61,.1);color:#14532d;border:1px solid #16a34a}
-.dtr-bad{background:rgba(220,38,38,.09);color:#7f1d1d;border:1px solid #dc2626}
+.dtr-bad{background:rgba(220,38,38,.09);color:#560d09;border:1px solid #70110c}
 /* WORKLOAD BARS */
 .wl-bars{display:flex;flex-direction:column;gap:9px}
 .wl-row{display:flex;align-items:center;gap:11px}
 .wl-name{font-size:12px;font-weight:600;width:110px;flex-shrink:0}
 .wl-track{flex:1;height:22px;background:var(--cm-d);border-radius:4px;overflow:hidden}
 .wl-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:7px;font-size:10px;font-weight:700;color:#fff;transition:width 1s ease}
-.wl-over{background:#dc2626}.wl-ok{background:#16a34a}.wl-zero{background:#d97706}
+.wl-over{background:#70110c}.wl-ok{background:#16a34a}.wl-zero{background:#d97706}
 .wl-count{font-size:12px;font-weight:700;width:55px;text-align:right}
 /* SMART TABLE */
 .smart-tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
@@ -252,7 +252,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .smart-tbl td{padding:11px 13px;border-bottom:1px solid var(--cm-d);vertical-align:top;line-height:1.5}
 .smart-tbl tr:nth-child(even) td{background:var(--cm)}
 .smart-ltr{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cr);text-align:center}
-.weak{color:#991b1b;text-decoration:line-through;font-size:12px}
+.weak{color:#70110c;text-decoration:line-through;font-size:12px}
 .strong{color:#166534;font-weight:600;font-size:12px}
 /* CHARTER BUILDER */
 .charter-sec{background:var(--wh);border:2px solid var(--cm-d);border-radius:var(--rl);padding:18px;margin-bottom:14px;transition:border-color var(--tr)}
@@ -264,7 +264,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .charter-opt{padding:11px 13px;border:2px solid var(--cm-d);border-radius:var(--r);font-size:12px;cursor:pointer;background:var(--wh);text-align:left;transition:all var(--tr);font-family:inherit;line-height:1.4}
 .charter-opt:hover:not(:disabled){border-color:var(--cr);background:var(--cm)}
 .co-cor{border-color:#16a34a;background:rgba(21,128,61,.08);color:#166534}
-.co-inc{border-color:#b91c1c;background:rgba(185,28,28,.05);color:#991b1b}
+.co-inc{border-color:#70110c;background:rgba(185,28,28,.05);color:#70110c}
 /* CHARTER TABS (module 2 screen 3) */
 .ctabs{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 .ctab{background:var(--wh);border:2px solid var(--cm-d);border-radius:var(--rl);padding:14px;cursor:pointer;transition:all var(--tr);text-align:left;font-family:inherit;width:100%}
@@ -278,7 +278,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .meeting-rec{background:#f9f9f7;border:1px solid #ddd;border-radius:var(--r);padding:18px;font-size:13px;line-height:1.85;margin-bottom:14px;font-family:'Courier New',monospace}
 .prob-hl{background:rgba(255,220,0,.28);border-bottom:2px solid var(--go-d);cursor:pointer;padding:0 2px;transition:all var(--tr);border-radius:2px}
 .prob-hl:hover{background:rgba(255,220,0,.5)}
-.prob-hl.flagged{background:rgba(220,38,38,.18);border-bottom-color:#dc2626}
+.prob-hl.flagged{background:rgba(220,38,38,.18);border-bottom-color:#70110c}
 /* FIVE ELEMENTS */
 .five-el{display:flex;flex-direction:column;border-radius:var(--rl);overflow:hidden}
 .el-row{display:flex;align-items:flex-start;border-bottom:1px solid var(--cm-d);background:var(--wh)}
@@ -345,13 +345,13 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .results-slbl{font-size:11px;color:var(--tx-m);font-weight:600}
 .results-status{text-align:center;margin-bottom:28px}
 .r-pass{font-size:20px;font-weight:700;color:#166534}
-.r-fail{font-size:20px;font-weight:700;color:#991b1b}
+.r-fail{font-size:20px;font-weight:700;color:#70110c}
 .breakdown{background:var(--wh);border-radius:var(--rl);padding:22px;box-shadow:var(--sh);margin-bottom:22px}
 .bd-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--cm-d)}
 .bd-row:last-child{border-bottom:none}
 .bd-mod{font-size:13px;font-weight:600;color:var(--tx)}
 .bd-score{font-size:13px;font-weight:700}
-.sg{color:#166534}.sb-c{color:#991b1b}
+.sg{color:#166534}.sb-c{color:#70110c}
 /* CERTIFICATE */
 .cert-wrapper{padding:36px;background:#ede9df;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cert{width:760px;max-width:100%;background:var(--wh);border:7px solid var(--go);border-radius:var(--rl);padding:44px 52px;text-align:center;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.14)}
@@ -415,6 +415,15 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
 .sb-overlay.show{display:block}
 .complete-badge{background:var(--go);color:var(--cr-d);text-align:center;padding:10px 18px;font-size:13px;font-weight:700;border-radius:var(--r);margin-bottom:14px}
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Course screens inside the shared course player */
+body{background:#fff !important;padding:0 !important}
+.cp-hosted#main{margin:0 !important;min-height:0 !important;padding:0 !important}
+.cp-hosted .mod-page,.cp-hosted .results-pg,.cp-hosted .cert-wrapper{max-width:none}
+.cp-hosted .mod-header{border-radius:4px}
+#sidebar,#hamburger,.hamburger,.sb-overlay,.skip-link{display:none !important}
 </style>
 </head>
 <body>
@@ -580,6 +589,8 @@ function navBar(si,total,nextLabel='Next →'){
 
 // ========== QUIZ HELPER ==========
 function renderQuiz(qid, question, opts, correctIdx, feedback){
+  /* Case-study screens pass a {q, opts, cor, fb} object; unpack it */
+  if(question && typeof question==='object' && !Array.isArray(opts)){ var o=question; question=o.q; opts=o.opts||o.options||[]; correctIdx=(o.cor!==undefined?o.cor:(o.correct!==undefined?o.correct:o.ans)); feedback=o.fb||o.feedback||''; }
   const ix=getIx();
   const sel=ix[qid];
   const submitted=sel!==undefined;
@@ -783,8 +794,8 @@ function m2s1(){ // Why Start with Charter
   return `<div>
   <div class="card"><h3>Why Start with a Charter?</h3><p>Consider what happens with and without one.</p></div>
   <div class="two-col">
-    <div class="card" style="border-left:4px solid #b91c1c">
-      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#991b1b;margin-bottom:10px"> Without a Charter</div>
+    <div class="card" style="border-left:4px solid #70110c">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#70110c;margin-bottom:10px"> Without a Charter</div>
       <p>The Social Committee wants to plan a banquet. Brothers begin contacting venues, booking caterers, and designing flyers — each with a different event in mind. By week three, the Keeper of Exchequer discovers $600 has already been spent with no budget approval. The Polemarch had imagined a small dinner. The committee chair had planned a gala.</p>
     </div>
     <div class="card" style="border-left:4px solid #15803d">
@@ -912,7 +923,7 @@ function m2s5(){ // Scope Sort
         if(submitted&&x.correct!=='out') cls='scope-placed scope-placed-in';
         return `<div class="${cls}">${submitted&&x.correct!=='out'?' ':''} ${x.t}</div>`;
       }).join('')}
-      ${outItems.length===0?`<div style="font-size:12px;color:#991b1b;opacity:.6;text-align:center;margin-top:12px">Click items above, then click here to place them</div>`:''}
+      ${outItems.length===0?`<div style="font-size:12px;color:#70110c;opacity:.6;text-align:center;margin-top:12px">Click items above, then click here to place them</div>`:''}
     </div>
   </div>`;
   if(unplaced.length===0&&!submitted){
@@ -1276,7 +1287,7 @@ function m4s2(){ // Status Report Interaction
         <button class="ms-btn${ans==='at'?' ms-at':''}" onclick="setMilestoneStatus(${i},'at')" ${submitted?'disabled':''}>🟡 At Risk</button>
         <button class="ms-btn${ans==='off'?' ms-off':''}" onclick="setMilestoneStatus(${i},'off')" ${submitted?'disabled':''}> Off Track</button>
       </div>
-      ${submitted?`<div style="margin-top:9px;font-size:12px;padding:8px 11px;border-radius:var(--r);${ans===m.correct?'background:rgba(21,128,61,.1);color:#166534;border:1px solid #16a34a':'background:rgba(185,28,28,.09);color:#991b1b;border:1px solid #b91c1c'}">${explanations[i]}</div>`:''}
+      ${submitted?`<div style="margin-top:9px;font-size:12px;padding:8px 11px;border-radius:var(--r);${ans===m.correct?'background:rgba(21,128,61,.1);color:#166534;border:1px solid #16a34a':'background:rgba(185,28,28,.09);color:#70110c;border:1px solid #70110c'}">${explanations[i]}</div>`:''}
     </div>`;
   }).join('')}
   ${Object.keys(answers).length===5&&!submitted?`<button class="btn-confirm" onclick="submitMilestones()">Submit Status Report →</button>`:''}
@@ -1355,8 +1366,8 @@ function m4s5(){ return `<div>
   <p>Once per project cycle, the chair reviews the task list by member. Any member with more than 40% of the team's tasks is overloaded. Any member with zero tasks is underutilized.</p>
   </div>
   <div class="two-col">
-    <div class="card" style="border-left:4px solid #dc2626">
-      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#991b1b;margin-bottom:14px">BEFORE Redistribution</div>
+    <div class="card" style="border-left:4px solid #70110c">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#70110c;margin-bottom:14px">BEFORE Redistribution</div>
       <div class="wl-bars">
         <div class="wl-row"><span class="wl-name">Bro. Carter</span><div class="wl-track"><div class="wl-fill wl-over" style="width:73%">11 tasks</div></div><span class="wl-count">11/15</span></div>
         <div class="wl-row"><span class="wl-name">Bro. Davis</span><div class="wl-track"><div class="wl-fill wl-ok" style="width:13%">2</div></div><span class="wl-count">2/15</span></div>
@@ -1364,7 +1375,7 @@ function m4s5(){ return `<div>
         <div class="wl-row"><span class="wl-name">Bro. Ford</span><div class="wl-track"><div class="wl-fill wl-ok" style="width:20%">3</div></div><span class="wl-count">3/15</span></div>
         <div class="wl-row"><span class="wl-name">Bro. Greene</span><div class="wl-track"><div class="wl-fill wl-zero" style="width:2%"></div></div><span class="wl-count">0/15</span></div>
       </div>
-      <div style="font-size:12px;color:#991b1b;margin-top:10px;font-weight:600">Carter holds 73% of tasks. Ellis and Greene have none.</div>
+      <div style="font-size:12px;color:#70110c;margin-top:10px;font-weight:600">Carter holds 73% of tasks. Ellis and Greene have none.</div>
     </div>
     <div class="card" style="border-left:4px solid #16a34a">
       <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#166534;margin-bottom:14px">AFTER Redistribution</div>
@@ -1589,7 +1600,7 @@ function m2WorkedExample(){
     {lbl:'Scope',content:`<div>
       <p style="font-size:13px;margin-bottom:10px">Scope defines what the Finance Committee owns — and what belongs to other committees.</p>
       <table style="width:100%;border-collapse:collapse">
-        <thead><tr><th style="padding:8px;background:#15803d;color:white;text-align:left">IN SCOPE (Finance Committee)</th><th style="padding:8px;background:#991b1b;color:white;text-align:left">OUT OF SCOPE (Other Committees)</th></tr></thead>
+        <thead><tr><th style="padding:8px;background:#15803d;color:white;text-align:left">IN SCOPE (Finance Committee)</th><th style="padding:8px;background:#70110c;color:white;text-align:left">OUT OF SCOPE (Other Committees)</th></tr></thead>
         <tbody>
           <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px">Venue selection and contract</td><td style="padding:8px">Social media promotion (Communications)</td></tr>
           <tr style="border-bottom:1px solid #e5e7eb;background:#f9fafb"><td style="padding:8px">Ticket sales and revenue tracking</td><td style="padding:8px">Scholarship applicant review (Membership)</td></tr>
@@ -1872,7 +1883,7 @@ function m4CaseStudy(){
     {label:'Catering contract finalized',status:'ON TRACK',note:'Contract signed April 1; menu confirmed within budget.'},
     {label:'Event program drafted and approved',status:'ON TRACK',note:'Draft submitted by Bro. Ellis; chair approved April 3.'}
   ];
-  const statusColors={'ON TRACK':'#15803d','AT RISK':'#d97706','OFF TRACK':'#b91c1c'};
+  const statusColors={'ON TRACK':'#15803d','AT RISK':'#d97706','OFF TRACK':'#70110c'};
   const statusBg={'ON TRACK':'#f0fdf4','AT RISK':'#fffbeb','OFF TRACK':'#fef2f2'};
   let html=`<div>
   <div class="card" style="border-left:4px solid var(--cr)">
@@ -2338,7 +2349,7 @@ function renderJobAid(id){
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px">
             <div style="background:rgba(21,128,61,.1);border:2px solid #16a34a;border-radius:var(--r);padding:11px;text-align:center"><div style="font-size:20px">🟢</div><strong style="color:#166534;font-size:13px">ON TRACK</strong></div>
             <div style="background:rgba(217,119,6,.1);border:2px solid #d97706;border-radius:var(--r);padding:11px;text-align:center"><div style="font-size:20px">🟡</div><strong style="color:#b45309;font-size:13px">AT RISK</strong></div>
-            <div style="background:rgba(220,38,38,.1);border:2px solid #dc2626;border-radius:var(--r);padding:11px;text-align:center"><div style="font-size:20px"></div><strong style="color:#b91c1c;font-size:13px">OFF TRACK</strong></div>
+            <div style="background:rgba(220,38,38,.1);border:2px solid #70110c;border-radius:var(--r);padding:11px;text-align:center"><div style="font-size:20px"></div><strong style="color:#70110c;font-size:13px">OFF TRACK</strong></div>
           </div>
           <table class="ja-tbl"><thead><tr><th>Milestone</th><th>Target Date</th><th>Owner</th><th>Status</th><th>One-Sentence Update</th></tr></thead>
           <tbody>
@@ -2720,6 +2731,45 @@ function initSidebarUI(){
 load();
 if(!S.page) S.page='landing';
 render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script src="/assets/js/course-host-screens.js"></script>
+<script>
+var __cfg = {
+  "key": "cpm",
+  "title": "From Meetings to Milestones: Committee Project Management",
+  "image": "/img/chapter_meeting_image.webp",
+  "passScore": 10,
+  "description": "<p>A project management course for committee leaders and members, so that every initiative moves from discussion to delivery.</p><p>Learn to start with a clear project charter, assign roles, run structured meetings, and track work through to completion.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>Modules + Final Assessment</span></div><div class='cp-fact'><b>Assessment</b><span>Pass to earn your certificate</span></div><div class='cp-fact'><b>Audience</b><span>Committee chairs & members</span></div></div>",
+  "resources": [
+    {
+      "label": "From Silos to Synergy",
+      "href": "/portal/from_silos_to_synergy_training.html"
+    },
+    {
+      "label": "Committee Report Builder",
+      "href": "/portal/committee-report-builder.html"
+    },
+    {
+      "label": "Robert's Rules of Order",
+      "href": "/portal/roberts_rules_training.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ]
+};
+if (__cfg.visited === 'comma') __cfg.visitedKey = function (mi, si) { return mi + ',' + si; };
+if (__cfg.visited === 'ms') __cfg.visitedKey = function (mi, si) { return 'm' + mi + 's' + si; };
+hostScreensCourse(__cfg);
 </script>
 </body>
 </html>

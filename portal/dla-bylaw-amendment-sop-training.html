@@ -10,7 +10,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#8c1812;
+  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#70110c;
   --cm:#f2ebd7;--cm-d:#e5d9bf;--cm-dd:#d4c9a8;
   --go:#c9a84c;--go-d:#a88838;--go-l:#d4b563;
   --tx:#1a1a1a;--tx-m:#555;--tx-l:#888;
@@ -120,16 +120,16 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .quiz-opt:hover:not(:disabled){border-color:var(--cr);background:var(--cm)}
 .quiz-opt.sel{border-color:var(--cr);background:rgba(112,17,12,.05)}
 .quiz-opt.cor{border-color:#15803d;background:rgba(21,128,61,.08)}
-.quiz-opt.inc{border-color:#b91c1c;background:rgba(185,28,28,.07)}
+.quiz-opt.inc{border-color:#70110c;background:rgba(185,28,28,.07)}
 .quiz-opt:disabled{cursor:not-allowed}
 .opt-ltr{width:24px;height:24px;border-radius:50%;background:var(--cm-d);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--tx-m);flex-shrink:0}
 .quiz-opt.cor .opt-ltr{background:#15803d;color:#fff}
-.quiz-opt.inc .opt-ltr{background:#b91c1c;color:#fff}
+.quiz-opt.inc .opt-ltr{background:#70110c;color:#fff}
 .opt-text{font-size:13px;line-height:1.5;color:var(--tx)}
 .quiz-fb{margin-top:14px;padding:13px 15px;border-radius:var(--r);font-size:13px;line-height:1.5;display:none}
 .quiz-fb.show{display:block}
 .quiz-fb.cor-fb{background:rgba(21,128,61,.1);border:1px solid #15803d;color:#14532d}
-.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #b91c1c;color:#7f1d1d}
+.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #70110c;color:#560d09}
 .mod-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 44px;background:var(--wh);border-top:1px solid var(--cm-d);position:sticky;bottom:0;z-index:10}
 .btn-nav{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;transition:all var(--tr);border:2px solid;font-family:inherit}
 .btn-prev{background:var(--wh);color:var(--cr);border-color:var(--cr)}
@@ -154,13 +154,13 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .results-slbl{font-size:11px;color:var(--tx-m);font-weight:600}
 .results-status{text-align:center;margin-bottom:28px}
 .r-pass{font-size:20px;font-weight:700;color:#166534}
-.r-fail{font-size:20px;font-weight:700;color:#991b1b}
+.r-fail{font-size:20px;font-weight:700;color:#70110c}
 .breakdown{background:var(--wh);border-radius:var(--rl);padding:22px;box-shadow:var(--sh);margin-bottom:22px}
 .bd-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--cm-d)}
 .bd-row:last-child{border-bottom:none}
 .bd-mod{font-size:13px;font-weight:600;color:var(--tx)}
 .bd-score{font-size:13px;font-weight:700}
-.sg{color:#166534}.sb-c{color:#991b1b}
+.sg{color:#166534}.sb-c{color:#70110c}
 .cert-wrapper{padding:36px;background:#ede9df;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cert{width:760px;max-width:100%;background:var(--wh);border:7px solid var(--go);border-radius:var(--rl);padding:44px 52px;text-align:center;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.14)}
 .cert::before{content:'';position:absolute;inset:11px;border:2px solid var(--cm-d);border-radius:var(--r);pointer-events:none}
@@ -212,6 +212,15 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .hamburger{display:none;position:fixed;top:11px;left:11px;z-index:200;background:var(--cr);color:#fff;border:none;width:38px;height:38px;border-radius:var(--r);font-size:20px;cursor:pointer;align-items:center;justify-content:center}
 .sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
 .sb-overlay.show{display:block}
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Course screens inside the shared course player */
+body{background:#fff !important;padding:0 !important}
+.cp-hosted#main{margin:0 !important;min-height:0 !important;padding:0 !important}
+.cp-hosted .mod-page,.cp-hosted .results-pg,.cp-hosted .cert-wrapper{max-width:none}
+.cp-hosted .mod-header{border-radius:4px}
+#sidebar,#hamburger,.hamburger,.sb-overlay,.skip-link{display:none !important}
 </style>
 </head>
 <body>
@@ -720,7 +729,7 @@ function m2s9(){return `<div>
   <div class="card"><h3>Well-Drafted vs. Poorly Drafted — Comparison</h3>
   <p>The difference between a well-drafted and a poorly drafted amendment is often not the underlying idea — it is the precision of the language. Study these examples before finalizing your proposal.</p></div>
   <div class="path-grid">
-    <div class="path-card"><div class="path-head" style="background:#991b1b">POORLY DRAFTED — Likely Rejected</div>
+    <div class="path-card"><div class="path-head" style="background:#70110c">POORLY DRAFTED — Likely Rejected</div>
     <div class="path-body"><p><em>"The chapter should try to review its bylaws from time to time to make sure they are current and the officers are following them."</em></p>
     <ul style="margin-left:16px;margin-top:8px;font-size:13px">
       <li>No responsible party designated</li>
@@ -1107,15 +1116,15 @@ function m5s1(){return `<div>
   <div class="card"><h3>Step 11: Decision — Does the Proposal Advance?</h3>
   <p>The Bylaws Committee Chair makes a formal determination. Both rejection and acceptance require written correspondence to the submitting member within <strong>10 business days</strong>.</p></div>
   <div class="two-col">
-    <div class="card" style="border-left:4px solid #b91c1c">
-      <h3 style="color:#991b1b">Rejection — Any One Condition</h3>
+    <div class="card" style="border-left:4px solid #70110c">
+      <h3 style="color:#70110c">Rejection — Any One Condition</h3>
       <ul class="sl">
         <li>Duplicates existing bylaw language already in effect</li>
         <li>Contradicts or conflicts with another current DLA bylaw provision</li>
         <li>Directly conflicts with the KAP Constitution or Statutes</li>
         <li>Submission is incomplete (any of the 8 required fields missing)</li>
       </ul>
-      <p style="margin-top:12px;font-size:13px;font-weight:600;color:#991b1b">Rejection letter must include: specific reason(s), the provision creating the conflict, and advice on whether revision and resubmission is possible.</p>
+      <p style="margin-top:12px;font-size:13px;font-weight:600;color:#70110c">Rejection letter must include: specific reason(s), the provision creating the conflict, and advice on whether revision and resubmission is possible.</p>
     </div>
     <div class="card" style="border-left:4px solid #15803d">
       <h3 style="color:#166534">Acceptance — All Four Conditions</h3>
@@ -1206,8 +1215,8 @@ function m5s6(){return `<div>
   <div class="card"><h3>Correspondence Requirements — What Must Be in Every Notice</h3>
   <p>Both rejection and acceptance notices are formal fraternal correspondence. The SOP specifies minimum required content for each. A notice that omits required elements does not satisfy the SOP — and may give the submitter grounds to challenge the procedural validity of the decision.</p></div>
   <div class="two-col">
-    <div class="card" style="border-left:4px solid #b91c1c">
-      <h3 style="color:#991b1b">Rejection Letter — Required Elements</h3>
+    <div class="card" style="border-left:4px solid #70110c">
+      <h3 style="color:#70110c">Rejection Letter — Required Elements</h3>
       <ul class="sl">
         <li>Submitter's name and tracking number</li>
         <li>Date of rejection decision</li>
@@ -1841,6 +1850,45 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
   load();render();
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script src="/assets/js/course-host-screens.js"></script>
+<script>
+var __cfg = {
+  "key": "bylaw",
+  "title": "Bylaw Amendment SOP",
+  "image": "/img/16-9 bylaws thumnail.webp",
+  "passScore": 8,
+  "description": "<p>The Denton-Lewisville (TX) Alumni Chapter's standard operating procedure for amending our bylaws, prepared by the DLA Bylaws Committee (2026 edition).</p><p>Walks through constitutional authority, member preparation, portal submission, committee review and chapter vote, so every proposed amendment follows the same clear path.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>7 Modules</span></div><div class='cp-fact'><b>Assessment</b><span>Final Assessment</span></div><div class='cp-fact'><b>Status</b><span>Draft SOP</span></div></div>",
+  "resources": [
+    {
+      "label": "Submit a Bylaw Amendment",
+      "href": "/portal/bylaws-amendment-form.html"
+    },
+    {
+      "label": "Constitution & Statutes Course",
+      "href": "/portal/kapsi-governing-docs-course.html"
+    },
+    {
+      "label": "Robert's Rules of Order",
+      "href": "/portal/roberts_rules_training.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ]
+};
+if (__cfg.visited === 'comma') __cfg.visitedKey = function (mi, si) { return mi + ',' + si; };
+if (__cfg.visited === 'ms') __cfg.visitedKey = function (mi, si) { return 'm' + mi + 's' + si; };
+hostScreensCourse(__cfg);
 </script>
 </body>
 </html>

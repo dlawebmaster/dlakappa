@@ -10,7 +10,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#8c1812;
+  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#70110c;
   --cm:#f2ebd7;--cm-d:#e5d9bf;--cm-dd:#d4c9a8;
   --go:#c9a84c;--go-d:#a88838;--go-l:#d4b563;
   --tx:#1a1a1a;--tx-m:#555;--tx-l:#888;
@@ -127,24 +127,24 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .quiz-opt:hover:not(:disabled){border-color:var(--cr);background:var(--cm)}
 .quiz-opt.sel{border-color:var(--cr);background:rgba(112,17,12,.05)}
 .quiz-opt.cor{border-color:#15803d;background:rgba(21,128,61,.08)}
-.quiz-opt.inc{border-color:#b91c1c;background:rgba(185,28,28,.07)}
+.quiz-opt.inc{border-color:#70110c;background:rgba(185,28,28,.07)}
 .quiz-opt:disabled{cursor:not-allowed}
 .opt-ltr{width:24px;height:24px;border-radius:50%;background:var(--cm-d);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--tx-m);flex-shrink:0}
 .quiz-opt.cor .opt-ltr{background:#15803d;color:#fff}
-.quiz-opt.inc .opt-ltr{background:#b91c1c;color:#fff}
+.quiz-opt.inc .opt-ltr{background:#70110c;color:#fff}
 .opt-text{font-size:13px;line-height:1.5;color:var(--tx)}
 .quiz-fb{margin-top:14px;padding:13px 15px;border-radius:var(--r);font-size:13px;line-height:1.5;display:none}
 .quiz-fb.show{display:block}
 .quiz-fb.cor-fb{background:rgba(21,128,61,.1);border:1px solid #15803d;color:#14532d}
-.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #b91c1c;color:#7f1d1d}
+.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #70110c;color:#560d09}
 .title-screen{min-height:55vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0}
 .ts-mod-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--tx-l);margin-bottom:11px}
 .ts-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--cr);line-height:1.25;margin-bottom:18px}
 .ts-obj{font-size:15px;color:var(--tx-m);line-height:1.7;max-width:580px;background:var(--cm);padding:18px 22px;border-radius:var(--rl);border-left:4px solid var(--go)}
 .info-box{background:rgba(112,17,12,.06);border:1px solid rgba(112,17,12,.18);border-radius:var(--r);padding:14px 18px;font-size:13px;line-height:1.6;color:var(--tx);margin:14px 0}
 .info-box strong{color:var(--cr)}
-.warn-box{background:rgba(185,28,28,.07);border:1px solid #b91c1c;border-radius:var(--r);padding:14px 18px;font-size:13px;line-height:1.6;color:#7f1d1d;margin:14px 0}
-.warn-box strong{color:#991b1b}
+.warn-box{background:rgba(185,28,28,.07);border:1px solid #70110c;border-radius:var(--r);padding:14px 18px;font-size:13px;line-height:1.6;color:#560d09;margin:14px 0}
+.warn-box strong{color:#70110c}
 .compare-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
 .compare-tbl th{background:var(--cr);color:#fff;padding:9px 13px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .compare-tbl td{padding:10px 13px;border-bottom:1px solid var(--cm-d);vertical-align:top;line-height:1.5}
@@ -164,13 +164,13 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .results-slbl{font-size:11px;color:var(--tx-m);font-weight:600}
 .results-status{text-align:center;margin-bottom:28px}
 .r-pass{font-size:20px;font-weight:700;color:#166534}
-.r-fail{font-size:20px;font-weight:700;color:#991b1b}
+.r-fail{font-size:20px;font-weight:700;color:#70110c}
 .breakdown{background:var(--wh);border-radius:var(--rl);padding:22px;box-shadow:var(--sh);margin-bottom:22px}
 .bd-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--cm-d)}
 .bd-row:last-child{border-bottom:none}
 .bd-mod{font-size:13px;font-weight:600;color:var(--tx)}
 .bd-score{font-size:13px;font-weight:700}
-.sg{color:#166534}.sb-c{color:#991b1b}
+.sg{color:#166534}.sb-c{color:#70110c}
 .cert-wrapper{padding:36px;background:#ede9df;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cert{width:760px;max-width:100%;background:var(--wh);border:7px solid var(--go);border-radius:var(--rl);padding:44px 52px;text-align:center;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.14)}
 .cert::before{content:'';position:absolute;inset:11px;border:2px solid var(--cm-d);border-radius:var(--r);pointer-events:none}
@@ -214,6 +214,15 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .hamburger{display:none;position:fixed;top:11px;left:11px;z-index:200;background:var(--cr);color:#fff;border:none;width:38px;height:38px;border-radius:var(--r);font-size:20px;cursor:pointer;align-items:center;justify-content:center}
 .sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
 .sb-overlay.show{display:block}
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Course screens inside the shared course player */
+body{background:#fff !important;padding:0 !important}
+.cp-hosted#main{margin:0 !important;min-height:0 !important;padding:0 !important}
+.cp-hosted .mod-page,.cp-hosted .results-pg,.cp-hosted .cert-wrapper{max-width:none}
+.cp-hosted .mod-header{border-radius:4px}
+#sidebar,#hamburger,.hamburger,.sb-overlay,.skip-link{display:none !important}
 </style>
 </head>
 <body>
@@ -1321,8 +1330,8 @@ function m5s4(){
         <li>Contracted services approved by the full board before work begins</li>
       </ul>
     </div>
-    <div style="background:rgba(185,28,28,.07);border:1px solid #b91c1c;border-radius:var(--r);padding:16px">
-      <div style="font-size:11px;font-weight:700;color:#991b1b;text-transform:uppercase;margin-bottom:8px">Officers may NOT receive:</div>
+    <div style="background:rgba(185,28,28,.07);border:1px solid #70110c;border-radius:var(--r);padding:16px">
+      <div style="font-size:11px;font-weight:700;color:#70110c;text-transform:uppercase;margin-bottom:8px">Officers may NOT receive:</div>
       <ul class="sl">
         <li>Compensation for serving in their officer role (attending meetings, voting, fulfilling officer duties)</li>
         <li>Payment exceeding fair market value for services rendered</li>
@@ -2056,6 +2065,41 @@ function render(){
 
 load();
 render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script src="/assets/js/course-host-screens.js"></script>
+<script>
+var __cfg = {
+  "key": "compliance",
+  "title": "501(c)(3) & 501(c)(7) Compliance Training",
+  "image": "/img/501_training_thumbnail.webp",
+  "passScore": 11,
+  "description": "<p>Protect our chapter's tax-exempt status. Master the rules that govern two organizations with one mission: the chapter and its foundation.</p><p>Covers revenue rules and funding sources, keeping funds separate, and the day-to-day compliance operations every officer and committee must follow.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>8 Modules</span></div><div class='cp-fact'><b>Assessment</b><span>Final Assessment</span></div><div class='cp-fact'><b>Audience</b><span>Officers & committee leaders</span></div></div>",
+  "resources": [
+    {
+      "label": "Event Insurance Checklist",
+      "href": "/portal/event_insurance_checklist_training.html"
+    },
+    {
+      "label": "Code of Conduct Certification",
+      "href": "/portal/code_of_conduct_training.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ]
+};
+if (__cfg.visited === 'comma') __cfg.visitedKey = function (mi, si) { return mi + ',' + si; };
+if (__cfg.visited === 'ms') __cfg.visitedKey = function (mi, si) { return 'm' + mi + 's' + si; };
+hostScreensCourse(__cfg);
 </script>
 </body>
 </html>

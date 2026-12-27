@@ -10,7 +10,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#8c1812;
+  --cr:#70110c;--cr-d:#4a0b08;--cr-dd:#3a0906;--cr-l:#70110c;
   --cm:#f2ebd7;--cm-d:#e5d9bf;--cm-dd:#d4c9a8;
   --go:#c9a84c;--go-d:#a88838;--go-l:#d4b563;
   --tx:#1a1a1a;--tx-m:#555;--tx-l:#888;
@@ -130,16 +130,16 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .quiz-opt:hover:not(:disabled){border-color:var(--cr);background:var(--cm)}
 .quiz-opt.sel{border-color:var(--cr);background:rgba(112,17,12,.05)}
 .quiz-opt.cor{border-color:#15803d;background:rgba(21,128,61,.08)}
-.quiz-opt.inc{border-color:#b91c1c;background:rgba(185,28,28,.07)}
+.quiz-opt.inc{border-color:#70110c;background:rgba(185,28,28,.07)}
 .quiz-opt:disabled{cursor:not-allowed}
 .opt-ltr{width:24px;height:24px;border-radius:50%;background:var(--cm-d);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--tx-m);flex-shrink:0}
 .quiz-opt.cor .opt-ltr{background:#15803d;color:#fff}
-.quiz-opt.inc .opt-ltr{background:#b91c1c;color:#fff}
+.quiz-opt.inc .opt-ltr{background:#70110c;color:#fff}
 .opt-text{font-size:13px;line-height:1.5;color:var(--tx)}
 .quiz-fb{margin-top:14px;padding:13px 15px;border-radius:var(--r);font-size:13px;line-height:1.5;display:none}
 .quiz-fb.show{display:block}
 .quiz-fb.cor-fb{background:rgba(21,128,61,.1);border:1px solid #15803d;color:#14532d}
-.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #b91c1c;color:#7f1d1d}
+.quiz-fb.inc-fb{background:rgba(185,28,28,.09);border:1px solid #70110c;color:#560d09}
 .assess-header{background:var(--cr);color:var(--wh);padding:24px 44px}
 .assess-q-num{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55);font-weight:600;margin-bottom:7px}
 .assess-mod-tag{display:inline-block;background:rgba(255,255,255,.15);padding:2px 9px;border-radius:100px;font-size:10px;color:var(--cm);margin-bottom:14px}
@@ -155,13 +155,13 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .results-slbl{font-size:11px;color:var(--tx-m);font-weight:600}
 .results-status{text-align:center;margin-bottom:28px}
 .r-pass{font-size:20px;font-weight:700;color:#166534}
-.r-fail{font-size:20px;font-weight:700;color:#991b1b}
+.r-fail{font-size:20px;font-weight:700;color:#70110c}
 .breakdown{background:var(--wh);border-radius:var(--rl);padding:22px;box-shadow:var(--sh);margin-bottom:22px}
 .bd-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--cm-d)}
 .bd-row:last-child{border-bottom:none}
 .bd-mod{font-size:13px;font-weight:600;color:var(--tx)}
 .bd-score{font-size:13px;font-weight:700}
-.sg{color:#166534}.sb-c{color:#991b1b}
+.sg{color:#166534}.sb-c{color:#70110c}
 .cert-wrapper{padding:36px;background:#ede9df;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cert{width:760px;max-width:100%;background:var(--wh);border:7px solid var(--go);border-radius:var(--rl);padding:44px 52px;text-align:center;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.14)}
 .cert::before{content:'';position:absolute;inset:11px;border:2px solid var(--cm-d);border-radius:var(--r);pointer-events:none}
@@ -206,11 +206,11 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .dtree-btn{padding:11px 14px;border-radius:var(--r);border:2px solid var(--cm-d);background:var(--wh);font-size:13px;cursor:pointer;text-align:left;transition:all var(--tr);font-family:inherit;line-height:1.4}
 .dtree-btn:hover:not(:disabled){border-color:var(--cr);background:var(--cm)}
 .dtree-btn.dtcor{border-color:#16a34a;background:rgba(21,128,61,.1);color:#14532d}
-.dtree-btn.dtwrong{border-color:#dc2626;background:rgba(220,38,38,.09);color:#7f1d1d}
+.dtree-btn.dtwrong{border-color:#70110c;background:rgba(220,38,38,.09);color:#560d09}
 .dtree-result{padding:11px 14px;border-radius:var(--r);font-size:13px;line-height:1.5;margin-top:10px;display:none}
 .dtree-result.show{display:block}
 .dtr-good{background:rgba(21,128,61,.1);color:#14532d;border:1px solid #16a34a}
-.dtr-bad{background:rgba(220,38,38,.09);color:#7f1d1d;border:1px solid #dc2626}
+.dtr-bad{background:rgba(220,38,38,.09);color:#560d09;border:1px solid #70110c}
 .btn-primary{display:inline-flex;align-items:center;gap:7px;background:var(--cr);color:var(--wh);border:none;padding:11px 22px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;transition:all var(--tr);font-family:inherit}
 .btn-primary:hover{background:var(--cr-d)}
 @media(max-width:768px){
@@ -233,6 +233,15 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(-
 .hamburger{display:none;position:fixed;top:11px;left:11px;z-index:200;background:var(--cr);color:#fff;border:none;width:38px;height:38px;border-radius:var(--r);font-size:20px;cursor:pointer;align-items:center;justify-content:center}
 .sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
 .sb-overlay.show{display:block}
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Course screens inside the shared course player */
+body{background:#fff !important;padding:0 !important}
+.cp-hosted#main{margin:0 !important;min-height:0 !important;padding:0 !important}
+.cp-hosted .mod-page,.cp-hosted .results-pg,.cp-hosted .cert-wrapper{max-width:none}
+.cp-hosted .mod-header{border-radius:4px}
+#sidebar,#hamburger,.hamburger,.sb-overlay,.skip-link{display:none !important}
 </style>
 </head>
 <body>
@@ -449,15 +458,15 @@ function m1s4(){return `<div>
   <div class="card"><h3>The Three Risks of Skipping Procedure</h3>
     <div class="ladder">
       <div class="ladder-rung" style="border-radius:var(--rl) var(--rl) 0 0">
-        <div class="ladder-num" style="background:#b91c1c">1</div>
+        <div class="ladder-num" style="background:#70110c">1</div>
         <div><div class="ladder-title">Invalid Decisions</div><div class="ladder-desc">A vote taken without quorum, or on a motion never properly stated, is void. Expenditures made under such votes can create personal liability for officers.</div></div>
       </div>
       <div class="ladder-rung">
-        <div class="ladder-num" style="background:#b91c1c">2</div>
+        <div class="ladder-num" style="background:#70110c">2</div>
         <div><div class="ladder-title">Member Disenfranchisement</div><div class="ladder-desc">When debate is cut short or members are not recognized, rights are violated. Disenfranchised members can file grievances with Grand Chapter.</div></div>
       </div>
       <div class="ladder-rung" style="border-radius:0 0 var(--rl) var(--rl);border-bottom:1px solid var(--cm-d)">
-        <div class="ladder-num" style="background:#b91c1c">3</div>
+        <div class="ladder-num" style="background:#70110c">3</div>
         <div><div class="ladder-title">Erosion of Trust</div><div class="ladder-desc">When some members control meetings through ignorance (or manipulation) of the rules, others disengage. Parliamentary procedure protects the culture of participation.</div></div>
       </div>
     </div>
@@ -1240,7 +1249,7 @@ function m6s1(){
   ${scenarios.map((sc,i)=>`<div class="dtree">
     <div class="dtree-scenario"><strong>Scenario ${i+1}:</strong> ${sc[0]}.</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <div style="background:rgba(185,28,28,.07);border:1px solid #b91c1c;border-radius:var(--r);padding:12px 14px;font-size:13px"><strong style="color:#991b1b">Violation:</strong><br>${sc[1]}</div>
+      <div style="background:rgba(185,28,28,.07);border:1px solid #70110c;border-radius:var(--r);padding:12px 14px;font-size:13px"><strong style="color:#70110c">Violation:</strong><br>${sc[1]}</div>
       <div style="background:rgba(21,128,61,.07);border:1px solid #15803d;border-radius:var(--r);padding:12px 14px;font-size:13px"><strong style="color:#166534">Chair Response:</strong><br>${sc[2]}</div>
     </div>
   </div>`).join('')}
@@ -1292,8 +1301,8 @@ function m6s4(){return `<div>
         <li>Maintain a respectful tone even in strong disagreement</li>
       </ul>
     </div>
-    <div class="card" style="border-top:4px solid #b91c1c">
-      <h3 style="color:#991b1b">Handling Personal Attacks</h3>
+    <div class="card" style="border-top:4px solid #70110c">
+      <h3 style="color:#70110c">Handling Personal Attacks</h3>
       <ul class="sl">
         <li>Chair interrupts: "The member will confine remarks to the pending motion."</li>
         <li>If the attack continues: "The member is called to order."</li>
@@ -1423,8 +1432,8 @@ function m7s1(){return `<div>
         <li>Support the decision once a vote is final</li>
       </ul>
     </div>
-    <div class="card" style="border-top:4px solid #b91c1c">
-      <h3 style="color:#991b1b">&#10007; The 10 Don'ts</h3>
+    <div class="card" style="border-top:4px solid #70110c">
+      <h3 style="color:#70110c">&#10007; The 10 Don'ts</h3>
       <ul class="sl">
         <li>Speak without being recognized</li>
         <li>Address other members directly in debate</li>
@@ -2273,6 +2282,45 @@ document.getElementById('sb-overlay').addEventListener('click',()=>{
 });
 
 load();render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script src="/assets/js/course-host-screens.js"></script>
+<script>
+var __cfg = {
+  "key": "roberts",
+  "title": "Parliamentary Procedure: Robert's Rules of Order",
+  "image": "/img/roberts_rules_thumbnail.webp",
+  "passScore": 10,
+  "description": "<p>Master the rules that govern every chapter meeting. Participate with confidence, protect your rights, and help your chapter conduct business with dignity and efficiency.</p><p>Nine focused modules take you from the origin and core principles of Robert's Rules through motions, debate, voting, conduct, presiding-officer duties and applied scenarios.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>9 Modules</span></div><div class='cp-fact'><b>Assessment</b><span>12-question Final Assessment</span></div><div class='cp-fact'><b>Time Commitment</b><span>About 4.5 Hours</span></div></div>",
+  "resources": [
+    {
+      "label": "Bylaw Amendment SOP Training",
+      "href": "/portal/dla-bylaw-amendment-sop-training.html"
+    },
+    {
+      "label": "Constitution & Statutes Course",
+      "href": "/portal/kapsi-governing-docs-course.html"
+    },
+    {
+      "label": "From Meetings to Milestones",
+      "href": "/portal/committee_pm_course.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ]
+};
+if (__cfg.visited === 'comma') __cfg.visitedKey = function (mi, si) { return mi + ',' + si; };
+if (__cfg.visited === 'ms') __cfg.visitedKey = function (mi, si) { return 'm' + mi + 's' + si; };
+hostScreensCourse(__cfg);
 </script>
 </body>
 </html>

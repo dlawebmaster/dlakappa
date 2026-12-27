@@ -76,7 +76,7 @@ a{color:var(--cr);text-decoration:none}
   border-radius:6px;font-family:'Georgia',serif;font-size:.9rem;
   font-weight:bold;cursor:pointer;white-space:nowrap
 }
-#begin-btn:hover{background:#8b1510}
+#begin-btn:hover{background:#70110c}
 .landing-note{font-size:.75rem;color:#888;line-height:1.6}
 /*  CONTENT SCREENS  */
 #content-wrap{flex:1;padding:40px 48px;max-width:820px}
@@ -126,7 +126,7 @@ a{color:var(--cr);text-decoration:none}
 .btn-prev{background:#e8e0d0;color:#555}
 .btn-prev:hover{background:#ddd6c6}
 .btn-next{background:var(--cr);color:#fff}
-.btn-next:hover{background:#8b1510}
+.btn-next:hover{background:#70110c}
 .btn-next:disabled{opacity:.4;cursor:not-allowed}
 .btn-assess{background:var(--go);color:#000}
 .btn-assess:hover{background:#b8973e}
@@ -143,13 +143,13 @@ a{color:var(--cr);text-decoration:none}
 }
 .quiz-opts li:hover{border-color:var(--cr);background:#fdf8f0}
 .quiz-opts li.correct{border-color:#16a34a;background:#f0fdf4;color:#15803d;cursor:default}
-.quiz-opts li.wrong{border-color:#dc2626;background:#fef2f2;color:#dc2626;cursor:default}
+.quiz-opts li.wrong{border-color:#70110c;background:#fef2f2;color:#70110c;cursor:default}
 .quiz-opts li.reveal{border-color:#16a34a;background:#f0fdf4;color:#15803d;cursor:default}
 .quiz-feedback{
   margin-top:12px;padding:12px 16px;border-radius:6px;font-size:.82rem;line-height:1.6
 }
 .feedback-correct{background:#f0fdf4;border:1px solid #86efac;color:#15803d}
-.feedback-wrong{background:#fef2f2;border:1px solid #fca5a5;color:#dc2626}
+.feedback-wrong{background:#fef2f2;border:1px solid #fca5a5;color:#70110c}
 /*  ASSESSMENT  */
 #assess-wrap{padding:40px 48px;max-width:820px}
 .assess-header{margin-bottom:28px}
@@ -170,14 +170,14 @@ a{color:var(--cr);text-decoration:none}
 .assess-opts li.selected{border-color:var(--cr);background:#fdf8f0}
 .assess-opts li.locked{cursor:default}
 .assess-opts li.a-correct{border-color:#16a34a;background:#f0fdf4;color:#15803d}
-.assess-opts li.a-wrong{border-color:#dc2626;background:#fef2f2;color:#dc2626}
+.assess-opts li.a-wrong{border-color:#70110c;background:#fef2f2;color:#70110c}
 .assess-opts li.a-reveal{border-color:#16a34a;background:#f0fdf4;color:#15803d}
 #assess-submit{
   padding:12px 32px;background:var(--cr);color:#fff;border:none;
   border-radius:6px;font-family:'Georgia',serif;font-size:.9rem;font-weight:bold;
   cursor:pointer;margin-top:8px
 }
-#assess-submit:hover{background:#8b1510}
+#assess-submit:hover{background:#70110c}
 #assess-submit:disabled{opacity:.4;cursor:not-allowed}
 /*  RESULTS  */
 #results-wrap{padding:40px 48px;max-width:820px}
@@ -200,7 +200,7 @@ a{color:var(--cr);text-decoration:none}
 .rmod-name{flex:1;font-weight:bold;color:#333}
 .rmod-status{font-size:.65rem;font-weight:bold;text-transform:uppercase}
 .rmod-pass{color:#16a34a}
-.rmod-fail{color:#dc2626}
+.rmod-fail{color:#70110c}
 .rmod-na{color:#999}
 .results-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
 .results-actions button{
@@ -245,7 +245,7 @@ a{color:var(--cr);text-decoration:none}
   font-size:.85rem;font-weight:bold;cursor:pointer
 }
 .btn-print{background:var(--cr);color:#fff}
-.btn-print:hover{background:#8b1510}
+.btn-print:hover{background:#70110c}
 .btn-back-dash{background:#e8e0d0;color:#555}
 .btn-back-dash:hover{background:#ddd6c6}
 /*  RESPONSIVE  */
@@ -267,6 +267,15 @@ a{color:var(--cr);text-decoration:none}
   #main{margin-left:0}
   body{background:#fff}
 }
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Course screens inside the shared course player */
+body{background:#fff !important;padding:0 !important}
+.cp-hosted#main{margin:0 !important;min-height:0 !important;padding:0 !important}
+.cp-hosted .mod-page,.cp-hosted .results-pg,.cp-hosted .cert-wrapper{max-width:none}
+.cp-hosted .mod-header{border-radius:4px}
+#sidebar,#hamburger,.hamburger,.sb-overlay,.skip-link{display:none !important}
 </style>
 </head>
 <body>
@@ -3285,6 +3294,51 @@ function render(){
 =================================================== */
 load();
 render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script src="/assets/js/course-host-screens.js"></script>
+<script>
+var __cfg = {
+  "key": "membership",
+  "title": "Membership Education & Standards",
+  "image": "/img/member_training_thumbnail.webp",
+  "passScore": 10,
+  "pages": {
+    "module": "content",
+    "assess": "assessment",
+    "results": "results",
+    "cert": "certificate"
+  },
+  "description": "<p>An overview of what the Denton-Lewisville (TX) Alumni Chapter expects of every brother: how the chapter is organized, how we conduct ourselves, and the standards we uphold together.</p><p>Nine modules cover the chapter overview, Code of Conduct, protocol and etiquette, risk management, conducting meetings, committee structure, the organizational chart, social media standards, and paraphernalia and apparel.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>9 Modules</span></div><div class='cp-fact'><b>Assessment</b><span>12-question Final Assessment</span></div><div class='cp-fact'><b>Time Commitment</b><span>About 4.5 Hours</span></div></div>",
+  "resources": [
+    {
+      "label": "Code of Conduct Certification",
+      "href": "/portal/code_of_conduct_training.html"
+    },
+    {
+      "label": "DLA MTA Training 2026",
+      "href": "/portal/DLA_MTA_Training_2026.html"
+    },
+    {
+      "label": "Constitution & Statutes Course",
+      "href": "/portal/kapsi-governing-docs-course.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ]
+};
+if (__cfg.visited === 'comma') __cfg.visitedKey = function (mi, si) { return mi + ',' + si; };
+if (__cfg.visited === 'ms') __cfg.visitedKey = function (mi, si) { return 'm' + mi + 's' + si; };
+hostScreensCourse(__cfg);
 </script>
 </body>
 </html>

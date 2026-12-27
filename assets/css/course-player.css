@@ -25,6 +25,7 @@
   min-height: 100vh;
 }
 .cp-root *, .cp-root *::before, .cp-root *::after { box-sizing: border-box; }
+body > .cp-root { width: 100%; flex: 1 1 100%; }
 .cp-root button { font-family: inherit; cursor: pointer; }
 .cp-root .cp-home h2, .cp-root .cp-home h3, .cp-root .cp-player .cp-title, .cp-root .cp-lesson-content h4 { font-family: var(--cp-font); letter-spacing: 0; text-transform: none; }
 .cp-root a { color: var(--cp-crimson); }

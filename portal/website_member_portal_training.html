@@ -147,7 +147,7 @@ tr:hover td{background:#f5f3ee}
 .quiz .opt:hover{border-color:var(--cr);background:rgba(112,17,12,.04)}
 .quiz .opt.selected{border-color:var(--cr);background:rgba(112,17,12,.06)}
 .quiz .opt.correct{border-color:#1a7a40;background:rgba(26,122,64,.08);color:#1a7a40}
-.quiz .opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.06);color:#c0392b}
+.quiz .opt.wrong{border-color:#70110c;background:rgba(192,57,43,.06);color:#70110c}
 .quiz .opt input{accent-color:var(--cr);margin-top:2px;flex-shrink:0}
 .quiz .fb{margin-top:14px;padding:12px 16px;background:#f5f3ee;border-radius:8px;font-size:.83rem;color:#555;line-height:1.6;border-left:3px solid var(--go)}
 .assess-controls{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
@@ -207,6 +207,15 @@ tr:hover td{background:#f5f3ee}
   .assess-page,.results-page,.cert-page{padding:24px 20px}
   .stats-row{gap:14px}
 }
+</style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Course screens inside the shared course player */
+body{background:#fff !important;padding:0 !important}
+.cp-hosted#main{margin:0 !important;min-height:0 !important;padding:0 !important}
+.cp-hosted .mod-page,.cp-hosted .results-pg,.cp-hosted .cert-wrapper{max-width:none}
+.cp-hosted .mod-header{border-radius:4px}
+#sidebar,#hamburger,.hamburger,.sb-overlay,.skip-link{display:none !important}
 </style>
 </head>
 <body>
@@ -1678,7 +1687,7 @@ function renderResults(){
     <tr><th>#</th><th>Question</th><th>Result</th></tr>`;
   AQ.forEach((q,i)=>{
     const correct=S.aa[i]===q.cor;
-    html+=`<tr><td>${i+1}</td><td style="font-size:.8rem">${q.q.substring(0,70)}${q.q.length>70?'...':''}</td><td style="color:${correct?'#1a7a40':'#c0392b'};font-weight:600">${correct?' Correct':' Wrong'}</td></tr>`;
+    html+=`<tr><td>${i+1}</td><td style="font-size:.8rem">${q.q.substring(0,70)}${q.q.length>70?'...':''}</td><td style="color:${correct?'#1a7a40':'#70110c'};font-weight:600">${correct?' Correct':' Wrong'}</td></tr>`;
   });
   html+='</table></div>';
   if(pass){
@@ -1844,6 +1853,52 @@ function toggleSidebar(){
 // Init
 load();
 render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script src="/assets/js/course-host-screens.js"></script>
+<script>
+var __cfg = {
+  "key": "portal",
+  "title": "Website & Member Portal Training",
+  "image": "/img/website_member_portal_training.webp",
+  "passScore": 12,
+  "pages": {
+    "module": "module",
+    "assess": "assess",
+    "results": "assess",
+    "cert": "cert"
+  },
+  "visited": "ms",
+  "description": "<p>Master the DLA digital ecosystem, from the public website to the secure member portal to the chapter training system.</p><p>Five modules show you where everything lives, how to update your profile and dues, submit forms, find documents, and use the training portal.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>5 Modules</span></div><div class='cp-fact'><b>Assessment</b><span>15-question Final Assessment</span></div><div class='cp-fact'><b>Audience</b><span>All members</span></div></div>",
+  "resources": [
+    {
+      "label": "Member Dashboard",
+      "href": "/portal/dashboard.html"
+    },
+    {
+      "label": "Chapter News",
+      "href": "/portal/news.html"
+    },
+    {
+      "label": "My Certifications",
+      "href": "/portal/my-certifications.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ]
+};
+if (__cfg.visited === 'comma') __cfg.visitedKey = function (mi, si) { return mi + ',' + si; };
+if (__cfg.visited === 'ms') __cfg.visitedKey = function (mi, si) { return 'm' + mi + 's' + si; };
+hostScreensCourse(__cfg);
 </script>
 </body>
 </html>

@@ -46,7 +46,8 @@
 
   function start() {
     try { sb = (typeof dlaSupabase !== 'undefined') ? dlaSupabase : null; } catch (e) { sb = null; }
-    var all = [].slice.call(document.querySelectorAll('section.lesson'));
+    if (cfg.lessons) { startHosted(); return; }
+    var all = [].slice.call(document.querySelectorAll(cfg.lessonSelector || 'section.lesson'));
     var intro = cfg.intro ? document.querySelector(cfg.intro) : null;
     var certEl = cfg.certificate ? document.querySelector(cfg.certificate) : null;
     all.forEach(function (sec) {
@@ -67,6 +68,22 @@
     route();
     window.addEventListener('hashchange', route);
     loadRemote();
+  }
+  /* Hosted mode: the course draws its own screens into cfg.host; the player supplies the layout,
+     lesson list, progress and Mark Complete. cfg.lessons = [{ name, part, subs: ['Final Exam'] }],
+     cfg.show(i) draws lesson i (or -2 for the certificate). */
+  function startHosted() {
+    cfg.lessons.forEach(function (l, i) {
+      steps.push({ sec: null, key: l.key || slug(l.name) || ('lesson-' + (i + 1)), name: l.name, title: l.title || l.name, part: l.part || '',
+        subs: (l.subs || []).map(function (s) { return { label: s, target: null }; }) });
+    });
+    if (cfg.hasCertificate) cert = { hosted: true };
+    state = loadLocal();
+    build(null);
+    route();
+    window.addEventListener('hashchange', route);
+    loadRemote();
+    if (cfg.ready) try { cfg.ready(); } catch (e) { console.warn(e); }
   }
   function textOf(html) { var d = document.createElement('div'); d.innerHTML = html; return d.textContent.trim(); }
 
@@ -140,6 +157,7 @@
   CP.complete = function (i, done) {
     if (i == null) i = current;
     if (i < 0 || !steps[i]) return;
+    if (!state) return;
     var k = steps[i].key, at = state.completed.indexOf(k);
     if (done === false) { if (at !== -1) state.completed.splice(at, 1); }
     else if (at === -1) state.completed.push(k);
@@ -149,10 +167,12 @@
   CP.refresh = function () { render(); };
   CP.go = function (i) { if (i === 'cert') location.hash = '#certificate'; else if (i < 0) location.hash = ''; else location.hash = '#lesson-' + (i + 1); };
   CP.current = function () { return current; };
+  CP.isDone = function (i) { return !!steps[i] && isDone(i); };
+  CP.count = function () { return steps.length; };
 
   /* Chapter banner: makes clear this is the Denton-Lewisville internal portal */
   function bannerHtml() {
-    return '<div class="cp-brand"><a class="cp-brand-id" href="/portal/training.html" title="DLA Training Portal">' +
+    return '<div class="cp-brand"><a class="cp-brand-id" href="/portal/training-hub.html" title="DLA Training Hub">' +
       '<img src="/img/kappa-crest.webp" alt="Denton-Lewisville Alumni Chapter crest">' +
       '<span><b>Denton-Lewisville</b><small>Kappa Alpha Psi Fraternity, Inc.</small></span></a>' +
       '<div class="cp-brand-note"><strong>Internal Chapter Training Portal</strong><span>For Denton-Lewisville (TX) Alumni Chapter members only. ' +
@@ -228,8 +248,10 @@
     root.appendChild(player);
 
     var stage = player.querySelector('[data-cp="stage"]');
-    steps.forEach(function (s) { s.sec.classList.add('cp-lesson'); s.sec.style.display = 'none'; stage.appendChild(s.sec); });
-    if (cert) { cert.classList.add('cp-lesson'); cert.style.display = 'none'; stage.appendChild(cert); }
+    steps.forEach(function (s) { if (!s.sec) return; s.sec.classList.add('cp-lesson'); s.sec.style.display = 'none'; stage.appendChild(s.sec); });
+    if (cert && cert.nodeType) { cert.classList.add('cp-lesson'); cert.style.display = 'none'; stage.appendChild(cert); }
+    if (cfg.host) { var hostEl = document.querySelector(cfg.host); if (hostEl) { hostEl.classList.add('cp-lesson', 'cp-hosted'); stage.appendChild(hostEl); } }
+    (cfg.remove || []).forEach(function (sel) { [].forEach.call(document.querySelectorAll(sel), function (n) { n.remove(); }); });
 
     /* mount: replace the old course shell */
     var host = cfg.mount ? document.querySelector(cfg.mount) : null;
@@ -293,19 +315,21 @@
     current = i;
     root.classList.add('is-lesson');
     root.classList.remove('side-open-mobile');
-    steps.forEach(function (s, k) { s.sec.style.display = k === i ? '' : 'none'; s.sec.classList.toggle('on', k === i); });
-    if (cert) { cert.style.display = i === -2 ? '' : 'none'; cert.classList.toggle('on', i === -2); }
+    steps.forEach(function (s, k) { if (!s.sec) return; s.sec.style.display = k === i ? '' : 'none'; s.sec.classList.toggle('on', k === i); s.sec.classList.toggle('active', k === i); });
+    if (cert && cert.nodeType) { cert.style.display = i === -2 ? '' : 'none'; cert.classList.toggle('on', i === -2); cert.classList.toggle('active', i === -2); }
+    if (cfg.show) try { cfg.show(i); } catch (e) { console.warn(e); }
     if (i >= 0) {
       touch(i); saveLocal();
       var bySide = Math.floor(i / PAGE_SIDE); pageSide = bySide;
       if (cfg.onEnter) try { cfg.onEnter(steps[i].sec, i); } catch (e) { console.warn(e); }
-    } else if (cfg.onEnter && cert) { try { cfg.onEnter(cert, -2); } catch (e) { console.warn(e); } }
+    } else if (cfg.onEnter && cert && cert.nodeType) { try { cfg.onEnter(cert, -2); } catch (e) { console.warn(e); } }
     render();
     window.scrollTo(0, 0);
   }
 
   /* ---------- rendering ---------- */
   function render() {
+    if (!root || !state) return;
     var pct = percent(), last = fmtLast(state.updated);
     [].forEach.call(q('bar'), function (b) { b.style.width = pct + '%'; });
     [].forEach.call(q('pct'), function (p) { p.textContent = pct + '% Complete'; });

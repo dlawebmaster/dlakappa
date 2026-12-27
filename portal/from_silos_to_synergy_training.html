@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --crimson: #7D110C;
+    --crimson: #70110c;
     --crimson-dark: #5A0C08;
     --cream: #F2EBD7;
     --cream-soft: #FAF7EE;
@@ -368,6 +368,14 @@
 
   :focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
 </style>
+<link rel="stylesheet" href="/assets/css/course-player.css">
+<style>
+/* Lessons inside the shared course player */
+body{background:#fff !important}
+#progressBar,#mobileBar,#sidebarOverlay,.skip-link{display:none !important}
+.cp-lesson.section{padding:0 0 24px !important;max-width:none !important;border-bottom:0 !important}
+.cp-lesson .hero{border-radius:4px}
+</style>
 </head>
 <body>
 
@@ -558,22 +566,22 @@
 
       <div class="icon-grid" id="iconGrid">
         <div class="icon-card" data-detail="d1" tabindex="0" role="button" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#7D110C" stroke-width="1.8"><rect x="3" y="4" width="8" height="16" rx="1"/><path d="M5 8h4M5 11h4M5 14h2"/><rect x="13" y="10" width="8" height="10" rx="1"/><path d="M15 7v3M19 7v3M13 12h8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#70110c" stroke-width="1.8"><rect x="3" y="4" width="8" height="16" rx="1"/><path d="M5 8h4M5 11h4M5 14h2"/><rect x="13" y="10" width="8" height="10" rx="1"/><path d="M15 7v3M19 7v3M13 12h8"/></svg>
           <div class="icon-label">Visual Management</div>
           <div class="icon-hint">Shared lists &amp; calendars</div>
         </div>
         <div class="icon-card" data-detail="d2" tabindex="0" role="button" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#7D110C" stroke-width="1.8"><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="14" r="2.2"/><circle cx="6" cy="14" r="2.2"/><circle cx="12" cy="19" r="1.8"/><path d="M13.6 7.6l2.8 4.8M10.4 7.6L7.6 12.4M8.3 15.6h7.4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#70110c" stroke-width="1.8"><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="14" r="2.2"/><circle cx="6" cy="14" r="2.2"/><circle cx="12" cy="19" r="1.8"/><path d="M13.6 7.6l2.8 4.8M10.4 7.6L7.6 12.4M8.3 15.6h7.4"/></svg>
           <div class="icon-label">Standing Check-Ins</div>
           <div class="icon-hint">Define &middot; Do &middot; Review</div>
         </div>
         <div class="icon-card" data-detail="d3" tabindex="0" role="button" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#7D110C" stroke-width="1.8"><path d="M4 7l3-3 3 3M7 4v9a3 3 0 003 3h2"/><path d="M20 17l-3 3-3-3M17 20v-9a3 3 0 00-3-3h-2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#70110c" stroke-width="1.8"><path d="M4 7l3-3 3 3M7 4v9a3 3 0 003 3h2"/><path d="M20 17l-3 3-3-3M17 20v-9a3 3 0 00-3-3h-2"/></svg>
           <div class="icon-label">Eliminate Duplicate Work</div>
           <div class="icon-hint">Reuse templates</div>
         </div>
         <div class="icon-card" data-detail="d4" tabindex="0" role="button" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#7D110C" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#70110c" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>
           <div class="icon-label">RACI Matrix</div>
           <div class="icon-hint">Clarify roles</div>
         </div>
@@ -1042,5 +1050,61 @@
 })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/course-player.js"></script>
+<script>
+(function () {
+  var part = '';
+  [].forEach.call(document.querySelectorAll('#toc > *'), function (n) {
+    if (n.classList.contains('grp-label')) { part = n.textContent.trim(); return; }
+    var id = n.getAttribute('data-id'), sec = id && document.getElementById(id); if (!sec) return;
+    sec.setAttribute('data-nav', n.textContent.replace(/^\s*\d+\s*/, '').trim());
+    sec.setAttribute('data-part', part.replace(/\s*\u00b7\s*/, ' \u00b7 '));
+  });
+  var cfg = {
+  "key": "silos",
+  "title": "From Silos to Synergy: Committee Operating Model",
+  "image": "/img/from_silos_to_synergy_thumbnail.png",
+  "description": "<p>A committee leadership course for DLA Kappas: how our chapter's committee operating model works, who owns what, and the five toolkit templates every committee uses.</p><p>Three short modules cover the foundation (why this matters, the operating model and the chain of ownership), tools and practice (charter, project list, budget request, yearly calendar and RACI matrix), and bringing it together, with a five-question knowledge check.</p><div class='cp-facts'><div class='cp-fact'><b>Course Structure</b><span>3 Modules, 16 Lessons</span></div><div class='cp-fact'><b>Knowledge Check</b><span>5 Questions</span></div><div class='cp-fact'><b>Format</b><span>Live session or self-paced</span></div></div>",
+  "resources": [
+    {
+      "label": "From Meetings to Milestones",
+      "href": "/portal/committee_pm_course.html"
+    },
+    {
+      "label": "Committee Report Builder",
+      "href": "/portal/committee-report-builder.html"
+    },
+    {
+      "label": "Committee Budget Request",
+      "href": "/portal/budget-request.html"
+    },
+    {
+      "label": "Chapter Resources",
+      "href": "/resources.html"
+    },
+    {
+      "label": "All Training Courses",
+      "href": "/portal/training.html"
+    }
+  ],
+  "lessonSelector": "main .section[id]",
+  "mount": "#shell"
+};
+  cfg.onEnter = function (sec, i) { if (window.__cpEnter) window.__cpEnter(sec, i); };
+  CoursePlayer.init(cfg);
+  /* the old sidebar's progress counter still runs; give it somewhere harmless to write (after the player removes the sidebar) */
+  function stubs() { ['pctText', 'progressTrackFill'].forEach(function (id) { if (!document.getElementById(id)) { var s = document.createElement('span'); s.id = id; s.hidden = true; document.body.appendChild(s); } }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stubs); else stubs();
+  /* the course's own Continue buttons move to the next lesson */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.btn-continue'); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var i = CoursePlayer.current(); CoursePlayer.complete(i, true); CoursePlayer.go(i + 1);
+  }, true);
+})();
+</script>
 </body>
 </html>
