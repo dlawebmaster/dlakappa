@@ -1,7 +1,7 @@
 /* Public announcements & flyers, managed in Portal > Admin > Announcements & Flyers.
    The database only returns items that are published and inside their show dates. */
 (function () {
-  var URL = 'https://eithccduveikejdhvnmq.supabase.co/rest/v1/site_announcements?select=id,kind,title,body,image_url,link_url,link_label,event_date,location,host,show_on_home,show_on_events,sort_order&order=sort_order.asc,event_date.asc.nullslast';
+  var URL = 'https://eithccduveikejdhvnmq.supabase.co/rest/v1/site_announcements?select=id,kind,title,body,image_url,link_url,link_label,event_date,location,host,show_on_home,show_on_events,sort_order&order=sort_order.asc,event_date.asc.nullslast&members_only=eq.false';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpdGhjY2R1dmVpa2VqZGh2bm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyODU4MDYsImV4cCI6MjA5OTg2MTgwNn0.fuqE-f5TjxvN1xuxfJqstnlvVF22VdKkwRLdsGMQcoQ';
   var strip = document.getElementById('siteAnnounce'), flyers = document.getElementById('flyers');
   if (!strip && !flyers) return;

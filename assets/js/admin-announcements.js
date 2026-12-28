@@ -28,7 +28,7 @@
     var now = new Date(); $('annStart').value = toLocal(now.toISOString());
     var end = new Date(now.getTime() + 14 * 864e5); $('annEnd').value = toLocal(end.toISOString());
     $('annPreview').innerHTML = ''; $('annImageUrl').value = ''; $('annClearImg').style.display = 'none'; $('annPublished').checked = true;
-    $('annHome').checked = true; $('annEvents').checked = true; syncKind();
+    $('annHome').checked = true; $('annEvents').checked = true; $('annMembersOnly').checked = false; syncKind();
   }
   function fill(r) {
     editingId = r.id; $('annFormTitle').textContent = 'Edit: ' + r.title; $('annSave').textContent = 'Save changes'; $('annCancel').style.display = '';
@@ -36,7 +36,7 @@
     $('annLink').value = r.link_url || ''; $('annLinkLabel').value = r.link_label || '';
     $('annEventDate').value = toLocal(r.event_date); $('annLocation').value = r.location || ''; $('annHost').value = r.host || '';
     $('annStart').value = toLocal(r.starts_at); $('annEnd').value = toLocal(r.ends_at);
-    $('annHome').checked = r.show_on_home; $('annEvents').checked = r.show_on_events; $('annPublished').checked = r.published;
+    $('annHome').checked = r.show_on_home; $('annEvents').checked = r.show_on_events; $('annPublished').checked = r.published; $('annMembersOnly').checked = !!r.members_only;
     $('annImageUrl').value = r.image_url || ''; $('annPreview').innerHTML = r.image_url ? '<img src="' + esc(r.image_url) + '" alt="">' : ''; $('annClearImg').style.display = r.image_url ? '' : 'none';
     syncKind(); root.scrollIntoView({ behavior: 'smooth' });
   }
@@ -45,10 +45,10 @@
     if (!rows.length) { list.innerHTML = '<p class="ann-empty">Nothing yet. Use the form to post your first announcement or flyer.</p>'; return; }
     list.innerHTML = rows.map(function (r) {
       var s = status(r);
-      var where = [r.show_on_home ? 'Homepage' : '', r.show_on_events ? 'Events page' : ''].filter(Boolean).join(' + ') || 'Nowhere';
+      var where = r.members_only ? 'Member portal (Chapter Events)' : ([r.show_on_home ? 'Homepage' : '', r.show_on_events ? 'Events page' : ''].filter(Boolean).join(' + ') || 'Nowhere');
       return '<div class="ann-row">' +
         (r.image_url ? '<img class="ann-thumb" src="' + esc(r.image_url) + '" alt="">' : '<div class="ann-thumb ann-thumb-txt">' + (r.kind === 'flyer' ? 'Flyer' : 'Note') + '</div>') +
-        '<div class="ann-info"><div class="ann-title">' + esc(r.title) + ' <span class="ann-badge" style="background:' + s[1] + '">' + s[0] + '</span></div>' +
+        '<div class="ann-info"><div class="ann-title">' + esc(r.title) + ' <span class="ann-badge" style="background:' + s[1] + '">' + s[0] + '</span>' + (r.members_only ? ' <span class="ann-badge" style="background:#70110c">Brothers only</span>' : '') + '</div>' +
         '<div class="ann-meta">' + (r.kind === 'flyer' ? 'Flyer' : 'Announcement') + ' \u00b7 ' + esc(where) + ' \u00b7 shows ' + esc(fmt(r.starts_at)) + ' to ' + esc(fmt(r.ends_at)) + '</div></div>' +
         '<div class="ann-actions"><button type="button" data-edit="' + r.id + '">Edit</button><button type="button" data-del="' + r.id + '" class="ann-del">Delete</button></div></div>';
     }).join('');
@@ -106,7 +106,8 @@
         location: kind === 'flyer' ? ($('annLocation').value.trim() || null) : null,
         host: kind === 'flyer' ? ($('annHost').value.trim() || null) : null,
         starts_at: start, ends_at: end, show_on_home: $('annHome').checked, show_on_events: $('annEvents').checked,
-        published: $('annPublished').checked
+        published: $('annPublished').checked,
+        members_only: $('annMembersOnly').checked
       };
       var res = editingId ? await sb.from('site_announcements').update(rec).eq('id', editingId) : await sb.from('site_announcements').insert(rec);
       if (res.error) throw res.error;
