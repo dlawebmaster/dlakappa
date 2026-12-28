@@ -1518,3 +1518,18 @@ a.ann-strip-pic:hover img{transform:scale(1.06)}
 /* Flyers keep their own shape (portrait or wide) */
 .flyer-img img{aspect-ratio:auto;height:auto;max-height:440px;object-fit:contain;margin:0 auto}
 .flyer-img{display:flex;justify-content:center}
+
+/* Announcement strip: twice as large on computers */
+@media(min-width:1024px){
+  .ann-strip-in{max-width:1280px;padding:1.6rem 2rem;gap:2rem}
+  .ann-strip-tag{font-size:1.05rem;padding:.65rem 1.1rem;letter-spacing:.14em}
+  .ann-strip-items{min-height:180px}
+  .ann-strip-row{gap:2rem}
+  .ann-strip-pic{width:336px;border-width:3px}
+  .ann-strip-item,.ann-strip-row.has-pic .ann-strip-item{font-size:1.55rem;line-height:1.45}
+  .ann-strip-date{font-size:1.05rem;margin-right:.5rem}
+  .ann-strip-btn{width:60px;height:60px;font-size:1.9rem;border-width:2px}
+  .ann-strip-pause{font-size:.95rem}
+  .ann-strip-count{font-size:1.1rem;min-width:4rem}
+  .ann-strip-nav{gap:.45rem}
+}
