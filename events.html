@@ -477,7 +477,7 @@ var DLA_EVENTS = [
     build();
   }
   /* events added in Admin */
-  fetch(BASE + 'events?select=title,description,event_date,event_time,location&order=event_date', { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+  fetch(BASE + 'events?select=title,description,event_date,event_time,location&members_only=eq.false&order=event_date', { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) { add((rows || []).filter(function (r) { return r.event_date; }).map(function (r) {
       return { title: r.title, start: r.event_date, time: r.event_time, where: r.location, desc: r.description || '', cat: 'Chapter', img: '/img/chapter_meeting_image.webp' }; })); })

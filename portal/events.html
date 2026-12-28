@@ -102,6 +102,18 @@ body { font-family: 'Archivo', sans-serif; background: #f2f2f2; color: #222; min
 }
 
 /* ── SECTION HEADER ── */
+.mev-list { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.5rem; }
+.mev { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 1px solid #e4ddd4; border-left: 4px solid #c69a3f; padding: .9rem 1rem; }
+.mev.is-bro { border-left-color: #70110c; background: #fffaf7; }
+.mev-date { min-width: 54px; text-align: center; background: #70110c; color: #f2ebd7; padding: .35rem .3rem; }
+.mev-date small { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .1em; }
+.mev-date b { display: block; font-family: 'Cinzel', serif; font-size: 1.35rem; line-height: 1.1; }
+.mev-body h3 { font-family: 'Cinzel', serif; font-size: .95rem; color: #2a0604; margin: 0 0 .25rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.mev-tag { font-family: 'Archivo', sans-serif; font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #70110c; color: #f2ebd7; padding: .15rem .45rem; }
+.mev-tag.pub { background: #e8f0e8; color: #2d6a2d; }
+.mev-meta { font-size: .8rem; color: #6b5e57; margin: 0 0 .3rem; }
+.mev-desc { font-size: .85rem; color: #4a3c35; margin: 0; line-height: 1.5; }
+.mev-empty { color: #888; font-size: .88rem; background: #fff; border: 1px dashed #d8cbb4; padding: 1rem; }
 .section-header { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.25rem; margin-top: 2rem; }
 .section-icon {
   width: 40px; height: 40px; background: #2a0604; border-radius: 50%;
@@ -179,6 +191,15 @@ body { font-family: 'Archivo', sans-serif; background: #f2f2f2; color: #222; min
 
   <div class="section-header">
     <div class="section-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f2ebd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <div class="section-title">Upcoming Chapter Events</div>
+  </div>
+  <div class="section-divider"></div>
+  <div id="memberEvents" class="mev-list"><p class="mev-empty">Loading events…</p></div>
+
+  <div class="section-header">
+    <div class="section-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="#f2ebd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
       </svg>
@@ -206,6 +227,26 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 (async () => {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) window.location.href = '/portal/login.html';
+})();
+
+/* Upcoming chapter events (Admin > Events). Brothers-only events show only here, never on the public site. */
+(async () => {
+  const box = document.getElementById('memberEvents');
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session || !box) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const { data, error } = await sb.from('events').select('title,description,event_date,event_time,location,members_only').gte('event_date', today).order('event_date');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  if (error) { box.innerHTML = '<p class="mev-empty">Could not load events right now.</p>'; return; }
+  if (!data || !data.length) { box.innerHTML = '<p class="mev-empty">No upcoming events have been posted yet. See the chapter calendar below.</p>'; return; }
+  const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  box.innerHTML = data.map(ev => {
+    const p = ev.event_date.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return '<div class="mev' + (ev.members_only ? ' is-bro' : '') + '"><div class="mev-date"><small>' + MON[d.getMonth()] + '</small><b>' + d.getDate() + '</b></div>' +
+      '<div class="mev-body"><h3>' + esc(ev.title) + (ev.members_only ? ' <span class="mev-tag">Brothers only</span>' : ' <span class="mev-tag pub">Public</span>') + '</h3>' +
+      '<p class="mev-meta">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + (ev.event_time ? ' · ' + esc(ev.event_time) : '') + ' · ' + esc(ev.location || 'Location TBA') + '</p>' +
+      (ev.description ? '<p class="mev-desc">' + esc(ev.description) + '</p>' : '') + '</div></div>';
+  }).join('');
 })();
 
 document.getElementById('signOutBtn').addEventListener('click', async (e) => {
