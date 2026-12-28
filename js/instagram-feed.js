@@ -29,7 +29,7 @@
       if (!posts || !posts.length) return;
       var user = (feed && feed.username) || 'dlanupes';
       var n = posts.length >= 8 ? 8 : (posts.length >= 6 ? 6 : posts.length);
-      grid.style.setProperty('--ig-cols', n === 8 ? 4 : (n >= 3 ? 3 : n));
+      grid.style.setProperty('--ig-cols', n === 8 ? 8 : (n >= 6 ? 6 : n)); /* one compact row on desktop */
       grid.innerHTML = posts.slice(0, n).map(function (p) {
         var img = pick(p), cap = caption(p), kind = p.mediaType === 'VIDEO' ? 'video' : (p.mediaType === 'CAROUSEL_ALBUM' ? 'album' : '');
         if (!img) return '';
