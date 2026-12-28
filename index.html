@@ -391,6 +391,39 @@ document.querySelectorAll('.rail-btn').forEach(function(b){b.addEventListener('c
 
 <div class="divider-wrap" style="background:#fff;"><div class="section-divider" aria-hidden="true"><span></span></div></div>
 
+<!-- INSTAGRAM: latest posts from @dlanupes (Admin > Social Media turns it on/off) -->
+<section id="igFeed" class="ig-sec" aria-labelledby="ig-title" hidden>
+  <style>
+  .ig-sec{background:#fff;padding:64px 0 0}
+  .ig-head{max-width:1100px;margin:0 auto 1.8rem;padding:0 2rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .ig-eyebrow{display:flex;align-items:center;gap:.75rem;font-size:.95rem;color:#6b5e57;margin-bottom:.4rem}
+  .ig-eyebrow::after{content:'';width:80px;height:1px;background:#70110c}
+  .ig-head h2{font-family:'Cinzel',serif;font-size:clamp(1.7rem,3.4vw,2.5rem);color:#70110c;margin:0;letter-spacing:.02em;text-transform:uppercase}
+  .ig-follow{font-family:'Cinzel',serif;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#70110c;text-decoration:none;border-bottom:1px solid #c69a3f;padding-bottom:2px}
+  .ig-grid{display:grid;grid-template-columns:repeat(var(--ig-cols,3),1fr);gap:10px;padding:0 6px 6px}
+  .ig-tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#2a0604}
+  .ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .ig-tile:hover img,.ig-tile:focus-visible img{transform:scale(1.04)}
+  .ig-tile.is-video::after,.ig-tile.is-album::after{content:'';position:absolute;top:10px;right:10px;width:22px;height:22px;background:center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+  .ig-tile.is-video::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M8 5v14l11-7z'/></svg>")}
+  .ig-tile.is-album::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><rect x='7' y='3' width='14' height='14' rx='2'/><rect x='3' y='7' width='14' height='14' rx='2' fill='none' stroke='white' stroke-width='2'/></svg>")}
+  .ig-hover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.4rem;background:rgba(42,6,4,.78);color:#f2ebd7;font-size:.9rem;line-height:1.5;text-align:center;opacity:0;transition:opacity .25s}
+  .ig-tile:hover .ig-hover,.ig-tile:focus-visible .ig-hover{opacity:1}
+  .ig-tile:focus-visible{outline:3px solid #c69a3f;outline-offset:-3px}
+  @media(max-width:900px){.ig-grid{grid-template-columns:repeat(2,1fr);gap:6px}}
+  @media(max-width:560px){.ig-sec{padding-top:48px}.ig-head{padding:0 1.25rem}}
+  </style>
+  <div class="ig-head">
+    <div>
+      <div class="ig-eyebrow">Watch our latest posts</div>
+      <h2 id="ig-title">Latest News</h2>
+    </div>
+    <a class="ig-follow" href="https://www.instagram.com/dlanupes/" target="_blank" rel="noopener">Follow @dlanupes &rarr;</a>
+  </div>
+  <div class="ig-grid" aria-live="polite"></div>
+</section>
+<script src="/js/instagram-feed.js" defer></script>
+
 <div data-fold id="home-more" data-fold-title="Stay connected">
 <!-- BLOG PREVIEW -->
 <section id="blogPreview" data-fold-label="Latest News" style="background:#f2ebd7;padding:80px 0;position:relative;overflow:hidden;">

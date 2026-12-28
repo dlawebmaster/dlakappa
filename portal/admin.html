@@ -267,6 +267,18 @@
           <p class="ann-help">Write once, post everywhere: use Meta Business Suite for Facebook and Instagram together, and Buffer for the rest. Each opens in a new tab and uses the chapter's own logins.</p>
           <div class="soc-tools"><a class="soc-tool" href="https://business.facebook.com/latest/composer" target="_blank" rel="noopener"><strong>Meta Business Suite</strong><span>Post and schedule to Facebook and Instagram together</span></a><a class="soc-tool" href="https://publish.buffer.com/" target="_blank" rel="noopener"><strong>Buffer</strong><span>Post to X, TikTok, LinkedIn and YouTube Shorts from one screen</span></a><a class="soc-tool" href="https://studio.youtube.com/" target="_blank" rel="noopener"><strong>YouTube Studio</strong><span>Upload chapter and Kappa League videos</span></a><a class="soc-tool" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener"><strong>TikTok Studio</strong><span>Upload and schedule TikTok videos</span></a><a class="soc-tool" href="https://www.canva.com/" target="_blank" rel="noopener"><strong>Canva</strong><span>Design flyers and social graphics</span></a><a class="soc-tool" href="/social.html" target="_blank" rel="noopener"><strong>Follow Us page</strong><span>See what visitors see</span></a></div>
         </div>
+        <div class="ann-card" id="igSettings" style="margin-bottom:1.25rem">
+          <h2>Home page Instagram</h2>
+          <p class="ann-help">Shows the latest @dlanupes posts in the "Latest News" section of the home page. Posts come from the chapter's Behold feed (behold.so, signed in as operations@dlakappa.org). The Facebook connection in Behold must be renewed about every 60 days: Behold &rarr; Sources &rarr; &hellip; &rarr; Reconnect.</p>
+          <label style="display:flex;align-items:center;gap:.5rem;font-weight:600;margin:.6rem 0"><input type="checkbox" id="igOn"> Show the Instagram section on the home page</label>
+          <label for="igUrl" style="display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#70110c;margin:.6rem 0 .3rem">Behold JSON feed address</label>
+          <input type="url" id="igUrl" placeholder="https://feeds.behold.so/..." style="width:100%;padding:.55rem .7rem;border:1px solid #c4b89a">
+          <div style="display:flex;gap:.6rem;align-items:center;margin-top:.8rem;flex-wrap:wrap">
+            <button type="button" id="igSave" style="background:#70110c;color:#f2ebd7;font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 1.2rem;border:1px solid #70110c;cursor:pointer">Save</button>
+            <a href="/#igFeed" target="_blank" rel="noopener" style="color:#70110c;font-weight:600">View on home page &rarr;</a>
+            <span id="igMsg" role="status" style="font-size:.85rem"></span>
+          </div>
+        </div>
         <div class="ann-wrap">
           <form class="ann-card" id="socForm" novalidate>
             <h2 id="socFormTitle">Add a link</h2>
@@ -2341,6 +2353,25 @@
 <script src="../assets/js/admin-budget.js"></script>
 <script src="../assets/js/admin-announcements.js"></script>
 <script src="../assets/js/admin-social.js"></script>
+<!-- Home page Instagram settings (Social Media tab) -->
+<script>
+(function () {
+  if (typeof dlaSupabase === 'undefined') return;
+  var sb = dlaSupabase, on = document.getElementById('igOn'), url = document.getElementById('igUrl'), msg = document.getElementById('igMsg');
+  function say(t, bad) { msg.textContent = t; msg.style.color = bad ? '#a11' : '#1d7a3a'; }
+  sb.from('site_settings').select('key,value').in('key', ['home_instagram_enabled', 'home_instagram_feed']).then(function (r) {
+    (r.data || []).forEach(function (x) { if (x.key === 'home_instagram_enabled') on.checked = x.value === 'true'; else url.value = x.value || ''; });
+  });
+  document.getElementById('igSave').addEventListener('click', function () {
+    var u = url.value.trim();
+    if (on.checked && !/^https:\/\/feeds\.behold\.so\/[A-Za-z0-9]+$/.test(u)) { say('Enter the Behold JSON feed address (https://feeds.behold.so/...).', true); return; }
+    sb.from('site_settings').upsert([
+      { key: 'home_instagram_enabled', value: on.checked ? 'true' : 'false', is_public: true },
+      { key: 'home_instagram_feed', value: u, is_public: true }
+    ], { onConflict: 'key' }).then(function (r) { if (r.error) say('Not saved: ' + r.error.message, true); else say(on.checked ? 'Saved. The section is on.' : 'Saved. The section is hidden.'); });
+  });
+})();
+</script>
 <script src="../assets/js/admin-analytics.js"></script>
 <script src="../assets/js/admin-blog.js"></script>
 <script src="../assets/js/admin-community-service.js"></script>
