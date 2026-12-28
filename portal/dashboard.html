@@ -1216,6 +1216,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
 .home-event-name { font-size: .82rem; font-weight: 700; color: #1a1a1a; margin-bottom: .15rem; line-height: 1.3; }
 .home-event-time { font-size: .72rem; color: #666; margin-bottom: .08rem; }
 .home-event-loc { font-size: .7rem; color: #aaa; }
+.home-badge-bro { display: inline-block; vertical-align: middle; margin-left: .25rem; background: #70110c; color: #f2ebd7; font-size: .56rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .1rem .4rem; border-radius: 3px; }
 /* Member Status */
 .home-stat-row { display: flex; justify-content: space-between; align-items: center; padding: .6rem 0; border-bottom: 1px solid #f0ebe3; }
 .home-stat-row:last-child { border-bottom: none; }
@@ -1531,7 +1532,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
               <svg viewBox="0 0 24 24" fill="none" stroke="#70110c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               <span>Upcoming Events</span>
             </div>
-            <a href="#" onclick="showSection('calls',null);return false;">View All →</a>
+            <a href="/portal/events.html">View All →</a>
           </div>
           <div class="home-col-body" id="homeEventsBody">
             <p class="home-empty">Loading…</p>
@@ -2925,11 +2926,26 @@ document.addEventListener('DOMContentLoaded', async function() {
   }
 
   loadNews();
-  // Populate events placeholder
-  var eventsBody = document.getElementById('homeEventsBody');
-  if (eventsBody) {
-    eventsBody.innerHTML = '<p class="home-empty" style="font-style:italic;font-size:.8rem;">Events are posted to the Chapter News and Conference Calls sections.</p>';
-  }
+  // Upcoming events from Admin > Events (members see brothers-only events too)
+  (async function loadHomeEvents() {
+    var box = document.getElementById('homeEventsBody'); if (!box) return;
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    try {
+      var today = new Date().toISOString().slice(0, 10);
+      var r = await dlaSupabase.from('events').select('title,event_date,event_time,location,members_only').gte('event_date', today).order('event_date').limit(4);
+      if (r.error) throw r.error;
+      var list = r.data || [];
+      if (!list.length) { box.innerHTML = '<p class="home-empty" style="font-style:italic;font-size:.8rem;">No upcoming events posted yet. See the <a href="/portal/events.html" style="color:#70110c">chapter calendar</a>.</p>'; return; }
+      var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      box.innerHTML = list.map(function (ev) {
+        var p = ev.event_date.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+        return '<div class="home-event-item"><div class="home-event-date"><div class="home-event-month">' + MON[d.getMonth()] + '</div><div class="home-event-day">' + d.getDate() + '</div></div>' +
+          '<div><div class="home-event-name">' + esc(ev.title) + (ev.members_only ? ' <span class="home-badge-bro">Brothers only</span>' : '') + '</div>' +
+          '<div class="home-event-time">' + d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + (ev.event_time ? ' · ' + esc(ev.event_time) : '') + '</div>' +
+          '<div class="home-event-loc">' + esc(ev.location || 'Location TBA') + '</div></div></div>';
+      }).join('') + '<a class="home-view-all" href="/portal/events.html">All chapter events →</a>';
+    } catch (e) { box.innerHTML = '<p class="home-empty" style="font-size:.8rem;">Could not load events right now.</p>'; }
+  })();
 });
 </script>
 
