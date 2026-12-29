@@ -6,6 +6,37 @@
 
 window.DLAAdminConsole = (function () {
   let currentMember = null;
+  let currentAccess = null;
+
+  /* Which tabs each level sees. Area tabs: the area key; "super": Super Admin only; others: full admins. */
+  const TAB_AREA = {
+    "panel-events": "events", "panel-event-roster": "events",
+    "panel-announcements": "announcements", "panel-social": "social",
+    "panel-site-content": "site_content",
+    "panel-admin-levels": "super", "panel-access": "super"
+  };
+  function applyAccess(access) {
+    const seeAll = ["super", "executive", "legacy"].indexOf(access.level) !== -1;
+    let first = null;
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      const key = TAB_AREA[btn.dataset.panel];
+      let show;
+      if (key === "super") show = !!access.is_super || (btn.dataset.panel === "panel-access" && access.level === "legacy");
+      else if (key) show = seeAll || !!(access.areas && access.areas[key]);
+      else show = seeAll;
+      btn.style.display = show ? "" : "none";
+      if (show && !first) first = btn;
+    });
+    if (access.view_only) {
+      const note = document.createElement("p");
+      note.className = "admin-viewonly-note";
+      note.style.cssText = "background:#fbf3df;border:1px solid #ead7a9;color:#6b5320;padding:.7rem 1rem;margin:0 0 1rem;font-size:.9rem";
+      note.innerHTML = "You have <strong>view-only</strong> admin access. You can look at everything here, but changes won't save.";
+      const tabs = document.querySelector(".admin-tabs");
+      if (tabs) tabs.parentNode.insertBefore(note, tabs);
+    }
+    return first;
+  }
   const initialized = {};
 
   async function boot() {
@@ -21,7 +52,13 @@ window.DLAAdminConsole = (function () {
       .eq("id", session.user.id)
       .single();
 
-    if (error || !member || !member.is_admin) {
+    /* Admin levels: Super / Executive / Role-based / existing admins */
+    let access = null;
+    try { const r = await dlaSupabase.rpc("my_admin_access"); access = r.error ? null : r.data; } catch (e) { access = null; }
+    if (!access && member && member.is_admin) access = { level: "legacy", full: true, can_delete: true, areas: {} };
+    currentAccess = access;
+
+    if (error || !member || !access) {
       document.getElementById("admin-guard").classList.add("show");
       document.getElementById("admin-content").style.display = "none";
       return;
@@ -33,7 +70,8 @@ window.DLAAdminConsole = (function () {
       member.first_name ? `${member.first_name} ${member.last_name || ""}`.trim() : member.email;
 
     initTabs();
-    activateTab("panel-events"); // default tab, also triggers its lazy init
+    const first = applyAccess(access);
+    if (first) first.click();
   }
 
   function initTabs() {
@@ -82,12 +120,19 @@ window.DLAAdminConsole = (function () {
       case "panel-volunteer":
         window.Volunteer && window.Volunteer.init();
         break;
+      case "panel-site-content":
+        window.SiteContent && window.SiteContent.init(currentAccess);
+        break;
+      case "panel-admin-levels":
+        window.AdminLevels && window.AdminLevels.init();
+        break;
     }
   }
 
   function getMember() { return currentMember; }
+  function getAccess() { return currentAccess; }
 
-  return { boot, getMember };
+  return { boot, getMember, getAccess };
 })();
 
 DLAAdminConsole.boot();

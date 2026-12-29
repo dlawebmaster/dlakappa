@@ -1456,28 +1456,26 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
     <!-- ── RICH HOME SECTION ── -->
     <div id="welcome" style="margin-bottom:1.5rem;">
 
-      <!-- ══ TEMPORARY: Thirty Years, Thirty Seconds feature. To remove, delete from here to "END TEMPORARY" ══ -->
-      <section class="t30" aria-labelledby="t30Title">
+      <!-- ══ Portal welcome banner: edited in Admin → Site Content (portal_features, slug "welcome"). Hidden until it loads and when turned off. ══ -->
+      <section class="t30" id="t30" aria-labelledby="t30Title" hidden>
         <div class="t30-glow" aria-hidden="true"></div>
-        <div class="t30-num" aria-hidden="true">30</div>
+        <div class="t30-num" id="t30Num" aria-hidden="true"></div>
         <div class="t30-body">
-          <div class="t30-eyebrow"><span class="t30-dot" aria-hidden="true"></span>Brothers Only &middot; 1997&ndash;2027</div>
-          <h2 class="t30-title" id="t30Title">Thirty Years, Thirty Seconds</h2>
-          <p class="t30-text">Our 30th anniversary project is live. Grab the access code below and record your video today.</p>
-          <div class="t30-code-row">
+          <div class="t30-eyebrow" id="t30EyebrowWrap"><span class="t30-dot" aria-hidden="true"></span><span id="t30Eyebrow"></span></div>
+          <h2 class="t30-title" id="t30Title"></h2>
+          <p class="t30-text" id="t30Text"></p>
+          <div class="t30-code-row" id="t30CodeRow" hidden>
             <button type="button" class="t30-reveal" id="t30Reveal" aria-expanded="false" aria-controls="t30Code">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
               <span>Reveal access code</span>
             </button>
             <div class="t30-code" id="t30Code" hidden>
               <span class="t30-code-label">Code</span>
-              <code id="t30CodeText">1997DLA30</code>
+              <code id="t30CodeText"></code>
               <button type="button" class="t30-copy" id="t30Copy">Copy</button>
             </div>
           </div>
-          <div class="t30-actions">
-            <a class="t30-btn primary" href="https://dla-thirty-years.higgsfield.app/" target="_blank" rel="noopener">&#9679;&ensp;Record Your Video Today</a>
-          </div>
+          <div class="t30-actions" id="t30Actions"></div>
         </div>
       </section>
       <style>
@@ -1514,24 +1512,28 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
       @media(prefers-reduced-motion:reduce){.t30-glow,.t30-dot,.t30-code{animation:none}}
       </style>
       <script>
-      /* Review Room: only these brothers see the button. Add or remove emails (lowercase). */
-      var T30_REVIEWERS = [
-        'webmaster@dlakappa.org',
-        'polemarch@dlakappa.org',
-        'emit84@att.net'
-      ];
-      window.t30ShowReview = function(email){
-        email = String(email||'').toLowerCase().trim();
-        if (!email || T30_REVIEWERS.indexOf(email) === -1) return;
-        var box = document.querySelector('.t30-actions');
-        if (!box || document.getElementById('t30ReviewBtn')) return;
-        var a = document.createElement('a');
-        a.id = 't30ReviewBtn'; a.className = 't30-btn ghost';
-        a.href = 'https://dla-thirty-years.higgsfield.app/review'; a.target = '_blank'; a.rel = 'noopener';
-        a.innerHTML = 'Enter the Review Room &#8599;';
-        box.appendChild(a);
-        var p = document.querySelector('.t30-text');
-        if (p) p.textContent = 'Our 30th anniversary project is live. Grab the access code below and record your video today. As a reviewer, step into the review room and leave your notes.';
+      /* Loads the banner from the database. The access code and reviewer link only reach signed-in brothers. */
+      window.t30Load = async function () {
+        if (!window.dlaSupabase) return;
+        var r; try { r = await dlaSupabase.rpc('get_portal_feature', { p_slug: 'welcome' }); } catch (e) { return; }
+        var f = r && !r.error ? r.data : null;
+        var box = document.getElementById('t30'); if (!box || !f || !f.title) return;
+        function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v || ''; }
+        set('t30Eyebrow', f.eyebrow); document.getElementById('t30EyebrowWrap').hidden = !f.eyebrow;
+        set('t30Title', f.title);
+        set('t30Text', [f.body, f.reviewer ? f.reviewer_note : ''].filter(Boolean).join(' '));
+        var n = String(f.body || '').match(/\b(\d{1,3})(?:st|nd|rd|th)\b/i);
+        set('t30Num', n ? n[1] : '');
+        if (f.access_code) { set('t30CodeText', f.access_code); document.getElementById('t30CodeRow').hidden = false; }
+        var acts = document.getElementById('t30Actions'); acts.innerHTML = '';
+        function btn(cls, href, label) {
+          if (!href || !label || !/^https?:\/\//i.test(href)) return;
+          var a = document.createElement('a'); a.className = 't30-btn ' + cls; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = label + (cls === 'ghost' ? ' \u2197' : ''); acts.appendChild(a);
+        }
+        btn('primary', f.button_url, f.button_label);
+        if (f.reviewer) btn('ghost', f.review_url, f.review_label);
+        box.hidden = false;
       };
       (function(){
         var r=document.getElementById('t30Reveal'),c=document.getElementById('t30Code'),cp=document.getElementById('t30Copy');
@@ -1545,7 +1547,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
         });
       })();
       </script>
-      <!-- ══ END TEMPORARY: Thirty Years, Thirty Seconds ══ -->
+      <!-- ══ END portal welcome banner ══ -->
 
 
       <!-- Quick Access header -->
@@ -2952,7 +2954,10 @@ document.addEventListener('DOMContentLoaded', async function() {
       if (icon) icon.style.display = 'none';
     }
 
-    if (window.t30ShowReview) window.t30ShowReview(member.email);
+    if (window.t30Load) window.t30Load();
+    dlaSupabase.rpc('my_admin_access').then(function (r) {
+      if (r && !r.error && r.data) { var al = document.getElementById('nav-admin'); if (al) al.style.display = ''; }
+    });
 
     if (member.is_admin) {
       var adminLink = document.getElementById('nav-admin');

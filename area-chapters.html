@@ -194,7 +194,6 @@ var AREA_CHAPTERS = [
     return 2 * R * Math.asin(Math.sqrt(h));
   }
   function say(t) { $('acStatus').textContent = t || ''; }
-  AREA_CHAPTERS.forEach(function (c, i) { c.id = i; });
 
   function list() {
     var max = +$('acDist').value;
@@ -266,6 +265,8 @@ var AREA_CHAPTERS = [
   $('acList').addEventListener('click', function (e) { if (e.target.closest('a')) return; var it = e.target.closest('.ac-item'); if (it) select(+it.getAttribute('data-id')); });
   $('acList').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('ac-item')) select(+e.target.getAttribute('data-id')); });
 
+  function start() {
+  AREA_CHAPTERS.forEach(function (c, i) { c.id = i; });
   if (window.L) {
     map = L.map('acMap', { scrollWheelZoom: false }).setView([HOME.lat, HOME.lng], 9);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
@@ -276,6 +277,21 @@ var AREA_CHAPTERS = [
     });
   } else { $('acMap').innerHTML = '<p class="ac-empty">The map couldn\u2019t load. The list still works.</p>'; }
   render();
+  }
+  /* Chapters are managed in Portal > Admin > Site Content. The list above is the fallback if the database can't be reached. */
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpdGhjY2R1dmVpa2VqZGh2bm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyODU4MDYsImV4cCI6MjA5OTg2MTgwNn0.fuqE-f5TjxvN1xuxfJqstnlvVF22VdKkwRLdsGMQcoQ';
+  var done = false, timer = setTimeout(function () { if (!done) { done = true; start(); } }, 4000);
+  fetch('https://eithccduveikejdhvnmq.supabase.co/rest/v1/area_chapters?select=name,type,place,lat,lng,url,site_label,is_home&active=eq.true&order=sort.asc,name.asc',
+    { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rows) {
+      if (done) return;
+      if (rows && rows.length) {
+        AREA_CHAPTERS = rows.map(function (r) { return { name: r.name, type: r.type, place: r.place, lat: +r.lat, lng: +r.lng, url: r.url || '', site: r.site_label || '', home: !!r.is_home }; });
+      }
+      done = true; clearTimeout(timer); start();
+    })
+    .catch(function () { if (!done) { done = true; clearTimeout(timer); start(); } });
 })();
 </script>
 <script src="/js/nav.js"></script>

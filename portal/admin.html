@@ -118,7 +118,9 @@
         <button class="admin-tab-btn" data-panel="panel-committee-reports">Committee Reports</button>
         <button class="admin-tab-btn" data-panel="panel-announcements">Announcements &amp; Flyers</button>
         <button class="admin-tab-btn" data-panel="panel-social">Social Media</button>
+        <button class="admin-tab-btn" data-panel="panel-site-content">Site Content</button>
         <button class="admin-tab-btn" data-panel="panel-analytics">Site Analytics</button>
+        <button class="admin-tab-btn" data-panel="panel-admin-levels">Admin Levels</button>
       </div>
       <div class="admin-tools-links" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem;font-size:.85rem;">
         <span style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;color:#888;">Other admin pages</span>
@@ -315,6 +317,200 @@
           <div class="ann-card">
             <h2>Links on the site</h2>
             <div id="socList"><p class="ann-empty">Loading...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SITE CONTENT PANEL ============ -->
+      <div class="admin-panel" id="panel-site-content">
+        <style>
+#panel-site-content,#panel-admin-levels{padding:1rem 0 2rem;font-family:'Archivo',sans-serif;color:#1a1a1a}
+:is(#panel-site-content,#panel-admin-levels) .sc-card{background:#fff;border:1px solid #e4d9c3;border-top:3px solid #70110c;padding:1.25rem;margin-bottom:1.25rem}
+:is(#panel-site-content,#panel-admin-levels) h2{font-family:'Cinzel',serif;color:#70110c;font-size:1rem;margin:0 0 .3rem}
+:is(#panel-site-content,#panel-admin-levels) .sc-help{font-size:.84rem;color:#555;margin:0 0 1rem;line-height:1.5}
+:is(#panel-site-content,#panel-admin-levels) label.sc-l{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:.8rem 0 .3rem}
+:is(#panel-site-content,#panel-admin-levels) input[type=text],:is(#panel-site-content,#panel-admin-levels) input[type=url],:is(#panel-site-content,#panel-admin-levels) input[type=number],:is(#panel-site-content,#panel-admin-levels) input[type=search],:is(#panel-site-content,#panel-admin-levels) textarea,:is(#panel-site-content,#panel-admin-levels) select{width:100%;box-sizing:border-box;padding:.55rem .7rem;border:1px solid #c4b89a;font:inherit;font-size:.92rem;background:#fff}
+:is(#panel-site-content,#panel-admin-levels) textarea{min-height:70px;resize:vertical}
+#panel-site-content .sc-2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+#panel-site-content .sc-2>div{min-width:0}
+#panel-site-content .sc-check{display:flex;align-items:center;gap:.5rem;font-weight:600;margin:.4rem 0}
+#panel-site-content .sc-sub{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.08em;color:#70110c;border-top:1px solid #eee;margin:1.2rem 0 0;padding-top:1rem}
+:is(#panel-site-content,#panel-admin-levels) .sc-btns{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+:is(#panel-site-content,#panel-admin-levels) .sc-save,:is(#panel-site-content,#panel-admin-levels) .sc-ghost{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 1.2rem;border:1px solid #70110c;cursor:pointer}
+:is(#panel-site-content,#panel-admin-levels) .sc-save{background:#70110c;color:#f2ebd7}
+:is(#panel-site-content,#panel-admin-levels) .sc-ghost{background:#fff;color:#70110c}
+:is(#panel-site-content,#panel-admin-levels) .sc-save:disabled{opacity:.5;cursor:not-allowed}
+#panel-site-content .sc-msg{font-size:.85rem}
+#panel-site-content .sc-stamp{font-size:.78rem;color:#777;margin-left:auto}
+#panel-site-content .sc-wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:1.25rem;align-items:start}
+#panel-site-content .sc-row{display:flex;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid #eee}
+#panel-site-content .sc-row.off{opacity:.55}
+#panel-site-content .sc-info{flex:1;min-width:0}
+#panel-site-content .sc-name{font-weight:700;font-size:.92rem}
+#panel-site-content .sc-meta{font-size:.78rem;color:#666;margin-top:.15rem;word-break:break-word}
+#panel-site-content .sc-badge{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .4rem;margin-left:.25rem;vertical-align:middle}
+#panel-site-content .sc-badge.alumni{background:#f7ecea;color:#70110c}
+#panel-site-content .sc-badge.undergraduate{background:#fbf3df;color:#8a6d2f}
+#panel-site-content .sc-badge.home{background:#70110c;color:#f2ebd7}
+#panel-site-content .sc-badge.hidden{background:#666;color:#fff}
+#panel-site-content .sc-actions{display:flex;gap:.35rem;flex:none}
+:is(#panel-site-content,#panel-admin-levels) .sc-actions button,#panel-admin-levels .al-gbtn button{font-size:.75rem;font-weight:600;padding:.4rem .7rem;border:1px solid #d9ccb4;background:#fff;color:#70110c;cursor:pointer}
+:is(#panel-site-content,#panel-admin-levels) .sc-del,#panel-admin-levels .al-del{color:#a11!important}
+#panel-site-content .sc-empty{color:#777;font-size:.88rem}
+:is(#panel-site-content,#panel-admin-levels) .sc-viewonly{background:#fbf3df;border:1px solid #ead7a9;color:#6b5320;padding:.7rem 1rem;margin-bottom:1rem;font-size:.88rem}
+#panel-site-content .sc-find{font-size:.78rem;font-weight:700;color:#70110c;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+@media(max-width:860px){#panel-site-content .sc-wrap{grid-template-columns:1fr}}
+        </style>
+        <p class="sc-viewonly" id="scViewOnly" hidden>You have <strong>view-only</strong> access to Site Content. Ask a Super Admin if you need to make changes.</p>
+
+        <form class="sc-card" id="scBannerForm" novalidate>
+          <h2>Portal welcome banner</h2>
+          <p class="sc-help">The highlighted panel at the top of the member portal's Welcome page. Use it for anything brothers need to see right away (an anniversary project, a vote, a deadline). Turn it off when it's done. Only signed-in brothers can see it, and the access code never appears in the public page code.</p>
+          <label class="sc-check"><input type="checkbox" id="scOn"> Show the banner on the portal Welcome page</label>
+          <div class="sc-2">
+            <div><label class="sc-l" for="scEyebrow">Small line above the title</label><input type="text" id="scEyebrow" maxlength="80" placeholder="Brothers Only · 1997–2027"></div>
+            <div><label class="sc-l" for="scTitle">Title</label><input type="text" id="scTitle" maxlength="90" placeholder="Thirty Years, Thirty Seconds"></div>
+          </div>
+          <label class="sc-l" for="scBody">Message</label>
+          <textarea id="scBody" maxlength="400" placeholder="One or two sentences."></textarea>
+          <div class="sc-2">
+            <div><label class="sc-l" for="scCode">Access code <span style="text-transform:none;font-weight:400">(optional, shows behind a Reveal button)</span></label><input type="text" id="scCode" maxlength="60"></div>
+            <div></div>
+            <div><label class="sc-l" for="scBtnLabel">Button text</label><input type="text" id="scBtnLabel" maxlength="60" placeholder="Record Your Video Today"></div>
+            <div><label class="sc-l" for="scBtnUrl">Button link</label><input type="url" id="scBtnUrl" placeholder="https://..."></div>
+          </div>
+          <h3 class="sc-sub">Reviewers only</h3>
+          <p class="sc-help" style="margin-top:.4rem">A second button that only the brothers listed here can see. They must log in to the portal with exactly this email.</p>
+          <div class="sc-2">
+            <div><label class="sc-l" for="scRevLabel">Reviewer button text</label><input type="text" id="scRevLabel" maxlength="60" placeholder="Enter the Review Room"></div>
+            <div><label class="sc-l" for="scRevUrl">Reviewer button link</label><input type="url" id="scRevUrl" placeholder="https://..."></div>
+          </div>
+          <label class="sc-l" for="scRevNote">Extra line reviewers see</label>
+          <input type="text" id="scRevNote" maxlength="200">
+          <label class="sc-l" for="scRevEmails">Reviewer emails <span style="text-transform:none;font-weight:400">(one per line)</span></label>
+          <textarea id="scRevEmails" placeholder="polemarch@dlakappa.org"></textarea>
+          <div class="sc-btns">
+            <button type="submit" class="sc-save">Save banner</button>
+            <a href="/portal/dashboard.html" target="_blank" rel="noopener" style="color:#70110c;font-weight:600">View the portal &rarr;</a>
+            <span class="sc-msg" id="scBannerMsg" role="status" aria-live="polite"></span>
+            <span class="sc-stamp" id="scBannerStamp"></span>
+          </div>
+        </form>
+
+        <div class="sc-wrap">
+          <form class="sc-card" id="scChForm" novalidate>
+            <h2 id="scChFormTitle">Add a chapter</h2>
+            <p class="sc-help">Chapters show on the public <a href="/area-chapters.html" target="_blank" rel="noopener">Area Chapters</a> finder and map.</p>
+            <label class="sc-l" for="scChName">Chapter name</label>
+            <input type="text" id="scChName" maxlength="120" placeholder="Dallas (TX) Alumni Chapter">
+            <label class="sc-l" for="scChType">Type</label>
+            <select id="scChType"><option value="alumni">Alumni chapter</option><option value="undergraduate">Undergraduate chapter</option></select>
+            <label class="sc-l" for="scChPlace">City or campus</label>
+            <input type="text" id="scChPlace" maxlength="120" placeholder="University of North Texas · Denton, TX">
+            <div class="sc-2">
+              <div><label class="sc-l" for="scChLat">Latitude</label><input type="number" step="any" id="scChLat"></div>
+              <div><label class="sc-l" for="scChLng">Longitude</label><input type="number" step="any" id="scChLng"></div>
+            </div>
+            <button type="button" class="sc-find" onclick="SiteContent.findOnMap()">Find on map from the city or campus</button>
+            <label class="sc-l" for="scChUrl">Website or social link <span style="text-transform:none;font-weight:400">(optional)</span></label>
+            <input type="url" id="scChUrl" placeholder="https://...">
+            <div class="sc-2">
+              <div><label class="sc-l" for="scChSite">Link text <span style="text-transform:none;font-weight:400">(optional)</span></label><input type="text" id="scChSite" maxlength="80" placeholder="dallasalumni.org"></div>
+              <div><label class="sc-l" for="scChSort">Order</label><input type="number" id="scChSort" value="0"></div>
+            </div>
+            <label class="sc-check"><input type="checkbox" id="scChActive" checked> Show on the site</label>
+            <label class="sc-check"><input type="checkbox" id="scChHome"> This is our chapter (Denton-Lewisville)</label>
+            <div class="sc-btns">
+              <button type="submit" class="sc-save">Save chapter</button>
+              <button type="button" class="sc-ghost" id="scChCancel" hidden>Cancel</button>
+            </div>
+            <p class="sc-msg" id="scChMsg" role="status" aria-live="polite" style="margin:.7rem 0 0"></p>
+          </form>
+          <div class="sc-card">
+            <h2>Chapters on the site</h2>
+            <div id="scChList"><p class="sc-empty">Loading…</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ ADMIN LEVELS PANEL (Super Admin) ============ -->
+      <div class="admin-panel" id="panel-admin-levels">
+        <style>
+#panel-admin-levels .al-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin:.6rem 0 0}
+#panel-admin-levels .al-levels div{border:1px solid #e4d9c3;border-left:4px solid #70110c;padding:.6rem .8rem;font-size:.82rem;line-height:1.45}
+#panel-admin-levels .al-levels strong{display:block;color:#70110c;font-size:.88rem}
+#panel-admin-levels .al-tools{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
+#panel-admin-levels .al-tools select{width:auto}
+#panel-admin-levels .al-tools input{max-width:280px}
+#panel-admin-levels .al-count{font-size:.82rem;color:#666;margin-left:auto}
+#panel-admin-levels table{width:100%;border-collapse:collapse;font-size:.86rem}
+#panel-admin-levels th{text-align:left;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#555;border-bottom:2px solid #e4d9c3;padding:.5rem}
+#panel-admin-levels td{border-bottom:1px solid #eee;padding:.7rem .5rem;vertical-align:top}
+#panel-admin-levels td:nth-child(2){min-width:210px}
+#panel-admin-levels .al-email{font-size:.76rem;color:#666;word-break:break-all}
+#panel-admin-levels .al-grp{font-size:.74rem;color:#8a6d2f}
+#panel-admin-levels .al-vo{display:flex!important;align-items:center;gap:.4rem;margin-top:.45rem;font-size:.82rem;font-weight:600}
+#panel-admin-levels .al-vo[hidden]{display:none!important}
+#panel-admin-levels .al-areas{display:flex;flex-wrap:wrap;gap:.4rem}
+#panel-admin-levels .al-area{display:flex;flex-direction:column;gap:.2rem;font-size:.72rem;font-weight:700;color:#555;border:1px solid #eee;padding:.35rem .45rem;min-width:130px}
+#panel-admin-levels .al-area select{padding:.3rem .4rem;font-size:.8rem}
+#panel-admin-levels .al-muted{font-size:.8rem;color:#777}
+#panel-admin-levels .al-save{font-size:.75rem;font-weight:700;padding:.45rem .9rem;background:#70110c;color:#f2ebd7;border:0;cursor:pointer}
+#panel-admin-levels .al-save:disabled{opacity:.4;cursor:default}
+#panel-admin-levels .al-msg{font-size:.76rem;margin-top:.35rem;color:#2a6b2a;max-width:140px}
+#panel-admin-levels .al-empty{color:#777;font-size:.88rem}
+#panel-admin-levels .al-gwrap{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:1.25rem;align-items:start}
+#panel-admin-levels #alGroupAreas{display:flex;flex-wrap:wrap;gap:.4rem}
+#panel-admin-levels #alGroupMembers{max-height:220px;overflow:auto;border:1px solid #e4d9c3;padding:.4rem .6rem;margin-top:.4rem}
+#panel-admin-levels #alGroupMembers label{display:flex;gap:.45rem;align-items:baseline;font-size:.84rem;padding:.2rem 0}
+#panel-admin-levels .al-grow{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid #eee}
+#panel-admin-levels .al-meta{font-size:.78rem;color:#666}
+#panel-admin-levels .al-gbtn{display:flex;gap:.35rem}
+@media(max-width:860px){#panel-admin-levels .al-gwrap{grid-template-columns:1fr}#panel-admin-levels .al-tablewrap{overflow-x:auto}}
+        </style>
+        <div class="sc-card">
+          <h2>Admin levels</h2>
+          <p class="sc-help">Decide who can manage what. Only Super Admins see this tab. Every change is logged.</p>
+          <div class="al-levels">
+            <div><strong>Super Admin</strong>Everything, including deleting and changing admin access.</div>
+            <div><strong>Executive Admin</strong>Every admin tab, but cannot delete. Tick <em>View only</em> to let them look without changing anything.</div>
+            <div><strong>Role-based Admin</strong>Only the areas you pick, with <em>Edit</em> or <em>View</em>. Example: Membership chair gets Membership &amp; Certifications.</div>
+            <div><strong>Existing admin</strong>Admins from before levels existed. They keep full access until you pick a level.</div>
+          </div>
+        </div>
+        <div class="sc-card">
+          <div class="al-tools">
+            <select id="alFilter" aria-label="Show"><option value="admins">Admins only</option><option value="all">All brothers</option></select>
+            <input type="search" id="alSearch" placeholder="Search name or email" aria-label="Search brothers">
+            <span class="al-count" id="alCount"></span>
+          </div>
+          <div class="al-tablewrap">
+            <table>
+              <thead><tr><th>Brother</th><th>Level</th><th>Areas (Role-based)</th><th></th></tr></thead>
+              <tbody id="alTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="al-gwrap">
+          <form class="sc-card" id="alGroupForm" novalidate>
+            <h2 id="alGroupTitle">New group</h2>
+            <p class="sc-help">A group gives the same areas to several brothers at once (for example, a committee). Brothers with no admin access become Role-based Admins when added.</p>
+            <label class="sc-l" for="alGroupName">Group name</label>
+            <input type="text" id="alGroupName" maxlength="80" placeholder="Membership Committee">
+            <label class="sc-l">Areas</label>
+            <div id="alGroupAreas"></div>
+            <label class="sc-l" for="alGroupMemberSearch">Brothers in this group</label>
+            <input type="search" id="alGroupMemberSearch" placeholder="Search to add">
+            <div id="alGroupMembers"></div>
+            <div class="sc-btns">
+              <button type="submit" class="sc-save">Save group</button>
+              <button type="button" class="sc-ghost" id="alGroupCancel" hidden>Cancel</button>
+              <span id="alGroupMsg" role="status" style="font-size:.85rem"></span>
+            </div>
+          </form>
+          <div class="sc-card">
+            <h2>Groups</h2>
+            <div id="alGroupList"><p class="al-empty">Loading…</p></div>
           </div>
         </div>
       </div>
@@ -2363,6 +2559,8 @@
 <script src="../assets/js/admin-budget.js"></script>
 <script src="../assets/js/admin-announcements.js"></script>
 <script src="../assets/js/admin-social.js"></script>
+<script src="../assets/js/admin-site-content.js"></script>
+<script src="../assets/js/admin-levels.js"></script>
 <!-- Home page Instagram settings (Social Media tab) -->
 <script>
 (function () {
