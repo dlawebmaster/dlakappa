@@ -1456,6 +1456,80 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
     <!-- ── RICH HOME SECTION ── -->
     <div id="welcome" style="margin-bottom:1.5rem;">
 
+      <!-- ══ TEMPORARY: Thirty Years, Thirty Seconds feature. To remove, delete from here to "END TEMPORARY" ══ -->
+      <section class="t30" aria-labelledby="t30Title">
+        <div class="t30-glow" aria-hidden="true"></div>
+        <div class="t30-num" aria-hidden="true">30</div>
+        <div class="t30-body">
+          <div class="t30-eyebrow"><span class="t30-dot" aria-hidden="true"></span>Brothers Only &middot; 1997&ndash;2027</div>
+          <h2 class="t30-title" id="t30Title">Thirty Years, Thirty Seconds</h2>
+          <p class="t30-text">Our 30th anniversary project is live. Grab the access code below, watch it, then step into the review room and tell us what you think.</p>
+          <div class="t30-code-row">
+            <button type="button" class="t30-reveal" id="t30Reveal" aria-expanded="false" aria-controls="t30Code">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+              <span>Reveal access code</span>
+            </button>
+            <div class="t30-code" id="t30Code" hidden>
+              <span class="t30-code-label">Code</span>
+              <code id="t30CodeText">1997DLA30</code>
+              <button type="button" class="t30-copy" id="t30Copy">Copy</button>
+            </div>
+          </div>
+          <div class="t30-actions">
+            <a class="t30-btn primary" href="https://dla-thirty-years.higgsfield.app/" target="_blank" rel="noopener">&#9654;&ensp;Watch Thirty Years, Thirty Seconds</a>
+            <a class="t30-btn ghost" href="https://dla-thirty-years.higgsfield.app/review" target="_blank" rel="noopener">Enter the Review Room &#8599;</a>
+          </div>
+        </div>
+      </section>
+      <style>
+      .t30{position:relative;overflow:hidden;margin:0 0 1.75rem;padding:2rem 2.2rem;background:linear-gradient(135deg,#2a0604 0%,#70110c 55%,#8c1a12 100%);border:1px solid #c69a3f;border-radius:6px;color:#f2ebd7;box-shadow:0 10px 30px rgba(42,6,4,.28)}
+      .t30::before{content:'';position:absolute;inset:6px;border:1px solid rgba(198,154,63,.35);border-radius:4px;pointer-events:none}
+      .t30-glow{position:absolute;top:-40%;left:-30%;width:60%;height:180%;background:linear-gradient(100deg,transparent,rgba(242,235,215,.14),transparent);transform:skewX(-18deg);animation:t30sweep 5s ease-in-out infinite;pointer-events:none}
+      @keyframes t30sweep{0%{left:-60%}55%,100%{left:130%}}
+      .t30-num{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:11rem;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(198,154,63,.45);letter-spacing:-.04em;pointer-events:none;user-select:none}
+      .t30-body{position:relative;max-width:640px}
+      .t30-eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#c69a3f;margin-bottom:.6rem}
+      .t30-dot{width:8px;height:8px;border-radius:50%;background:#c69a3f;box-shadow:0 0 0 0 rgba(198,154,63,.7);animation:t30pulse 1.8s infinite}
+      @keyframes t30pulse{70%{box-shadow:0 0 0 9px rgba(198,154,63,0)}100%{box-shadow:0 0 0 0 rgba(198,154,63,0)}}
+      .t30-title{font-family:'Cinzel',Georgia,serif;font-size:2.1rem;font-weight:700;line-height:1.15;margin:0 0 .6rem;color:#f2ebd7;letter-spacing:.02em}
+      .t30-text{margin:0 0 1.2rem;font-size:1rem;line-height:1.6;color:rgba(242,235,215,.9)}
+      .t30-code-row{margin-bottom:1.2rem;min-height:48px;display:flex;align-items:center}
+      .t30-reveal{display:inline-flex;align-items:center;gap:.55rem;height:48px;padding:0 1.3rem;background:transparent;border:1.5px dashed #c69a3f;color:#f2ebd7;font-weight:700;font-size:.95rem;letter-spacing:.03em;border-radius:4px;cursor:pointer;transition:background .15s}
+      .t30-reveal:hover,.t30-reveal:focus-visible{background:rgba(198,154,63,.15)}
+      .t30-code{display:inline-flex;align-items:center;gap:.8rem;height:48px;padding:0 .5rem 0 1rem;background:#f2ebd7;border-radius:4px;animation:t30pop .35s ease-out}
+      @keyframes t30pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+      .t30-code-label{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#70110c}
+      .t30-code code{font-family:'Courier New',monospace;font-size:1.35rem;font-weight:700;letter-spacing:.14em;color:#2a0604;background:none;padding:0}
+      .t30-copy{height:36px;padding:0 .9rem;background:#70110c;color:#f2ebd7;border:0;border-radius:3px;font-weight:700;font-size:.82rem;cursor:pointer}
+      .t30-copy:hover{background:#560d09}
+      .t30-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+      .t30-btn{display:inline-flex;align-items:center;height:48px;padding:0 1.4rem;border-radius:4px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .15s,background .15s}
+      .t30-btn:hover{transform:translateY(-1px)}
+      .t30-btn.primary{background:#c69a3f;color:#2a0604}
+      .t30-btn.primary:hover{background:#d4aa35}
+      .t30-btn.ghost{border:1.5px solid #f2ebd7;color:#f2ebd7}
+      .t30-btn.ghost:hover{background:rgba(242,235,215,.1)}
+      @media(max-width:700px){.t30{padding:1.6rem 1.3rem}.t30-title{font-size:1.6rem}.t30-num{font-size:7rem;top:1rem;transform:none;right:.6rem;opacity:.6}.t30-btn{flex:1 1 100%;justify-content:center;text-align:center;height:auto;min-height:48px;padding:.6rem 1rem}}
+      .t30 [hidden]{display:none!important}
+      @media(max-width:480px){.t30-code{max-width:100%;gap:.5rem;padding-left:.7rem}.t30-code code{font-size:1.05rem;letter-spacing:.08em}.t30-code-label{display:none}}
+      @media(prefers-reduced-motion:reduce){.t30-glow,.t30-dot,.t30-code{animation:none}}
+      </style>
+      <script>
+      (function(){
+        var r=document.getElementById('t30Reveal'),c=document.getElementById('t30Code'),cp=document.getElementById('t30Copy');
+        if(!r)return;
+        r.addEventListener('click',function(){r.hidden=true;r.setAttribute('aria-expanded','true');c.hidden=false;cp.focus();});
+        cp.addEventListener('click',function(){
+          var code=document.getElementById('t30CodeText').textContent;
+          function done(){cp.textContent='Copied!';setTimeout(function(){cp.textContent='Copy';},1800);}
+          if(navigator.clipboard){navigator.clipboard.writeText(code).then(done,function(){prompt('Copy the code:',code);});}
+          else{prompt('Copy the code:',code);}
+        });
+      })();
+      </script>
+      <!-- ══ END TEMPORARY: Thirty Years, Thirty Seconds ══ -->
+
+
       <!-- Quick Access header -->
       <div class="qa-section-header">
         <h2 class="qa-section-title">Quick Access</h2>
