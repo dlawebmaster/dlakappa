@@ -41,19 +41,46 @@
   .admin-frame { display: block; width: 100%; min-height: 600px; border: 0; background: transparent; }
   .admin-frame-alt { margin: .6rem 0 0; font-size: .8rem; text-align: right; }
   .admin-frame-alt a { color: #70110c; }
-  /* ── Admin tabs — outlined so each tab reads as its own button ── */
-  .admin-tabs { border-bottom: 2px solid #70110c !important; padding-bottom: .9rem; margin-bottom: 1.5rem !important; }
-  .admin-tabs .admin-tab-btn {
-    margin: 0 !important; padding: .55rem 1rem !important;
-    border: 1px solid #d9ccb4 !important; border-radius: 4px; background: #fff !important;
-    color: #4a3c35 !important; font-weight: 600; font-size: .86rem; line-height: 1.2;
-    text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
-    transition: border-color .15s, background .15s, color .15s;
+  /* ── Admin menu: icon rail on the left; the name shows when you hover or focus an icon ── */
+  .admin-shell { display: grid !important; grid-template-columns: 64px minmax(0, 1fr); column-gap: 1.75rem; align-items: start; max-width: 1320px !important; }
+  .admin-shell > * { grid-column: 2; min-width: 0; }
+  .admin-shell > .admin-tabs {
+    grid-column: 1; grid-row: 1 / span 200; position: static; top: 76px;
+    display: flex !important; flex-direction: column; flex-wrap: nowrap !important; gap: .3rem !important;
+    background: #2a0604; border-radius: 10px; padding: .55rem .45rem !important; margin: 0 !important; border: 0 !important;
+    box-shadow: 0 6px 18px rgba(42,6,4,.18); overflow: visible !important; z-index: 20;
   }
-  .admin-tabs .admin-tab-btn:hover, .admin-tabs .admin-tab-btn:focus-visible { border-color: #70110c !important; color: #70110c !important; background: #faf6ec !important; }
-  .admin-tabs .admin-tab-btn.active { background: #70110c !important; border-color: #70110c !important; color: #f2ebd7 !important; box-shadow: inset 0 -3px 0 #c69a3f; }
-  .admin-tabs .admin-tab-link { border-style: dashed !important; color: #70110c !important; }
-  .admin-tabs .admin-tab-link span { font-size: .8em; }
+  .admin-tabs .admin-tab-btn {
+    position: relative; width: 46px; height: 38px; margin: 0 !important; padding: 0 !important;
+    display: flex !important; align-items: center; justify-content: center;
+    border: 0 !important; border-radius: 8px; background: transparent !important; color: #e9dcc0 !important; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .admin-tabs .admin-tab-btn svg { width: 21px; height: 21px; flex: none; }
+  .admin-tabs .admin-tab-btn:hover, .admin-tabs .admin-tab-btn:focus-visible { background: rgba(198,154,63,.18) !important; color: #fff !important; outline: none; }
+  .admin-tabs .admin-tab-btn.active { background: #70110c !important; color: #f2ebd7 !important; box-shadow: inset 3px 0 0 #c69a3f; }
+  .admin-tabs .tab-label {
+    position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%) translateX(-4px);
+    background: #2a0604; color: #f2ebd7; border: 1px solid #c69a3f; border-radius: 6px;
+    padding: .4rem .7rem; font-size: .82rem; font-weight: 600; white-space: nowrap; letter-spacing: .01em;
+    opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 30;
+  }
+  .admin-tabs .tab-label::before { content: ''; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px; background: #2a0604; border-left: 1px solid #c69a3f; border-bottom: 1px solid #c69a3f; transform: translateY(-50%) rotate(45deg); }
+  .admin-tabs .admin-tab-btn:hover .tab-label, .admin-tabs .admin-tab-btn:focus-visible .tab-label { opacity: 1; transform: translateY(-50%); }
+  .admin-tabs .admin-tab-sep { display: block; height: 1px; margin: .25rem .3rem; background: rgba(198,154,63,.35); }
+  /* Keep the menu in view while scrolling, when the screen is tall enough to show all of it */
+  @media (min-width: 769px) and (min-height: 860px) { .admin-shell > .admin-tabs { position: sticky; } }
+  .admin-tabs .admin-tab-sep:first-child { display: none; }
+  .admin-current { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.25rem; padding-bottom: .7rem; border-bottom: 2px solid #70110c; }
+  .admin-current h2 { margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 1.35rem; color: #70110c; letter-spacing: .02em; }
+  .admin-current span { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a6d2f; }
+  @media (max-width: 768px) {
+    .admin-shell { display: block !important; }
+    .admin-shell > .admin-tabs { position: sticky; top: 58px; flex-direction: row !important; overflow-x: auto !important; border-radius: 8px; margin-bottom: 1rem !important; padding: .4rem !important; }
+    .admin-tabs .admin-tab-btn { flex: 0 0 44px; }
+    .admin-tabs .tab-label { display: none; }
+    .admin-tabs .admin-tab-sep { width: 1px; height: auto; margin: .3rem .2rem; flex: none; }
+  }
   /* ── Admin tabs — scroll instead of wrapping/cutting off ── */
   .admin-tabs {
     display: flex;
@@ -2487,6 +2514,71 @@
 <script src="../assets/js/admin-community-service.js?v=20261230"></script>
 
 <!-- Master controller — boots last, after all modules are defined -->
+<script>
+/* Admin menu: groups the tabs, adds an icon to each and keeps the page title in step with the open tab */
+(function () {
+  var tabs = document.querySelector('.admin-tabs'); if (!tabs) return;
+  tabs.parentNode.classList.add('admin-shell');
+  tabs.setAttribute('aria-label', 'Admin sections');
+  var I = {
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    roster: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>',
+    hand: '<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    megaphone: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+    users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/>',
+    cap: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-6"/>',
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    dollar: '<path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+    activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3M15 8l2 2"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'
+  };
+  var GROUPS = [
+    ['Events', [['panel-events','calendar'],['panel-event-roster','roster'],['panel-volunteer-admin','hand'],['panel-flyer-requests','image'],['panel-announcements','megaphone']]],
+    ['Brothers', [['panel-members','users'],['panel-certifications','award'],['panel-training','cap'],['panel-training-report','chart'],['panel-community-service','heart'],['panel-committee-reports','file'],['panel-budget','dollar']]],
+    ['Website', [['panel-site-content','layout'],['panel-blog','pen'],['panel-social','share'],['panel-analytics','activity']]],
+    ['Access', [['panel-access','key'],['panel-admin-levels','shield']]]
+  ];
+  var used = {};
+  GROUPS.forEach(function (g) {
+    var sep = document.createElement('span'); sep.className = 'admin-tab-sep'; sep.setAttribute('role', 'separator'); sep.setAttribute('aria-label', g[0]);
+    tabs.appendChild(sep);
+    g[1].forEach(function (p) {
+      var b = tabs.querySelector('.admin-tab-btn[data-panel="' + p[0] + '"]'); if (!b) return;
+      used[p[0]] = 1; decorate(b, p[1]); tabs.appendChild(b);
+    });
+  });
+  tabs.querySelectorAll('.admin-tab-btn').forEach(function (b) { if (!used[b.dataset.panel]) { decorate(b, 'file'); tabs.appendChild(b); } });
+  function decorate(b, icon) {
+    var name = b.textContent.trim();
+    b.setAttribute('aria-label', name); b.setAttribute('data-label', name);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[icon] || I.file) + '</svg><span class="tab-label">' + name + '</span>';
+  }
+  /* Title of the open section */
+  var head = document.createElement('div'); head.className = 'admin-current';
+  head.innerHTML = '<h2 id="adminCurrentTitle"></h2>';
+  tabs.parentNode.insertBefore(head, tabs.nextSibling);
+  function sync() {
+    var a = tabs.querySelector('.admin-tab-btn.active'); document.getElementById('adminCurrentTitle').textContent = a ? a.getAttribute('data-label') : '';
+    /* hide a group divider when none of its tabs are available to this admin */
+    var seps = tabs.querySelectorAll('.admin-tab-sep');
+    seps.forEach(function (s) {
+      var n = s.nextElementSibling, any = false;
+      while (n && !n.classList.contains('admin-tab-sep')) { if (n.style.display !== 'none') any = true; n = n.nextElementSibling; }
+      s.style.display = any ? '' : 'none';
+    });
+  }
+  new MutationObserver(sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  sync();
+})();
+</script>
 <script src="../assets/js/admin-console.js?v=20261230"></script>
 
 <script>
