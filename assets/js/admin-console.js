@@ -13,7 +13,8 @@ window.DLAAdminConsole = (function () {
     "panel-events": "events", "panel-event-roster": "events",
     "panel-announcements": "announcements", "panel-social": "social",
     "panel-site-content": "site_content",
-    "panel-admin-levels": "super", "panel-access": "super"
+    "panel-admin-levels": "super", "panel-access": "super",
+    "panel-certifications": "membership"
   };
   function applyAccess(access) {
     const seeAll = ["super", "executive", "legacy"].indexOf(access.level) !== -1;
@@ -56,6 +57,10 @@ window.DLAAdminConsole = (function () {
     let access = null;
     try { const r = await dlaSupabase.rpc("my_admin_access"); access = r.error ? null : r.data; } catch (e) { access = null; }
     if (!access && member && member.is_admin) access = { level: "legacy", full: true, can_delete: true, areas: {} };
+    /* Membership office (e.g. membership@dlakappa.org) without an admin level: Certification Center only */
+    if (!access) {
+      try { const m = await dlaSupabase.rpc("is_membership_admin"); if (!m.error && m.data === true) access = { level: "role", full: false, can_delete: false, view_only: false, areas: { membership: "edit" } }; } catch (e) {}
+    }
     currentAccess = access;
 
     if (error || !member || !access) {
@@ -92,6 +97,21 @@ window.DLAAdminConsole = (function () {
     if (initialized[panelId]) return;
     initialized[panelId] = true;
 
+    /* Tabs that show an existing admin page: load it the first time, then keep its height matched */
+    const frame = panel && panel.querySelector("iframe.admin-frame");
+    if (frame) {
+      frame.addEventListener("load", function () {
+        try {
+          const doc = frame.contentDocument;
+          const fit = function () { frame.style.height = Math.max(600, doc.documentElement.scrollHeight) + "px"; };
+          fit();
+          if (window.ResizeObserver) new ResizeObserver(fit).observe(doc.body);
+        } catch (e) { frame.style.height = "1400px"; }
+      });
+      frame.src = frame.dataset.src;
+      return;
+    }
+
     switch (panelId) {
       case "panel-events":
         window.Events && window.Events.init();
@@ -116,9 +136,6 @@ window.DLAAdminConsole = (function () {
         break;
       case "panel-community-service":
         window.CommunityService && window.CommunityService.init();
-        break;
-      case "panel-volunteer":
-        window.Volunteer && window.Volunteer.init();
         break;
       case "panel-site-content":
         window.SiteContent && window.SiteContent.init(currentAccess);
