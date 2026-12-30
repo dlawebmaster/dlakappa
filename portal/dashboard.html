@@ -1514,7 +1514,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
       <script>
       /* Loads the banner from the database. The access code and reviewer link only reach signed-in brothers. */
       window.t30Load = async function () {
-        if (!window.dlaSupabase) return;
+        if (typeof dlaSupabase === 'undefined') return;
         var r; try { r = await dlaSupabase.rpc('get_portal_feature', { p_slug: 'welcome' }); } catch (e) { return; }
         var f = r && !r.error ? r.data : null;
         var box = document.getElementById('t30'); if (!box || !f || !f.title) return;
