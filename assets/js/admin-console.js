@@ -19,13 +19,13 @@ window.DLAAdminConsole = (function () {
     const seeAll = ["super", "executive", "legacy"].indexOf(access.level) !== -1;
     let first = null;
     document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
-      const key = TAB_AREA[btn.dataset.panel];
+      const key = btn.dataset.area || TAB_AREA[btn.dataset.panel];
       let show;
       if (key === "super") show = !!access.is_super || (btn.dataset.panel === "panel-access" && access.level === "legacy");
       else if (key) show = seeAll || !!(access.areas && access.areas[key]);
       else show = seeAll;
       btn.style.display = show ? "" : "none";
-      if (show && !first) first = btn;
+      if (show && !first && btn.dataset.panel) first = btn;
     });
     if (access.view_only) {
       const note = document.createElement("p");
@@ -75,7 +75,7 @@ window.DLAAdminConsole = (function () {
   }
 
   function initTabs() {
-    const buttons = document.querySelectorAll(".admin-tab-btn");
+    const buttons = document.querySelectorAll(".admin-tab-btn[data-panel]");
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         buttons.forEach((b) => b.classList.remove("active"));
